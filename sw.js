@@ -1,4 +1,4 @@
-const VERSION='v1';
+const VERSION='v2';
 const APP='igreja-app-'+VERSION;
 const FONTS='igreja-fonts';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
@@ -29,6 +29,16 @@ self.addEventListener('fetch',e=>{
         if(res.ok&&isHome){const copy=res.clone();caches.open(APP).then(c=>c.put('index.html',copy));}
         return res;
       }).catch(()=>caches.match('index.html').then(r=>r||caches.match('./')))
+    );
+    return;
+  }
+
+  if(url.origin===self.location.origin&&url.pathname.endsWith('/palavras-pt.txt')){
+    e.respondWith(
+      caches.open(APP).then(c=>c.match(req).then(hit=>{
+        if(hit) return hit;
+        return fetch(req).then(res=>{if(res.ok) c.put(req,res.clone());return res;});
+      }))
     );
     return;
   }
