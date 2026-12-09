@@ -12,6 +12,7 @@ const TB_MAX_LETRAS = 8;
 const TB_DICA_APOS = 3;
 const TB_DATA_INICIO = '2026-11-22';
 const TB_FUSO = 'America/Sao_Paulo';
+const TB_DICT_URL = 'palavras-pt.txt';
 
 const TB_STATS_KEY = 'tbStats';
 const TB_DIA_KEY = 'tbDiaSalvo';
@@ -167,6 +168,36 @@ async function tbFetchSheet(url) {
     console.warn('[Termo Bíblico] não foi possível ler a planilha:', e && e.message);
     return [];
   }
+}
+
+async function tbCarregarDicionario() {
+  if (!window._dicionarioPT) {
+    window._dicionarioPT = (async () => {
+      try {
+        const base = typeof BASE !== 'undefined' ? BASE : '';
+        const r = await fetch(base + TB_DICT_URL);
+        if (!r.ok) throw new Error('http');
+        const texto = await r.text();
+        const set = new Set(texto.split('\n').filter(Boolean));
+        if (set.size < 1000) throw new Error('vazio');
+        window._dicionarioSet = set;
+        return set;
+      } catch (e) {
+        console.warn('[Termo Bíblico] não foi possível carregar o dicionário:', e && e.message);
+        window._dicionarioPT = null;
+        window._dicionarioSet = null;
+        return null;
+      }
+    })();
+  }
+  return window._dicionarioPT;
+}
+
+function tbPalavraValida(norm) {
+  if (_tbLista && _tbLista.some(p => p.norm === norm)) return true;
+  const dic = window._dicionarioSet;
+  if (!dic) return true;
+  return dic.has(norm.toLowerCase());
 }
 
 function tbHoje() {
@@ -636,6 +667,7 @@ function tbEnter() {
   const n = _tb.alvo.norm.length;
   if (_tb.atual.length < n) { tbAviso('Faltam letras'); tbBalancar(); return; }
   if (_tb.tentativas.includes(_tb.atual)) { tbAviso('Você já tentou essa palavra'); tbBalancar(); return; }
+  if (!tbPalavraValida(_tb.atual)) { tbAviso('Essa palavra não existe no dicionário'); tbBalancar(); return; }
 
   _tb.tentativas.push(_tb.atual);
   _tb.atual = '';
@@ -679,7 +711,7 @@ function tbIniciarContagem() {
 async function tbIniciar(modo) {
   tbLimparTimers();
   let lista = [];
-  try { lista = await tbCarregarLista(); } catch (e) { console.error('[Termo Bíblico]', e); }
+  try { [lista] = await Promise.all([tbCarregarLista(), tbCarregarDicionario()]); } catch (e) { console.error('[Termo Bíblico]', e); }
   _tb.tela = 'jogo';
   _tb.modo = modo;
   _tb.tentativas = [];
