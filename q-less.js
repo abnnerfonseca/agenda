@@ -201,7 +201,7 @@ async function qlCarregarDicionario() {
         window._dicionarioSet = set;
         return set;
       } catch (e) {
-        console.warn('[Q-Less] não foi possível carregar o dicionário:', e && e.message);
+        console.warn('[Dados Cruzados] não foi possível carregar o dicionário:', e && e.message);
         window._dicionarioPT = null;
         window._dicionarioSet = null;
         return null;
@@ -345,7 +345,7 @@ function qlEnsureDom() {
   div.className = 'ql-overlay';
   div.setAttribute('role', 'dialog');
   div.setAttribute('aria-modal', 'true');
-  div.setAttribute('aria-label', 'Q-Less');
+  div.setAttribute('aria-label', 'Dados Cruzados');
   div.innerHTML = `<div class="ql-box"><button type="button" class="ql-close" aria-label="Fechar" onclick="qlFechar()">${qlIcon('x', 16)}</button><div class="ql-body" id="qlBody"></div></div>`;
   document.body.appendChild(div);
   div.addEventListener('click', e => { if (e.target === div) qlFechar(); });
@@ -474,7 +474,7 @@ function qlJogoHtml() {
   const venceu = _ql.status === 'venceu';
   const cab = `
     <div class="ql-head">
-      <div class="ql-title">Q-Less</div>
+      <div class="ql-title">Dados Cruzados</div>
       <div class="ql-head-b">
         <button type="button" class="ql-icbtn" aria-label="Como jogar" onclick="qlIr('ajuda')">${qlIcon('ajuda', 18)}</button>
         <button type="button" class="ql-icbtn" aria-label="Estatísticas" onclick="qlIr('stats')">${qlIcon('grafico', 18)}</button>
@@ -506,7 +506,7 @@ function qlFimHtml() {
     <div class="ql-board-fim">${qlBoardHtml(true)}</div>
     <div class="ql-fim">
       ${qlIcon('trofeu', 36, 'ql-fim-ico')}
-      <div class="ql-fim-titulo">Q-Less! Você usou todas as letras.</div>
+      <div class="ql-fim-titulo">Grade fechada! Você usou todas as letras.</div>
       <div class="ql-fim-tempo">${qlFormatarTempo(_ql.tempoFinal)}</div>
       <div class="ql-fim-pal">${palavras}</div>
       ${dia ? `<div class="ql-prox">${qlIcon('relogio', 14)} Próximo desafio em <b id="qlContagem">${qlFormatarContagem(qlSegundosAteMeiaNoite())}</b></div>` : '<div style="height:8px"></div>'}
@@ -759,8 +759,8 @@ function qlBuildShareCanvas() {
   ctx.font = '600 26px Montserrat, sans-serif';
   ctx.fillText(dia ? `DESAFIO DO DIA · ${qlDataExtenso(_ql.dia).toUpperCase()}` : 'TREINO', W / 2, 96);
   ctx.fillStyle = white;
-  ctx.font = '700 96px Montserrat, sans-serif';
-  ctx.fillText('Q-LESS', W / 2, 200);
+  ctx.font = '700 84px Montserrat, sans-serif';
+  ctx.fillText('DADOS CRUZADOS', W / 2, 200);
   if (dia) {
     ctx.fillStyle = muted;
     ctx.font = '400 28px Montserrat, sans-serif';
@@ -805,7 +805,7 @@ function qlBuildShareCanvas() {
 }
 
 function qlShareText() {
-  const nome = _ql.modo === 'dia' ? `Q-Less #${qlNumeroDoDia()}` : 'Q-Less (treino)';
+  const nome = _ql.modo === 'dia' ? `Dados Cruzados #${qlNumeroDoDia()}` : 'Dados Cruzados (treino)';
   return `${nome} em ${qlFormatarTempo(_ql.tempoFinal)}. Consegue fazer melhor? ${QL_SHARE_SITE_URL}`;
 }
 
@@ -816,21 +816,21 @@ async function qlCompartilhar(btnEl) {
     if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) {} }
     const canvas = qlBuildShareCanvas();
     const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png', 0.95));
-    const file = new File([blob], 'q-less-resultado.png', { type: 'image/png' });
+    const file = new File([blob], 'dados-cruzados-resultado.png', { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
-      await navigator.share({ files: [file], title: 'Q-Less', text: qlShareText() });
+      await navigator.share({ files: [file], title: 'Dados Cruzados', text: qlShareText() });
     } else {
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'q-less-resultado.png';
+      a.download = 'dados-cruzados-resultado.png';
       document.body.appendChild(a);
       a.click();
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
   } catch (e) {
-    if (!e || e.name !== 'AbortError') console.error('[Q-Less] erro ao compartilhar imagem:', e);
+    if (!e || e.name !== 'AbortError') console.error('[Dados Cruzados] erro ao compartilhar imagem:', e);
   } finally {
     if (btnEl) { btnEl.disabled = false; btnEl.innerHTML = originalHtml; }
   }
