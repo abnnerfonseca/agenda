@@ -106,6 +106,12 @@ const QL_ICONS = {
   ],
   check: ['M5 12.5 L10 17.5 L19 7'],
   lixeira: ['M5 7 H19 M10 7 V5 H14 V7 M7 7 L8 20 H16 L17 7 M10 11 V16 M14 11 V16'],
+  som: ['M4 9 H8 L13 5 V19 L8 15 H4 Z', 'M16 9.5 C17.4 10.8 17.4 13.2 16 14.5', 'M18.6 7 C21.2 9.8 21.2 14.2 18.6 17'],
+  mudo: ['M4 9 H8 L13 5 V19 L8 15 H4 Z', 'M17 9.5 L22 14.5 M22 9.5 L17 14.5'],
+  dado: [
+    ['M5.5 3.5 H18.5 A2 2 0 0 1 20.5 5.5 V18.5 A2 2 0 0 1 18.5 20.5 H5.5 A2 2 0 0 1 3.5 18.5 V5.5 A2 2 0 0 1 5.5 3.5 Z', 'a'],
+    'M8.3 8.3 V8.4 M15.7 8.3 V8.4 M12 12 V12.1 M8.3 15.7 V15.8 M15.7 15.7 V15.8',
+  ],
   esq: ['M15 5 L8 12 L15 19'],
   dir: ['M9 5 L16 12 L9 19'],
   cima: ['M5 15 L12 8 L19 15'],
@@ -261,66 +267,87 @@ function qlSalvarDia() {
 }
 
 const QL_CSS = `
-.ql-overlay{position:fixed;inset:0;background:rgba(10,9,7,.85);backdrop-filter:blur(6px);z-index:500;display:none;align-items:center;justify-content:center;padding:14px}
+.ql-overlay{position:fixed;inset:0;background:rgba(8,6,4,.88);backdrop-filter:blur(7px);z-index:500;display:none;align-items:center;justify-content:center;padding:12px}
 .ql-overlay.open{display:flex}
-.ql-box{background:linear-gradient(180deg,#1c1a17,#100f0d);width:100%;max-width:520px;height:min(800px,96vh);height:min(800px,96dvh);display:flex;flex-direction:column;border-radius:14px;position:relative;box-shadow:0 24px 70px rgba(0,0,0,.55);border:1px solid rgba(169,134,58,.25)}
+.ql-box{--ouro:#d9b45f;--marfim:#f4ecd6;--tinta:#2a1f12;--vinho:#7a2e2e;background:radial-gradient(120% 70% at 50% -10%,#3a2c1c 0%,#1a1510 45%,#0d0b08 100%);width:100%;max-width:520px;height:min(820px,96vh);height:min(820px,96dvh);display:flex;flex-direction:column;border-radius:18px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06);border:1px solid rgba(217,180,95,.3)}
+.ql-box::before{content:'';position:absolute;inset:6px;border:1px solid rgba(217,180,95,.12);border-radius:13px;pointer-events:none}
 .ql-close{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#f1ece1;cursor:pointer;z-index:5;display:flex;align-items:center;justify-content:center;padding:0}
 .ql-close:hover{background:rgba(255,255,255,.16)}
-.ql-body{padding:16px 14px 14px;color:#f1ece1;font-family:var(--sans,sans-serif);flex:1 1 auto;min-height:0;overflow-y:auto;display:flex;flex-direction:column}
+.ql-body{padding:16px 14px 14px;color:#f1ece1;font-family:var(--sans,sans-serif);flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;position:relative}
 .ql-ico{display:inline-block;vertical-align:-.16em;flex:none}
-.ql-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-right:44px;margin-bottom:6px}
-.ql-title{font-size:20px;font-weight:800;color:#fff;letter-spacing:.01em}
+.ql-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:44px;margin-bottom:6px}
+.ql-title{display:flex;align-items:center;gap:8px;font-family:var(--bodoni,Georgia,serif);font-size:clamp(17px,5vw,22px);font-weight:700;color:#fff;letter-spacing:.01em;white-space:nowrap}
+.ql-logo{color:var(--ouro)}
 .ql-head-b{display:flex;gap:6px}
 .ql-icbtn{width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.08);color:#f1ece1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
 .ql-icbtn:hover{background:rgba(255,255,255,.16)}
-.ql-icbtn:disabled{opacity:.35;cursor:not-allowed}
 .ql-sub{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-size:11px;color:#c9c4b8;margin-bottom:8px;text-align:center}
-.ql-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(201,162,74,.4);background:rgba(201,162,74,.08);color:var(--gold,#c9a24a);border-radius:999px;padding:3px 10px;font-weight:700;letter-spacing:.06em;font-size:11px;font-variant-numeric:tabular-nums}
+.ql-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(217,180,95,.4);background:rgba(217,180,95,.08);color:var(--ouro);border-radius:999px;padding:3px 10px;font-weight:700;letter-spacing:.06em;font-size:11px;font-variant-numeric:tabular-nums}
 .ql-msg{min-height:20px;text-align:center;font-size:12px;font-weight:700;color:#fff;margin-bottom:6px;opacity:0;transition:opacity .15s}
 .ql-msg.on{opacity:1}
-.ql-board{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:2px;width:100%;max-width:480px;margin:0 auto 10px;touch-action:manipulation}
-.ql-cell{aspect-ratio:1;border:none;border-radius:5px;background:rgba(255,255,255,.04);padding:0;cursor:pointer;font-family:var(--sans,sans-serif);font-weight:800;font-size:clamp(14px,4.4vw,20px);color:#2a2418;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
-.ql-cell.vazia:hover{background:rgba(255,255,255,.1)}
-.ql-cell.alvo{background:rgba(201,162,74,.18)}
-.ql-cell.tile{background:#efe6d0;box-shadow:0 2px 0 #b9ac8a}
-.ql-cell.sel{outline:2px solid var(--gold,#c9a24a);outline-offset:1px;background:#f7efd9}
-.ql-cell.erro{background:#e6a3a3;box-shadow:0 2px 0 #a85a5a}
-.ql-cell.ok{background:#b9dcbf;box-shadow:0 2px 0 #6fa57a}
-.ql-cell:disabled{cursor:default}
-.ql-bandeja{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:380px;width:100%;margin:0 auto 10px}
-.ql-slot{aspect-ratio:1;border-radius:9px;border:1.5px dashed rgba(255,255,255,.14);background:transparent;padding:0;cursor:pointer}
-.ql-slot.cheio{border:none;background:#efe6d0;box-shadow:0 3px 0 #b9ac8a;color:#2a2418;font-family:var(--sans,sans-serif);font-weight:800;font-size:clamp(18px,5.6vw,24px);display:flex;align-items:center;justify-content:center}
-.ql-slot.cheio.sel{outline:2px solid var(--gold,#c9a24a);outline-offset:2px;background:#f7efd9;transform:translateY(-2px)}
-.ql-ferr{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:10px}
-.ql-btn{background:var(--accent,#7a2e2e);color:#fff;border:none;padding:11px 20px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;cursor:pointer;transition:transform .15s,box-shadow .15s;font-family:var(--sans,sans-serif);display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto}
+.ql-mesa{padding:8px;border-radius:14px;background:linear-gradient(180deg,#1f1a13,#120f0b);border:1px solid rgba(217,180,95,.2);box-shadow:inset 0 2px 14px rgba(0,0,0,.65);width:100%;max-width:480px;margin:0 auto 12px;box-sizing:border-box}
+.ql-board{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.ql-cell{aspect-ratio:1;border:none;border-radius:22%;background:rgba(217,180,95,.05);box-shadow:inset 0 1px 2px rgba(0,0,0,.55);padding:0;cursor:pointer;font-family:var(--bodoni,Georgia,serif);font-weight:700;font-size:clamp(14px,4.3vw,20px);color:var(--tinta);display:flex;align-items:center;justify-content:center;box-sizing:border-box;transition:background .12s}
+.ql-cell.vazia:hover{background:rgba(217,180,95,.12)}
+.ql-cell.alvo{background:rgba(217,180,95,.12)}
+.ql-cell.tile,.ql-slot.cheio,.ql-ghost{background:linear-gradient(145deg,#fdf7e6 0%,#efe4c4 55%,#dccda3 100%);color:var(--tinta);font-family:var(--bodoni,Georgia,serif);font-weight:700;text-shadow:0 1px 0 rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 4px rgba(130,100,40,.22),0 2px 0 #a99560,0 4px 7px rgba(0,0,0,.45);touch-action:none;cursor:grab;-webkit-touch-callout:none}
+.ql-cell.tile.sel{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 4px rgba(130,100,40,.22),0 2px 0 #a99560,0 0 0 2px var(--ouro),0 0 14px rgba(217,180,95,.55)}
+.ql-cell.tile.erro{background:linear-gradient(145deg,#f7cbc7,#dc8f8a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 #9d4a46,0 4px 7px rgba(0,0,0,.4)}
+.ql-cell.tile.ok{background:linear-gradient(145deg,#fbe9a8,#e0b84e);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 #8d6b1c,0 0 12px rgba(217,180,95,.45);animation:qlOnda .6s ease both;animation-delay:calc(var(--w) * 70ms);cursor:default;touch-action:auto}
+.ql-cell.dropalvo{background:rgba(217,180,95,.42);box-shadow:inset 0 0 0 2px var(--ouro)}
+.arrastando{opacity:.28}
+.ql-feltro{width:100%;max-width:400px;margin:0 auto 12px;padding:12px;border-radius:16px;background:radial-gradient(120% 140% at 50% 0%,#5a2323 0%,#3a1616 55%,#240d0d 100%);border:1px solid rgba(217,180,95,.45);box-shadow:inset 0 3px 16px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.05);box-sizing:border-box;position:relative;z-index:2;perspective:600px}
+.ql-feltro.dropalvo{box-shadow:inset 0 3px 16px rgba(0,0,0,.65),0 0 0 2px var(--ouro)}
+.ql-bandeja{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;user-select:none;-webkit-user-select:none}
+.ql-slot{aspect-ratio:1;border-radius:22%;border:none;background:rgba(0,0,0,.28);box-shadow:inset 0 2px 5px rgba(0,0,0,.6);padding:0;cursor:pointer}
+.ql-slot.cheio{display:flex;align-items:center;justify-content:center;font-size:clamp(20px,6vw,27px)}
+.ql-slot.cheio.sel{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 4px rgba(130,100,40,.22),0 2px 0 #a99560,0 0 0 2px var(--ouro),0 0 14px rgba(217,180,95,.55)}
+.ql-slot.rolando{animation:qlRolar .7s cubic-bezier(.22,.8,.3,1) var(--delay,0ms) both}
+.ql-slot.pousou{animation:qlPouso .28s ease-out}
+.ql-ghost{position:fixed;z-index:1000;pointer-events:none;border-radius:22%;display:flex;align-items:center;justify-content:center;font-size:24px;transform:translate(-50%,-50%) rotate(-5deg) scale(1.08);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 4px rgba(130,100,40,.22),0 14px 24px rgba(0,0,0,.55)}
+@keyframes qlRolar{0%{transform:translate(var(--dx,0),-170px) rotate(var(--rot,200deg)) rotateX(300deg) scale(1.3);opacity:0}15%{opacity:1}65%{transform:translate(0,8px) rotate(calc(var(--rot,200deg) * -.08)) rotateX(-12deg) scale(1)}82%{transform:translateY(-9px) rotate(2deg)}100%{transform:none}}
+@keyframes qlPouso{0%{transform:translateY(-5px) scale(1.06)}100%{transform:none}}
+@keyframes qlOnda{0%{transform:scale(1)}45%{transform:scale(1.2)}100%{transform:scale(1)}}
+.ql-ferr{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ql-rodape{display:flex;justify-content:center;gap:18px;margin-top:auto;padding-top:4px}
+.ql-link{background:none;border:none;color:#a8a396;font-family:var(--sans,sans-serif);font-size:11px;letter-spacing:.05em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:6px 4px}
+.ql-link:hover{color:var(--ouro)}
+.ql-btn{background:var(--vinho);color:#fff;border:1px solid rgba(217,180,95,.35);padding:11px 20px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;cursor:pointer;transition:transform .15s,box-shadow .15s;font-family:var(--sans,sans-serif);display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto}
 .ql-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .ql-btn.sec{background:rgba(255,255,255,.06);color:#e8e3d8;border:1px solid rgba(255,255,255,.16)}
 .ql-btn.peq{padding:8px 14px;margin:0}
 .ql-btn:disabled{opacity:.5;cursor:not-allowed}
-.ql-setas{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:10px;font-size:10px;color:#a8a396;text-transform:uppercase;letter-spacing:.06em}
 .ql-fim{text-align:center;margin-top:2px}
-.ql-fim-ico{display:block;margin:0 auto 6px;color:var(--gold,#c9a24a)}
-.ql-fim-titulo{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
-.ql-fim-tempo{font-size:34px;font-weight:800;letter-spacing:.06em;color:var(--gold,#c9a24a);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.ql-fim-ico{display:block;margin:0 auto 6px;color:var(--ouro)}
+.ql-fim-titulo{font-family:var(--bodoni,Georgia,serif);font-size:19px;font-weight:700;color:#fff;margin-bottom:4px}
+.ql-fim-tempo{font-family:var(--bodoni,Georgia,serif);font-size:38px;font-weight:700;letter-spacing:.04em;color:var(--ouro);margin-bottom:6px;font-variant-numeric:tabular-nums}
 .ql-fim-pal{font-size:12px;color:#c9c4b8;line-height:1.7;max-width:420px;margin:0 auto 8px}
 .ql-prox{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#c9c4b8;margin:6px 0 12px}
-.ql-prox .ql-ico{color:var(--gold,#c9a24a)}
+.ql-prox .ql-ico{color:var(--ouro)}
 .ql-prox b{color:#fff;font-variant-numeric:tabular-nums}
 .ql-acoes{display:flex;flex-direction:column;gap:8px;max-width:300px;margin:0 auto}
 .ql-center{text-align:center;color:#c9c4b8;font-size:14px;padding:60px 20px}
-.ql-h2{font-size:18px;font-weight:700;color:#fff;margin:0 0 12px;padding-right:44px}
+.ql-h2{font-family:var(--bodoni,Georgia,serif);font-size:21px;font-weight:700;color:#fff;margin:0 0 12px;padding-right:44px}
+.ql-h3{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ouro);margin:18px 0 8px}
 .ql-p{font-size:13px;color:#c9c4b8;line-height:1.65;margin:0 0 12px}
+.ql-p a{color:var(--ouro)}
+.ql-peq{font-size:11px;color:#a8a396;line-height:1.6;margin:0}
+.ql-honra{border:1px solid rgba(217,180,95,.4);background:linear-gradient(180deg,rgba(217,180,95,.1),rgba(217,180,95,.03));border-radius:14px;padding:14px 16px;margin:6px 0 4px}
+.ql-honra-t{display:flex;align-items:center;gap:8px;font-family:var(--bodoni,Georgia,serif);font-size:17px;font-weight:700;color:var(--ouro);margin-bottom:8px}
+.ql-honra .ql-p b{color:#fff}
 .ql-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 18px;text-align:center}
-.ql-num b{display:block;font-size:22px;font-weight:800;color:var(--gold,#c9a24a);line-height:1.1;font-variant-numeric:tabular-nums}
+.ql-num b{display:block;font-family:var(--bodoni,Georgia,serif);font-size:24px;font-weight:700;color:var(--ouro);line-height:1.1;font-variant-numeric:tabular-nums}
 .ql-num span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#c9c4b8}
 .ql-voltar{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.ql-slot.rolando,.ql-slot.pousou,.ql-cell.tile.ok{animation:none}}
 `;
 
 let _ql = {
   aberto: false, tela: 'jogo', modo: 'dia', dia: '', letras: null,
   board: [], sel: null, status: 'jogando', erros: [],
   acum: 0, tIni: null, tempoFinal: 0, aviso: '',
-  timers: { aviso: null, relogio: null, contagem: null },
+  rolando: false, jaRolou: false, primeiraVez: false, suprimirClique: false,
+  timers: { aviso: null, relogio: null, contagem: null, rolagem: null },
 };
 
 function qlLimparTimers() {
@@ -328,7 +355,9 @@ function qlLimparTimers() {
   if (t.aviso) clearTimeout(t.aviso);
   if (t.relogio) clearInterval(t.relogio);
   if (t.contagem) clearInterval(t.contagem);
-  t.aviso = t.relogio = t.contagem = null;
+  if (t.rolagem) clearInterval(t.rolagem);
+  t.aviso = t.relogio = t.contagem = t.rolagem = null;
+  _ql.rolando = false;
 }
 
 function qlTempoMs() {
@@ -349,6 +378,7 @@ function qlEnsureDom() {
   div.innerHTML = `<div class="ql-box"><button type="button" class="ql-close" aria-label="Fechar" onclick="qlFechar()">${qlIcon('x', 16)}</button><div class="ql-body" id="qlBody"></div></div>`;
   document.body.appendChild(div);
   div.addEventListener('click', e => { if (e.target === div) qlFechar(); });
+  div.addEventListener('pointerdown', qlPointerDown);
 }
 
 function qlAnalisar() {
@@ -403,12 +433,15 @@ function qlRender() {
   const body = document.getElementById('qlBody');
   if (!body) return;
   if (_ql.timers.contagem) { clearInterval(_ql.timers.contagem); _ql.timers.contagem = null; }
+  qlPararRolagem();
   if (_ql.tela === 'ajuda') body.innerHTML = qlAjudaHtml();
   else if (_ql.tela === 'stats') body.innerHTML = qlStatsHtml();
+  else if (_ql.tela === 'sobre') body.innerHTML = qlSobreHtml();
   else {
     body.innerHTML = qlJogoHtml();
     if (_ql.status === 'venceu' && _ql.modo === 'dia') qlIniciarContagem();
   }
+  body.scrollTop = 0;
   qlAjustarRelogio();
 }
 
@@ -425,20 +458,22 @@ function qlBoardHtml(fim) {
   const T = QL_TAM;
   const sel = _ql.sel;
   let h = '';
+  let k = 0;
   for (let i = 0; i < T * T; i++) {
     const d = _ql.board[i];
     if (d === null) {
       const alvo = sel && !fim ? ' alvo' : '';
-      h += `<button type="button" class="ql-cell vazia${alvo}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Casa vazia"></button>`;
+      h += `<button type="button" class="ql-cell vazia${alvo}" data-cel="${i}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Casa vazia"></button>`;
     } else {
       let cls = 'ql-cell tile';
       if (fim) cls += ' ok';
       else if (_ql.erros.includes(i)) cls += ' erro';
       if (sel && sel.tipo === 'tab' && sel.idx === i) cls += ' sel';
-      h += `<button type="button" class="${cls}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
+      const arr = fim ? '' : ` data-qdrag data-tipo="tab" data-idx="${i}"`;
+      h += `<button type="button" class="${cls}" data-cel="${i}"${arr} style="--w:${k++}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
     }
   }
-  return `<div class="ql-board" id="qlBoard" style="--n:${T}">${h}</div>`;
+  return `<div class="ql-mesa"><div class="ql-board" id="qlBoard" style="--n:${T}">${h}</div></div>`;
 }
 
 function qlBandejaHtml() {
@@ -449,10 +484,10 @@ function qlBandejaHtml() {
       h += `<button type="button" class="ql-slot" onclick="qlSlot(${d})" aria-label="Devolver letra"></button>`;
     } else {
       const sel = _ql.sel && _ql.sel.tipo === 'band' && _ql.sel.idx === d ? ' sel' : '';
-      h += `<button type="button" class="ql-slot cheio${sel}" onclick="qlSlot(${d})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
+      h += `<button type="button" class="ql-slot cheio${sel}" data-qdrag data-tipo="band" data-idx="${d}" onclick="qlSlot(${d})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
     }
   }
-  return `<div class="ql-bandeja" id="qlBandeja">${h}</div>`;
+  return `<div class="ql-feltro"><div class="ql-bandeja" id="qlBandeja">${h}</div></div>`;
 }
 
 function qlAreaHtml() {
@@ -474,7 +509,7 @@ function qlJogoHtml() {
   const venceu = _ql.status === 'venceu';
   const cab = `
     <div class="ql-head">
-      <div class="ql-title">Dados Cruzados</div>
+      <div class="ql-title">${qlIcon('dado', 22, 'ql-logo')}<span>Dados Cruzados</span></div>
       <div class="ql-head-b">
         <button type="button" class="ql-icbtn" aria-label="Como jogar" onclick="qlIr('ajuda')">${qlIcon('ajuda', 18)}</button>
         <button type="button" class="ql-icbtn" aria-label="Estatísticas" onclick="qlIr('stats')">${qlIcon('grafico', 18)}</button>
@@ -484,7 +519,12 @@ function qlJogoHtml() {
       <span class="ql-chip">${qlIcon('relogio', 13)} <span id="qlTempo">${qlFormatarTempo(venceu ? _ql.tempoFinal : qlTempoMs())}</span></span>
       <span>${dia ? `Desafio do dia · ${qlDataExtenso(_ql.dia)}` : 'Treino (não conta nas estatísticas)'}</span>
     </div>`;
-  if (venceu) return cab + qlFimHtml();
+  const rodape = `
+    <div class="ql-rodape">
+      <button type="button" class="ql-link" id="qlSomBtn" onclick="qlAlternarSom()">${qlSomBtnHtml()}</button>
+      <button type="button" class="ql-link" onclick="qlIr('sobre')">${qlIcon('info', 14)} Sobre</button>
+    </div>`;
+  if (venceu) return cab + qlFimHtml() + rodape;
   return `${cab}
     <div class="ql-msg" id="qlMsg" role="status" aria-live="polite"></div>
     <div id="qlArea">${qlAreaHtml()}</div>
@@ -495,7 +535,7 @@ function qlJogoHtml() {
       <button type="button" class="ql-btn peq sec" onclick="qlMover(0,-1)" aria-label="Mover tudo para cima">${qlIcon('cima', 14)}</button>
       <button type="button" class="ql-btn peq sec" onclick="qlMover(0,1)" aria-label="Mover tudo para baixo">${qlIcon('baixo', 14)}</button>
       <button type="button" class="ql-btn peq sec" onclick="qlMover(1,0)" aria-label="Mover tudo para a direita">${qlIcon('dir', 14)}</button>
-    </div>`;
+    </div>${rodape}`;
 }
 
 function qlFimHtml() {
@@ -522,9 +562,9 @@ function qlFimHtml() {
 function qlAjudaHtml() {
   return `
     <h2 class="ql-h2">Como jogar</h2>
-    <p class="ql-p">Você tem ${QL_DADOS} letras. Monte uma grade de palavras cruzadas usando <b>todas</b> elas, com todas as palavras conectadas entre si.</p>
+    <p class="ql-p">Você tem ${QL_DADOS} dados de letras. Monte uma grade de palavras cruzadas usando <b>todos</b> eles, com todas as palavras conectadas entre si.</p>
     <p class="ql-p">As palavras valem na horizontal e na vertical e precisam ter ${QL_MIN_LETRAS} letras ou mais. Toda sequência de letras que se forma na grade, mesmo sem querer, precisa ser uma palavra de verdade.</p>
-    <p class="ql-p">Toque numa letra da bandeja e depois numa casa da grade para colocá-la. Toque numa letra já colocada para movê-la ou para devolvê-la à bandeja. As setas movem a grade inteira.</p>
+    <p class="ql-p"><b>Arraste</b> um dado da bandeja até a grade. Arraste um dado já colocado para mudá-lo de lugar, trocá-lo com outro ou devolvê-lo à bandeja. Se preferir, toque no dado e depois na casa. As setas movem a grade inteira.</p>
     <p class="ql-p">Acentos não importam. Plurais e verbos conjugados valem, mas nomes próprios não. Quando a grade estiver completa e correta, o jogo termina sozinho e o tempo é registrado. Há um desafio novo por dia, à meia-noite (horário de Brasília).</p>
     <button class="ql-btn ql-voltar" onclick="qlIr('jogo')">Jogar</button>
   `;
@@ -560,7 +600,7 @@ function qlAviso(msg, ms) {
 }
 
 function qlPodeJogar() {
-  return _ql.aberto && !!_ql.letras && _ql.tela === 'jogo' && _ql.status === 'jogando';
+  return _ql.aberto && !!_ql.letras && _ql.tela === 'jogo' && _ql.status === 'jogando' && !_ql.rolando;
 }
 
 function qlAposMudanca() {
@@ -575,7 +615,7 @@ function qlIniciarRelogio() {
 }
 
 function qlCelula(i) {
-  if (!qlPodeJogar()) return;
+  if (_ql.suprimirClique || !qlPodeJogar()) return;
   const b = _ql.board;
   const sel = _ql.sel;
   if (b[i] === null) {
@@ -588,6 +628,7 @@ function qlCelula(i) {
       b[sel.idx] = null;
     }
     _ql.sel = null;
+    qlSomColocar();
     qlAposMudanca();
     return;
   }
@@ -597,12 +638,13 @@ function qlCelula(i) {
 }
 
 function qlSlot(d) {
-  if (!qlPodeJogar()) return;
+  if (_ql.suprimirClique || !qlPodeJogar()) return;
   const sel = _ql.sel;
   const naBoard = _ql.board.includes(d);
   if (sel && sel.tipo === 'tab') {
     _ql.board[sel.idx] = null;
     _ql.sel = null;
+    qlSomColocar();
     qlAposMudanca();
     return;
   }
@@ -663,11 +705,13 @@ function qlChecarVitoria() {
   if (_ql.modo === 'dia') qlRegistrarResultado(_ql.tempoFinal, _ql.dia);
   qlSalvarDia();
   qlRender();
+  qlSomVitoria();
 }
 
 function qlIr(tela) {
   _ql.tela = tela;
   qlRender();
+  if (tela === 'jogo') qlTentarRolar();
 }
 
 function qlIniciarContagem() {
@@ -697,6 +741,8 @@ async function qlIniciar(modo) {
   _ql.acum = 0;
   _ql.tIni = null;
   _ql.tempoFinal = 0;
+  _ql.jaRolou = false;
+  _ql.rolando = false;
   if (!dic) { _ql.letras = null; qlRender(); return; }
 
   const doDia = await qlDesafioDoDia(_ql.dia);
@@ -716,7 +762,15 @@ async function qlIniciar(modo) {
       if (_ql.status === 'jogando' && _ql.board.some(v => v !== null)) _ql.tIni = Date.now();
     }
   }
+  if (_ql.primeiraVez) {
+    _ql.primeiraVez = false;
+    _ql.tela = 'ajuda';
+    try { localStorage.setItem(QL_AJUDA_KEY, '1'); } catch (e) {}
+    qlRender();
+    return;
+  }
   qlRender();
+  qlTentarRolar();
 }
 function qlTreino() { qlIniciar('treino'); }
 function qlDiaAtual() { qlIniciar('dia'); }
@@ -842,17 +896,15 @@ async function qlAbrir() {
   document.getElementById('qlOverlay').classList.add('open');
   document.body.style.overflow = 'hidden';
   document.getElementById('qlBody').innerHTML = '<div class="ql-center">Carregando o desafio do dia…</div>';
-  await qlIniciar('dia');
+  if (qlSomAtivo()) qlAudio();
   let vista = false;
   try { vista = !!localStorage.getItem(QL_AJUDA_KEY); } catch (e) {}
-  if (!vista && _ql.letras) {
-    try { localStorage.setItem(QL_AJUDA_KEY, '1'); } catch (e) {}
-    _ql.tela = 'ajuda';
-    qlRender();
-  }
+  _ql.primeiraVez = !vista;
+  await qlIniciar('dia');
 }
 
 function qlFechar() {
+  qlDragLimpar();
   if (_ql.tIni) { _ql.acum = qlTempoMs(); _ql.tIni = null; }
   qlSalvarDia();
   const ov = document.getElementById('qlOverlay');
@@ -885,5 +937,285 @@ document.addEventListener('keydown', e => {
     qlRenderArea();
   }
 });
+
+const QL_SOM_KEY = 'qlSom';
+const QL_VERSAO = '1.0';
+
+let _qlAudio = null;
+
+function qlSomAtivo() {
+  try { return localStorage.getItem(QL_SOM_KEY) !== '0'; } catch (e) { return true; }
+}
+
+function qlAudio() {
+  try {
+    if (!_qlAudio) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      _qlAudio = new C();
+    }
+    if (_qlAudio.state === 'suspended') _qlAudio.resume();
+    return _qlAudio;
+  } catch (e) { return null; }
+}
+
+function qlClack(vol, freq, dur) {
+  if (!qlSomAtivo()) return;
+  const ctx = qlAudio();
+  if (!ctx) return;
+  try {
+    const n = Math.floor(ctx.sampleRate * (dur || 0.05));
+    const buf = ctx.createBuffer(1, n, ctx.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 3);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const f = ctx.createBiquadFilter();
+    f.type = 'bandpass';
+    f.frequency.value = freq;
+    f.Q.value = 1.2;
+    const g = ctx.createGain();
+    g.gain.value = vol;
+    src.connect(f);
+    f.connect(g);
+    g.connect(ctx.destination);
+    src.start();
+  } catch (e) {}
+}
+
+function qlVibrar(padrao) {
+  if (!qlSomAtivo() || !navigator.vibrate) return;
+  try { navigator.vibrate(padrao); } catch (e) {}
+}
+
+function qlSomPouso() {
+  qlClack(0.55, 1300 + Math.random() * 1400, 0.05);
+  qlVibrar(8);
+}
+
+function qlSomColocar() {
+  qlClack(0.38, 900 + Math.random() * 200, 0.04);
+  qlVibrar(6);
+}
+
+function qlSomVitoria() {
+  qlVibrar([14, 50, 14, 50, 30]);
+  if (!qlSomAtivo()) return;
+  const ctx = qlAudio();
+  if (!ctx) return;
+  try {
+    [523.25, 659.25, 783.99, 1046.5].forEach((fr, i) => {
+      const t = ctx.currentTime + i * 0.11;
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.value = fr;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+      o.connect(g);
+      g.connect(ctx.destination);
+      o.start(t);
+      o.stop(t + 0.5);
+    });
+  } catch (e) {}
+}
+
+function qlAlternarSom() {
+  const novo = !qlSomAtivo();
+  try { localStorage.setItem(QL_SOM_KEY, novo ? '1' : '0'); } catch (e) {}
+  const b = document.getElementById('qlSomBtn');
+  if (b) b.innerHTML = qlSomBtnHtml();
+  if (novo) qlClack(0.4, 1200, 0.05);
+}
+
+function qlSomBtnHtml() {
+  const on = qlSomAtivo();
+  return `${qlIcon(on ? 'som' : 'mudo', 14)} Som e vibração: ${on ? 'ligados' : 'desligados'}`;
+}
+
+function qlReduzirMovimento() {
+  try { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; }
+}
+
+function qlPararRolagem() {
+  if (_ql.timers.rolagem) { clearInterval(_ql.timers.rolagem); _ql.timers.rolagem = null; }
+  _ql.rolando = false;
+}
+
+function qlTentarRolar() {
+  if (_ql.tela !== 'jogo' || _ql.status !== 'jogando' || !_ql.letras || _ql.jaRolou) return;
+  _ql.jaRolou = true;
+  if (_ql.board.some(v => v !== null)) return;
+  qlRolar();
+}
+
+function qlRolar() {
+  const slots = [...document.querySelectorAll('#qlBandeja .ql-slot.cheio')];
+  if (!slots.length || qlReduzirMovimento()) return;
+  const alfabeto = 'AEIOSRDMNTCLPUVGBFHZJX';
+  const inicio = Date.now();
+  const pousos = slots.map((s, i) => 760 + i * 60 + Math.random() * 80);
+  const feito = new Array(slots.length).fill(false);
+  _ql.rolando = true;
+  slots.forEach((s, i) => {
+    s.style.setProperty('--dx', (Math.random() * 70 - 35).toFixed(0) + 'px');
+    s.style.setProperty('--rot', ((Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 180)).toFixed(0) + 'deg');
+    s.style.setProperty('--delay', (i * 45) + 'ms');
+    s.textContent = alfabeto[Math.floor(Math.random() * alfabeto.length)];
+    s.classList.add('rolando');
+  });
+  _ql.timers.rolagem = setInterval(() => {
+    const t = Date.now() - inicio;
+    let todos = true;
+    slots.forEach((s, i) => {
+      if (feito[i]) return;
+      if (t >= pousos[i]) {
+        feito[i] = true;
+        s.textContent = _ql.letras[i];
+        s.classList.remove('rolando');
+        s.classList.add('pousou');
+        qlSomPouso();
+      } else {
+        todos = false;
+        s.textContent = alfabeto[Math.floor(Math.random() * alfabeto.length)];
+      }
+    });
+    if (todos) {
+      clearInterval(_ql.timers.rolagem);
+      _ql.timers.rolagem = null;
+      _ql.rolando = false;
+    }
+  }, 70);
+}
+
+let _qlDrag = null;
+
+function qlDestinoValido(d, alvo) {
+  if (!alvo) return false;
+  if (alvo.tipo === 'bandeja') return d.tipo === 'tab';
+  const ocupada = _ql.board[alvo.idx] !== null;
+  if (d.tipo === 'tab' && alvo.idx === d.idx) return false;
+  if (!ocupada) return true;
+  return d.tipo === 'tab';
+}
+
+function qlDragAlvo(x, y) {
+  const el = document.elementFromPoint(x, y);
+  if (!el) return null;
+  const cel = el.closest('[data-cel]');
+  if (cel) return { tipo: 'cel', idx: +cel.dataset.cel, el: cel };
+  const fel = el.closest('.ql-feltro');
+  if (fel) return { tipo: 'bandeja', el: fel };
+  return null;
+}
+
+function qlDragLimpar() {
+  window.removeEventListener('pointermove', qlPointerMove);
+  window.removeEventListener('pointerup', qlPointerUp);
+  window.removeEventListener('pointercancel', qlPointerCancel);
+  if (_qlDrag) {
+    if (_qlDrag.ghost) _qlDrag.ghost.remove();
+    if (_qlDrag.el) _qlDrag.el.classList.remove('arrastando');
+  }
+  document.querySelectorAll('.dropalvo').forEach(n => n.classList.remove('dropalvo'));
+  _qlDrag = null;
+}
+
+function qlPointerDown(e) {
+  if (!qlPodeJogar() || _qlDrag) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const el = e.target.closest('[data-qdrag]');
+  if (!el) return;
+  _qlDrag = {
+    tipo: el.dataset.tipo, idx: +el.dataset.idx, el,
+    x0: e.clientX, y0: e.clientY, ativo: false, ghost: null, alvo: null,
+    toque: e.pointerType !== 'mouse',
+  };
+  window.addEventListener('pointermove', qlPointerMove, { passive: false });
+  window.addEventListener('pointerup', qlPointerUp);
+  window.addEventListener('pointercancel', qlPointerCancel);
+}
+
+function qlPointerMove(e) {
+  const d = _qlDrag;
+  if (!d) return;
+  if (!d.ativo) {
+    const dx = e.clientX - d.x0, dy = e.clientY - d.y0;
+    if (dx * dx + dy * dy < 64) return;
+    d.ativo = true;
+    _ql.sel = null;
+    const r = d.el.getBoundingClientRect();
+    const g = document.createElement('div');
+    g.className = 'ql-ghost';
+    g.textContent = _ql.letras[d.tipo === 'band' ? d.idx : _ql.board[d.idx]];
+    g.style.width = g.style.height = Math.round(Math.max(r.width, 38) * 1.15) + 'px';
+    document.body.appendChild(g);
+    d.ghost = g;
+    d.el.classList.add('arrastando');
+    document.querySelectorAll('.ql-cell.sel,.ql-slot.sel').forEach(n => n.classList.remove('sel'));
+  }
+  e.preventDefault();
+  const x = e.clientX;
+  const y = e.clientY + (d.toque ? -34 : 0);
+  d.ghost.style.left = x + 'px';
+  d.ghost.style.top = y + 'px';
+  const alvo = qlDragAlvo(x, y);
+  document.querySelectorAll('.dropalvo').forEach(n => n.classList.remove('dropalvo'));
+  if (qlDestinoValido(d, alvo)) alvo.el.classList.add('dropalvo');
+  d.alvo = alvo;
+}
+
+function qlPointerUp() {
+  const d = _qlDrag;
+  if (!d) return;
+  const ativo = d.ativo;
+  const origem = { tipo: d.tipo, idx: d.idx };
+  const alvo = d.alvo;
+  const valido = ativo && qlDestinoValido(d, alvo);
+  qlDragLimpar();
+  if (!ativo) return;
+  _ql.suprimirClique = true;
+  setTimeout(() => { _ql.suprimirClique = false; }, 80);
+  if (valido) qlSoltar(origem, alvo);
+}
+
+function qlPointerCancel() {
+  qlDragLimpar();
+}
+
+function qlSoltar(origem, alvo) {
+  const b = _ql.board;
+  if (alvo.tipo === 'bandeja') {
+    b[origem.idx] = null;
+  } else if (origem.tipo === 'band') {
+    b[alvo.idx] = origem.idx;
+    qlIniciarRelogio();
+  } else {
+    const tmp = b[alvo.idx];
+    b[alvo.idx] = b[origem.idx];
+    b[origem.idx] = tmp;
+  }
+  _ql.sel = null;
+  qlSomColocar();
+  qlAposMudanca();
+}
+
+function qlSobreHtml() {
+  return `
+    <h2 class="ql-h2">Sobre o Dados Cruzados</h2>
+    <p class="ql-p">Dados Cruzados é um jogo de palavras feito para o nosso site: doze dados de letras, uma grade de palavras cruzadas para fechar e um desafio novo todos os dias.</p>
+    <div class="ql-honra">
+      <div class="ql-honra-t">${qlIcon('trofeu', 18)} Inspirado no Q-Less</div>
+      <p class="ql-p">Este jogo nasceu de uma ideia que não é nossa. O Q-Less foi criado por <b>Tom Sturdevant</b> e lançado em 2018. Rolar doze dados de letras e fechar uma grade de palavras conectadas é uma sacada simples e genial, e foi ela que nos encantou. Fica aqui o nosso agradecimento e o nosso reconhecimento ao criador.</p>
+      <p class="ql-p">Se você gostou do Dados Cruzados, conheça o original e prestigie o autor. <a href="https://en.wikipedia.org/wiki/Q-Less_(game)" target="_blank" rel="noopener noreferrer">Saiba mais sobre o Q-Less</a>.</p>
+      <p class="ql-peq">Dados Cruzados é um projeto independente, sem vínculo com o criador nem com o Q-Less. As letras, as palavras, o visual e o código são próprios.</p>
+    </div>
+    <div class="ql-h3">Créditos</div>
+    <p class="ql-p">Dicionário de palavras: VERO, o Verificador Ortográfico do LibreOffice em português do Brasil, de Raimundo Santos Moura e equipe (licenças LGPL 3 e MPL), filtrado com as listas an-array-of-portuguese-words e pyspellchecker (licença MIT).</p>
+    <p class="ql-peq">Versão ${QL_VERSAO}</p>
+    <button class="ql-btn ql-voltar" onclick="qlIr('jogo')">Voltar</button>
+  `;
+}
 
 window.abrirQLess = qlAbrir;
