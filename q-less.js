@@ -1,5 +1,6 @@
 const QL_SHEET_URL = '';
 const QL_DICT_URL = 'palavras-pt.txt';
+const QL_SOLUCOES_URL = 'q-less-solucoes.json';
 const QL_TAM = 13;
 const QL_DADOS = 12;
 const QL_MIN_LETRAS = 3;
@@ -126,7 +127,7 @@ const QL_ICONS = {
   mudo: ['M4 9 H8 L13 5 V19 L8 15 H4 Z', 'M17 9.5 L22 14.5 M22 9.5 L17 14.5'],
   dado: [
     ['M5.5 3.5 H18.5 A2 2 0 0 1 20.5 5.5 V18.5 A2 2 0 0 1 18.5 20.5 H5.5 A2 2 0 0 1 3.5 18.5 V5.5 A2 2 0 0 1 5.5 3.5 Z', 'a'],
-    'M8.3 8.3 V8.4 M15.7 8.3 V8.4 M12 12 V12.1 M8.3 15.7 V15.8 M15.7 15.7 V15.8',
+    'M8.2 16.6 L12 7.4 L15.8 16.6 M9.6 13.6 H14.4',
   ],
   esq: ['M15 5 L8 12 L15 19'],
   dir: ['M9 5 L16 12 L9 19'],
@@ -374,7 +375,9 @@ const QL_CSS = `
 }
 .ql-body.ql-inicio{overflow-y:auto}
 .ql-home *{box-sizing:border-box}
-.ql-home{display:flex;flex-direction:column;gap:12px;padding-right:0;flex:1 1 auto;justify-content:center}
+.ql-home{display:flex;flex-direction:column;gap:14px;padding-right:0;flex:1 1 auto;justify-content:flex-start}
+.ql-home-a{flex:none;display:flex;flex-direction:column;gap:12px}
+.ql-home-b{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;min-height:0}
 .ql-marca{text-align:center;padding-top:4px}
 .ql-marca .ql-logo{filter:drop-shadow(0 4px 12px rgba(217,180,95,.35))}
 .ql-marca h1{margin:2px 0 0;font-family:var(--sans,sans-serif);font-size:clamp(22px,7vw,30px);font-weight:800;color:#fff;letter-spacing:.01em;line-height:1.1}
@@ -385,7 +388,7 @@ const QL_CSS = `
 .ql-hero-t{font-size:15px;font-weight:700;line-height:1.3}
 .ql-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;background:linear-gradient(145deg,#f3d27a,#d9b45f);color:#2a1f12;border-radius:999px;padding:9px 18px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 0 #8d6b1c}
 .ql-modos{display:flex;flex-direction:column;gap:8px}
-.ql-modo{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:16px;padding:10px 12px;color:#f1ece1;font-family:var(--sans,sans-serif);cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.ql-modo{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:16px;padding:13px 14px;color:#f1ece1;font-family:var(--sans,sans-serif);cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 button.ql-modo{flex-direction:row;align-items:center;gap:12px}
 .ql-modo:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);border-color:rgba(217,180,95,.45)}
 .ql-modo-topo{display:flex;align-items:center;gap:12px}
@@ -400,11 +403,11 @@ button.ql-modo{flex-direction:row;align-items:center;gap:12px}
 .ql-dif i{font-style:normal;color:var(--ouro);letter-spacing:1px;margin-right:2px}
 .ql-dif:hover{transform:translateY(-1px);background:rgba(217,180,95,.16);border-color:var(--ouro)}
 .ql-dif.ult{border-color:rgba(217,180,95,.55)}
-.ql-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:2px}
-.ql-mi{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;border:none;background:rgba(255,255,255,.05);border-radius:14px;padding:9px 2px 8px;color:#d9d3c4;font-family:var(--sans,sans-serif);font-size:10px;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,color .15s}
+.ql-menu{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px}
+.ql-mi{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;border:none;background:rgba(255,255,255,.05);border-radius:14px;padding:12px 2px 10px;color:#d9d3c4;font-family:var(--sans,sans-serif);font-size:10px;font-weight:600;cursor:pointer;transition:transform .15s,background .15s,color .15s}
 .ql-mi:hover{transform:translateY(-2px);background:rgba(217,180,95,.14);color:var(--ouro)}
 .ql-mi em{position:absolute;top:3px;right:5px;font-style:normal;font-size:8px;font-weight:800;color:var(--ouro)}
-.ql-toast{position:absolute;left:50%;top:10px;transform:translate(-50%,-140%);display:flex;align-items:center;gap:8px;max-width:90%;background:linear-gradient(145deg,#f3d27a,#d9b45f);color:#2a1f12;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:9;opacity:0;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .25s;pointer-events:none}
+.ql-toast{position:absolute;left:50%;top:54px;transform:translate(-50%,-140%);display:flex;align-items:center;gap:8px;max-width:90%;background:linear-gradient(145deg,#f3d27a,#d9b45f);color:#2a1f12;border-radius:999px;padding:7px 14px;font-size:11px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.5);z-index:9;opacity:0;transition:transform .35s cubic-bezier(.2,1.3,.4,1),opacity .25s;pointer-events:none}
 .ql-toast.on{transform:translate(-50%,0);opacity:1}
 .ql-novas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 2px}
 .ql-badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 10px;font-size:10px;font-weight:800;letter-spacing:.03em}
@@ -429,17 +432,19 @@ button.ql-modo{flex-direction:row;align-items:center;gap:12px}
 .ql-rec{background:rgba(255,255,255,.05);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;gap:2px}
 .ql-rec b{font-size:15px;color:var(--ouro);font-variant-numeric:tabular-nums}
 .ql-rec span{font-size:10px;color:#b9b3a4}
+.ql-desist{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}
 .ql-chip.urg{border-color:#e0675f;color:#ffb3ad;background:rgba(224,103,95,.14);animation:qlPulso 1s infinite}
 @keyframes qlPulso{50%{opacity:.6}}
 .ql-voltarb{display:inline-flex;align-items:center;gap:4px}
+@media (max-height:700px){.ql-modo{padding:9px 12px}.ql-mi{padding:9px 2px 8px}}
 @media (max-height:640px){.ql-home{gap:8px}.ql-marca p,.ql-modo-txt small{display:none}.ql-modo{padding:8px 10px}.ql-modo-ico{width:32px;height:32px}.ql-hero{padding:10px 14px}.ql-marca .ql-logo{width:28px;height:28px}}
-@media (max-height:560px) and (orientation:landscape){.ql-home{flex-direction:row;align-items:center;gap:14px}.ql-home-a,.ql-home-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.ql-marca p{display:block}}
+@media (max-height:560px) and (orientation:landscape){.ql-home{flex-direction:row;align-items:center;gap:14px}.ql-home-a,.ql-home-b{flex:1;min-width:0;gap:8px}.ql-home-b{justify-content:center}.ql-marca p{display:block}}
 @media (prefers-reduced-motion:reduce){.ql-chip.urg{animation:none}.ql-toast{transition:none}}
 @media (prefers-reduced-motion:reduce){.ql-slot.rolando,.ql-slot.pousou,.ql-cell.tile.ok{animation:none}}
 `;
 
 let _ql = {
-  aberto: false, tela: 'inicio', anterior: 'inicio', modo: 'dia', dia: '', letras: null, dif: 'medio', sessao: null, resultado: null, ultimo: null, recentes: [], errosVerif: 0, verificacoes: 0,
+  aberto: false, tela: 'inicio', anterior: 'inicio', modo: 'dia', dia: '', letras: null, dif: 'medio', sessao: null, resultado: null, ultimo: null, recentes: [], pausaEm: 0, solucao: null, errosVerif: 0, verificacoes: 0,
   board: [], sel: null, status: 'jogando', erros: [],
   acum: 0, tIni: null, tempoFinal: 0, aviso: '',
   rolando: false, jaRolou: false, primeiraVez: false, suprimirClique: false,
@@ -540,7 +545,7 @@ function qlRender() {
   else if (t === 'resumo') body.innerHTML = qlResumoHtml();
   else {
     body.innerHTML = qlJogoHtml();
-    if (_ql.status === 'venceu' && _ql.modo === 'dia') qlIniciarContagem();
+    if ((_ql.status === 'venceu' || _ql.status === 'desistiu') && _ql.modo === 'dia') qlIniciarContagem();
   }
   body.scrollTop = 0;
   qlAjustarRelogio();
@@ -619,8 +624,9 @@ function qlJogoHtml() {
       <button class="ql-btn sec" onclick="qlInicio()">Início</button>`;
   }
   const venceu = _ql.status === 'venceu';
+  const desistiu = _ql.status === 'desistiu';
   const rel = qlRestanteMs();
-  const tempo = rel !== null ? rel : (venceu ? _ql.tempoFinal : qlTempoMs());
+  const tempo = rel !== null ? rel : (venceu || desistiu ? _ql.tempoFinal : qlTempoMs());
   const cab = `
     <div class="ql-head">
       <div class="ql-title"><button type="button" class="ql-icbtn" aria-label="Voltar ao início" onclick="qlInicio()">${qlIcon('esq', 17)}</button><span>Dados Cruzados</span></div>
@@ -632,10 +638,13 @@ function qlJogoHtml() {
       <span class="ql-chip${rel !== null && rel < 30000 && _ql.sessao.fimEm ? ' urg' : ''}">${qlIcon('relogio', 13)} <span id="qlTempo">${qlFormatarTempo(tempo)}</span></span>
       <span>${qlEsc(qlRotuloModo())}</span>
     </div>`;
+  const rs = _ql.sessao;
+  const desist = !venceu && !desistiu ? `<button type="button" class="ql-link" onclick="qlDesistir()">${qlIcon('bandeira', 14)} ${rs && rs.tipo === 'relogio' ? 'Pular grade' : 'Desistir'}</button>` : '';
   const rodape = `
     <div class="ql-rodape">
-      <button type="button" class="ql-link" id="qlSomBtn" onclick="qlAlternarSom()">${qlSomBtnHtml()}</button>
+      <button type="button" class="ql-link" id="qlSomBtn" onclick="qlAlternarSom()">${qlSomBtnHtml()}</button>${desist}
     </div>`;
+  if (desistiu) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlDesistiuHtml()}${rodape}`;
   if (venceu) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlFimHtml()}${rodape}`;
   return `${cab}
     <div class="ql-msg" id="qlMsg" role="status" aria-live="polite"></div>
@@ -865,8 +874,10 @@ function qlChecarVitoria() {
 }
 
 function qlIr(tela) {
+  if (_ql.tela === 'jogo' && tela !== 'jogo') qlPausar();
   if (['inicio', 'jogo', 'resumo'].includes(_ql.tela)) _ql.anterior = _ql.tela;
   _ql.tela = tela;
+  if (tela === 'jogo') qlRetomar();
   qlRender();
   if (tela === 'jogo') qlTentarRolar();
 }
@@ -1058,7 +1069,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '1.1';
+const QL_VERSAO = '1.2';
 
 let _qlAudio = null;
 
@@ -1547,13 +1558,14 @@ function qlNovaGrade(letras, opts) {
   _ql.errosVerif = 0;
   _ql.verificacoes = 0;
   _ql.resultado = null;
+  _ql.pausaEm = 0;
   _ql.jaRolou = !!opts.semRolagem;
   _ql.tela = 'jogo';
   const salvo = opts.salvo;
   if (salvo) {
     _ql.board = salvo.board;
     _ql.acum = salvo.acum || 0;
-    _ql.status = salvo.status === 'venceu' ? 'venceu' : 'jogando';
+    _ql.status = salvo.status === 'venceu' || salvo.status === 'desistiu' ? salvo.status : 'jogando';
     _ql.tempoFinal = salvo.tempo || 0;
     _ql.jaRolou = true;
     if (_ql.status === 'jogando' && _ql.board.some(v => v !== null)) _ql.tIni = Date.now();
@@ -1667,6 +1679,7 @@ function qlInicio() {
 
 function qlVoltar() {
   _ql.tela = _ql.anterior || 'inicio';
+  if (_ql.tela === 'jogo') qlRetomar();
   qlRender();
   if (_ql.tela === 'jogo') qlTentarRolar();
 }
@@ -1725,11 +1738,12 @@ function qlInicioHtml() {
   const feitas = QL_CONQ.filter(d => salvas[d.id]).length;
   const salvo = qlLerDiaSalvo();
   const resolvido = !!(salvo && salvo.dia === qlHoje() && salvo.status === 'venceu');
-  const andamento = !!(salvo && salvo.dia === qlHoje() && salvo.status !== 'venceu' && (salvo.board || []).some(v => v !== null));
+  const viuResposta = !!(salvo && salvo.dia === qlHoje() && salvo.status === 'desistiu');
+  const andamento = !!(salvo && salvo.dia === qlHoje() && salvo.status !== 'venceu' && salvo.status !== 'desistiu' && (salvo.board || []).some(v => v !== null));
   let difUlt = 'medio';
   try { difUlt = localStorage.getItem(QL_DIF_KEY) || 'medio'; } catch (e) {}
-  const heroTxt = resolvido ? `Resolvido em ${qlFormatarTempo(salvo.tempo || 0)}` : (andamento ? 'Você já começou. Continue de onde parou.' : 'Um desafio novo está esperando por você.');
-  const heroCta = resolvido ? 'Ver resultado' : (andamento ? 'Continuar' : 'Jogar agora');
+  const heroTxt = viuResposta ? 'Você viu a resposta de hoje. Volte amanhã!' : resolvido ? `Resolvido em ${qlFormatarTempo(salvo.tempo || 0)}` : (andamento ? 'Você já começou. Continue de onde parou.' : 'Um desafio novo está esperando por você.');
+  const heroCta = resolvido || viuResposta ? 'Ver resultado' : (andamento ? 'Continuar' : 'Jogar agora');
   const difs = ['facil', 'medio', 'dificil'].map(d =>
     `<button type="button" class="ql-dif${d === difUlt ? ' ult' : ''}" onclick="qlJogarLivre('${d}')"><i>${QL_DIF_PIPS[d]}</i> ${QL_DIF_NOMES[d]}</button>`).join('');
   const melhorLivre = Math.min(...['facil', 'medio', 'dificil'].map(d => recs.livre[d] || Infinity));
@@ -1794,6 +1808,112 @@ async function qlCompartilharTexto() {
     if (e && e.name === 'AbortError') return;
   }
   qlToast('Não foi possível compartilhar neste aparelho.');
+}
+
+
+async function qlCarregarSolucoes() {
+  if (!window._qlSolucoes) {
+    window._qlSolucoes = (async () => {
+      try {
+        const base = typeof BASE !== 'undefined' ? BASE : '';
+        const r = await fetch(base + QL_SOLUCOES_URL);
+        if (!r.ok) throw new Error('http');
+        return await r.json();
+      } catch (e) {
+        console.warn('[Dados Cruzados] soluções indisponíveis:', e && e.message);
+        window._qlSolucoes = null;
+        return null;
+      }
+    })();
+  }
+  return window._qlSolucoes;
+}
+
+function qlPausar() {
+  if (_ql.tela !== 'jogo' || _ql.status !== 'jogando') return;
+  if (_ql.tIni) { _ql.acum = qlTempoMs(); _ql.tIni = null; }
+  const s = _ql.sessao;
+  if (s && s.tipo === 'relogio' && s.fimEm && !s.fim) _ql.pausaEm = Date.now();
+  if (_ql.timers.relogio) { clearInterval(_ql.timers.relogio); _ql.timers.relogio = null; }
+}
+
+function qlRetomar() {
+  const s = _ql.sessao;
+  if (_ql.pausaEm) {
+    if (s && s.fimEm) s.fimEm += Date.now() - _ql.pausaEm;
+    _ql.pausaEm = 0;
+  }
+  if (_ql.status === 'jogando' && !_ql.tIni && _ql.board.some(v => v !== null)) _ql.tIni = Date.now();
+}
+
+function qlMontarSolucao(rows) {
+  const T = QL_TAM;
+  const linhas = rows.split('/');
+  const h = linhas.length;
+  const w = Math.max(...linhas.map(l => l.length));
+  const ox = Math.floor((T - w) / 2);
+  const oy = Math.floor((T - h) / 2);
+  const usados = new Set();
+  const board = new Array(T * T).fill(null);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < linhas[y].length; x++) {
+      const c = linhas[y][x];
+      if (c === '.') continue;
+      let idx = -1;
+      for (let i = 0; i < _ql.letras.length; i++) {
+        if (_ql.letras[i] === c && !usados.has(i)) { idx = i; break; }
+      }
+      if (idx < 0) return null;
+      usados.add(idx);
+      board[(oy + y) * T + ox + x] = idx;
+    }
+  }
+  return board;
+}
+
+async function qlDesistir() {
+  if (!qlPodeJogar()) return;
+  const s = _ql.sessao;
+  if (s && s.tipo === 'relogio') { qlProximaGrade(); return; }
+  const aviso = s ? 'Desistir encerra esta maratona. Ver uma resposta?' : 'Desistir e ver uma resposta possível?';
+  if (!window.confirm(aviso)) return;
+  const sol = await qlCarregarSolucoes();
+  const rows = sol && sol[_ql.letras.join('')];
+  const board = rows ? qlMontarSolucao(rows) : null;
+  if (!board) { qlAviso('Não há resposta disponível para esta grade', 3200); return; }
+  _ql.tempoFinal = qlTempoMs();
+  _ql.acum = _ql.tempoFinal;
+  _ql.tIni = null;
+  _ql.board = board;
+  _ql.erros = [];
+  _ql.sel = null;
+  _ql.status = 'desistiu';
+  if (s) s.fim = true;
+  qlSalvarDia();
+  qlRender();
+}
+
+function qlDesistiuHtml() {
+  const analise = qlAnalisar();
+  const palavras = analise.palavras.map(p => qlEsc(p.texto)).join(' · ');
+  const s = _ql.sessao;
+  let acoes;
+  if (_ql.modo === 'dia') {
+    acoes = `<button class="ql-btn cheia" onclick="qlInicio()">Início</button>
+        <button class="ql-btn sec" onclick="qlIr('stats')">${qlIcon('grafico', 14)} Estatísticas</button>`;
+  } else if (_ql.modo === 'livre') {
+    acoes = `<button class="ql-btn cheia" onclick="qlComecar('livre',{dif:'${_ql.dif}'})">${qlIcon('girar', 14)} Outra grade</button>
+        <button class="ql-btn sec" onclick="qlInicio()">Início</button>`;
+  } else {
+    acoes = `<button class="ql-btn cheia" onclick="qlJogarMaratona()">${qlIcon('bandeira', 14)} Nova maratona</button>
+        <button class="ql-btn sec" onclick="qlInicio()">Início</button>`;
+  }
+  return `<div class="ql-fim ql-desist">
+      <div class="ql-fim-titulo">Uma resposta possível</div>
+      <div class="ql-fim-pal">${palavras}</div>
+      ${_ql.modo === 'dia' ? `<div class="ql-prox">${qlIcon('relogio', 13)} Próximo desafio em <b id="qlContagem">${qlFormatarContagem(qlSegundosAteMeiaNoite())}</b></div>` : ''}
+      <div class="ql-acoes" style="width:100%">${acoes}</div>
+    </div>`;
 }
 
 window.abrirQLess = qlAbrir;
