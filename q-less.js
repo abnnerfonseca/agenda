@@ -100,7 +100,7 @@ const QL_ICONS = {
   cadeado: [['M6 11 H18 V20 H6 Z', 'a'], 'M8.5 11 V8 A3.5 3.5 0 0 1 15.5 8 V11'],
   alvo: ['M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z', 'M16 12 A4 4 0 1 1 8 12 A4 4 0 1 1 16 12 Z', 'M12 12 V12.1'],
   bandeira: [['M5 21 V4 M5 5 H18 L15.5 9 L18 13 H5', 'a']],
-  medalha: [['M16 14 A5 5 0 1 1 8 14 A5 5 0 1 1 16 14 Z', 'a'], 'M8.5 10.3 L6.5 3.5 H10 L12 8 M15.5 10.3 L17.5 3.5 H14'],
+  medalha: [['M17.5 15 A5.5 5.5 0 1 1 6.5 15 A5.5 5.5 0 1 1 17.5 15 Z', 'a'], 'M8 3 L10.4 8.6 M16 3 L13.6 8.6 M9.6 15.2 L11.4 17 L14.6 13.4'],
   x: ['M6 6 L18 18 M18 6 L6 18'],
   ajuda: [
     ['M21 12 A9 9 0 1 1 3 12 A9 9 0 1 1 21 12 Z', 'a'],
@@ -375,9 +375,9 @@ const QL_CSS = `
 }
 .ql-body.ql-inicio{overflow-y:auto}
 .ql-home *{box-sizing:border-box}
-.ql-home{display:flex;flex-direction:column;gap:14px;padding-right:0;flex:1 1 auto;justify-content:flex-start}
+.ql-home{display:flex;flex-direction:column;gap:14px;padding:22px 0 0;flex:1 1 auto;justify-content:flex-start}
 .ql-home-a{flex:none;display:flex;flex-direction:column;gap:12px}
-.ql-home-b{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-evenly;gap:10px;min-height:0}
+.ql-home-b{flex:1 1 auto;display:flex;flex-direction:column;justify-content:flex-start;gap:12px;min-height:0}
 .ql-marca{text-align:center;padding-top:4px}
 .ql-marca .ql-logo{filter:drop-shadow(0 4px 12px rgba(217,180,95,.35))}
 .ql-marca h1{margin:2px 0 0;font-family:var(--sans,sans-serif);font-size:clamp(22px,7vw,30px);font-weight:800;color:#fff;letter-spacing:.01em;line-height:1.1}
@@ -387,9 +387,13 @@ const QL_CSS = `
 .ql-hero-rot{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro)}
 .ql-hero-t{font-size:15px;font-weight:700;line-height:1.3}
 .ql-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;background:linear-gradient(145deg,#f3d27a,#d9b45f);color:#2a1f12;border-radius:999px;padding:9px 18px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 0 #8d6b1c}
-.ql-modos{display:flex;flex-direction:column;gap:8px}
+.ql-modos{display:flex;flex-direction:column;gap:10px;flex:1 1 auto;min-height:0}
 .ql-modo{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.05);border-radius:16px;padding:13px 14px;color:#f1ece1;font-family:var(--sans,sans-serif);cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
 button.ql-modo{flex-direction:row;align-items:center;gap:12px}
+.ql-modo{flex:1 1 auto;justify-content:center}
+button.ql-modo{max-height:96px}
+div.ql-modo{gap:10px;flex:0 0 auto}
+.ql-menu{margin-top:auto}
 .ql-modo:hover{transform:translateY(-2px);background:rgba(255,255,255,.09);border-color:rgba(217,180,95,.45)}
 .ql-modo-topo{display:flex;align-items:center;gap:12px}
 .ql-modo-ico{width:40px;height:40px;border-radius:12px;background:rgba(217,180,95,.14);color:var(--ouro);display:flex;align-items:center;justify-content:center;flex:none}
@@ -436,29 +440,55 @@ button.ql-modo{flex-direction:row;align-items:center;gap:12px}
 .ql-chip.urg{border-color:#e0675f;color:#ffb3ad;background:rgba(224,103,95,.14);animation:qlPulso 1s infinite}
 @keyframes qlPulso{50%{opacity:.6}}
 .ql-voltarb{display:inline-flex;align-items:center;gap:4px}
+.ql-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:3px}
+.ql-seg .ql-dif{border:none;background:transparent;color:#b9b3a4;border-radius:999px;padding:9px 0;font-family:var(--sans,sans-serif);font-size:12px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;white-space:nowrap}
+.ql-seg .ql-dif:hover{background:rgba(255,255,255,.08);transform:none;border:none;color:#fff}
+.ql-seg .ql-dif.on{background:linear-gradient(145deg,#f3d27a,#d9b45f);color:#2a1f12;box-shadow:0 2px 0 #8d6b1c}
+.ql-seg .ql-dif i{font-style:normal;color:inherit;opacity:.75;letter-spacing:1px;margin-right:3px}
+.ql-cta-full{width:100%;justify-content:center;border:none;cursor:pointer;font-family:var(--sans,sans-serif);margin-top:0;padding:10px 18px;transition:transform .15s}
+.ql-cta-full:hover{transform:translateY(-2px)}
+.ql-streak{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:#d8cfc0}
+.ql-streak svg{color:#8a8372}
+.ql-streak.on svg{color:#ff9a3c}
+.ql-streak b{color:#fff;font-size:14px}
+.ql-streak-m{font-size:10px;color:var(--ouro);letter-spacing:.04em;text-transform:uppercase;margin-left:2px}
+.ql-pop{font-family:var(--sans,sans-serif);position:absolute;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.55);opacity:0;transition:opacity .25s}
+.ql-pop.on{opacity:1}
+.ql-pop-card{width:100%;max-width:320px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;background:linear-gradient(160deg,#3a1a18,#1c100e);border:1px solid rgba(217,180,95,.6);border-radius:22px;padding:22px 18px 18px;box-shadow:0 20px 50px rgba(0,0,0,.6);transform:scale(.8);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.ql-pop.on .ql-pop-card{transform:scale(1)}
+.ql-pop-medalha{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,#f3d27a,#d9b45f);color:#2a1f12;box-shadow:0 4px 0 #8d6b1c,0 0 30px rgba(243,210,122,.45)}
+.ql-pop-tit{font-size:15px;font-weight:800;color:#fff}
+.ql-pop-i{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:rgba(255,255,255,.06);border-radius:14px;padding:8px 10px}
+.ql-pop-ico{width:36px;height:36px;border-radius:50%;background:rgba(217,180,95,.2);color:var(--ouro);display:flex;align-items:center;justify-content:center;flex:none}
+.ql-pop-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ql-pop-t b{font-size:13px;color:#fff}
+.ql-pop-t small{font-size:11px;color:#b9b3a4;line-height:1.3}
+.ql-pop .ql-btn{width:100%;margin-top:4px}
 @media (max-height:700px){.ql-modo{padding:9px 12px}.ql-mi{padding:9px 2px 8px}}
-@media (max-height:640px){.ql-home{gap:8px}.ql-marca p,.ql-modo-txt small{display:none}.ql-modo{padding:8px 10px}.ql-modo-ico{width:32px;height:32px}.ql-hero{padding:10px 14px}.ql-marca .ql-logo{width:28px;height:28px}}
-@media (max-height:560px) and (orientation:landscape){.ql-home{flex-direction:row;align-items:center;gap:14px}.ql-home-a,.ql-home-b{flex:1;min-width:0;gap:8px}.ql-home-b{justify-content:center}.ql-marca p{display:block}}
-@media (prefers-reduced-motion:reduce){.ql-chip.urg{animation:none}.ql-toast{transition:none}}
+@media (max-height:600px){.ql-marca .ql-logo{display:none}.ql-hero-t{font-size:13px}.ql-streak{font-size:11px}.ql-seg .ql-dif{padding:7px 0}.ql-cta-full{padding:8px 16px}}
+@media (max-height:640px){.ql-home{gap:8px;padding-top:6px}.ql-marca p,.ql-modo-txt small{display:none}.ql-modo{padding:8px 10px}.ql-modo-ico{width:32px;height:32px}.ql-hero{padding:10px 14px}.ql-marca .ql-logo{width:28px;height:28px}}
+@media (max-height:560px) and (orientation:landscape){.ql-home{flex-direction:row;align-items:center;gap:14px;padding-top:0}.ql-modo{max-height:none}.ql-home-a,.ql-home-b{flex:1;min-width:0;gap:8px}.ql-home-b{justify-content:center}.ql-marca p{display:block}.ql-seg .ql-dif{padding:6px 0}.ql-modo-topo{padding-right:36px}.ql-modo{padding:8px 10px}.ql-hero{padding:10px 14px}.ql-cta-full{padding:7px 14px}}
+@media (prefers-reduced-motion:reduce){.ql-chip.urg{animation:none}.ql-toast,.ql-pop,.ql-pop-card{transition:none}}
 @media (prefers-reduced-motion:reduce){.ql-slot.rolando,.ql-slot.pousou,.ql-cell.tile.ok{animation:none}}
 `;
 
 let _ql = {
-  aberto: false, tela: 'inicio', anterior: 'inicio', modo: 'dia', dia: '', letras: null, dif: 'medio', sessao: null, resultado: null, ultimo: null, recentes: [], pausaEm: 0, solucao: null, errosVerif: 0, verificacoes: 0,
+  aberto: false, tela: 'inicio', anterior: 'inicio', modo: 'dia', dia: '', letras: null, dif: 'medio', difSel: '', sessao: null, resultado: null, ultimo: null, recentes: [], pausaEm: 0, solucao: null, errosVerif: 0, verificacoes: 0,
   board: [], sel: null, status: 'jogando', erros: [],
   acum: 0, tIni: null, tempoFinal: 0, aviso: '',
   rolando: false, jaRolou: false, primeiraVez: false, suprimirClique: false,
-  timers: { aviso: null, relogio: null, contagem: null, rolagem: null, avanco: null, toast: null },
+  timers: { aviso: null, relogio: null, contagem: null, rolagem: null, avanco: null, toast: null, pop: null },
 };
 
 function qlLimparTimers() {
   const t = _ql.timers;
-  ['aviso', 'contagem', 'rolagem', 'avanco', 'toast'].forEach(k => { if (t[k]) clearTimeout(t[k]); t[k] = null; });
+  ['aviso', 'contagem', 'rolagem', 'avanco', 'toast', 'pop'].forEach(k => { if (t[k]) clearTimeout(t[k]); t[k] = null; });
   if (t.relogio) clearInterval(t.relogio);
   if (t.contagem) clearInterval(t.contagem);
   if (t.rolagem) clearInterval(t.rolagem);
   t.relogio = null;
   _ql.rolando = false;
+  qlFecharPop();
 }
 
 function qlTempoMs() {
@@ -664,8 +694,10 @@ function qlFimHtml() {
   const analise = qlAnalisar();
   const palavras = analise.palavras.map(p => qlEsc(p.texto)).join(' · ');
   const res = _ql.resultado;
-  const emblemas = res ? res.novos.map(n => `<span class="ql-badge rec">${qlIcon('estrela', 12)} ${qlEsc(n)}</span>`).join('')
-    + res.conq.map(d => `<span class="ql-badge conq">${qlIcon('medalha', 12)} ${qlEsc(d.nome)}</span>`).join('') : '';
+  const seqDia = modo === 'dia' ? qlSequenciaAtual(qlLerStats(), qlHoje()) : 0;
+  const emblemaSeq = seqDia > 0 ? `<span class="ql-badge rec">${qlIcon('chama', 12)} ${seqDia} ${seqDia === 1 ? 'dia seguido' : 'dias seguidos'}</span>` : '';
+  const emblemas = emblemaSeq + (res ? res.novos.map(n => `<span class="ql-badge rec">${qlIcon('estrela', 12)} ${qlEsc(n)}</span>`).join('')
+    + res.conq.map(d => `<span class="ql-badge conq">${qlIcon('medalha', 12)} ${qlEsc(d.nome)}</span>`).join('') : '');
   const s = _ql.sessao;
   let acoes;
   if (modo === 'dia') {
@@ -1069,7 +1101,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '1.2';
+const QL_VERSAO = '1.3';
 
 let _qlAudio = null;
 
@@ -1497,9 +1529,13 @@ function qlToast(html) {
 
 function qlAvisarConquistas(lista) {
   if (!lista || !lista.length) return;
-  const nomes = lista.map(d => qlEsc(d.nome)).join(', ');
-  qlToast(`${qlIcon('medalha', 16)} Conquista${lista.length > 1 ? 's' : ''}: ${nomes}`);
   qlSomConquista();
+  const s = _ql.sessao;
+  if (s && s.tipo === 'relogio') {
+    qlToast(`${qlIcon('medalha', 16)} ${lista.map(d => qlEsc(d.nome)).join(', ')}`);
+    return;
+  }
+  qlPopup(lista);
 }
 
 function qlSomConquista() {
@@ -1737,16 +1773,26 @@ function qlInicioHtml() {
   const salvas = qlLerConq();
   const feitas = QL_CONQ.filter(d => salvas[d.id]).length;
   const salvo = qlLerDiaSalvo();
-  const resolvido = !!(salvo && salvo.dia === qlHoje() && salvo.status === 'venceu');
-  const viuResposta = !!(salvo && salvo.dia === qlHoje() && salvo.status === 'desistiu');
-  const andamento = !!(salvo && salvo.dia === qlHoje() && salvo.status !== 'venceu' && salvo.status !== 'desistiu' && (salvo.board || []).some(v => v !== null));
-  let difUlt = 'medio';
-  try { difUlt = localStorage.getItem(QL_DIF_KEY) || 'medio'; } catch (e) {}
-  const heroTxt = viuResposta ? 'Você viu a resposta de hoje. Volte amanhã!' : resolvido ? `Resolvido em ${qlFormatarTempo(salvo.tempo || 0)}` : (andamento ? 'Você já começou. Continue de onde parou.' : 'Um desafio novo está esperando por você.');
+  const hoje = qlHoje();
+  const doDia = !!(salvo && salvo.dia === hoje);
+  const resolvido = doDia && salvo.status === 'venceu';
+  const viuResposta = doDia && salvo.status === 'desistiu';
+  const andamento = doDia && !resolvido && !viuResposta && (salvo.board || []).some(v => v !== null);
+  let dif = _ql.difSel;
+  if (!dif) { try { dif = localStorage.getItem(QL_DIF_KEY); } catch (e) {} }
+  if (!QL_DIF_NOMES[dif]) dif = 'medio';
+  const st = qlLerStats();
+  const seq = qlSequenciaAtual(st, hoje);
+  const heroTxt = viuResposta ? 'Você viu a resposta de hoje. Volte amanhã!' : (resolvido ? `Resolvido em ${qlFormatarTempo(salvo.tempo || 0)}` : (andamento ? 'Você já começou. Continue de onde parou.' : 'Um desafio novo está esperando por você.'));
   const heroCta = resolvido || viuResposta ? 'Ver resultado' : (andamento ? 'Continuar' : 'Jogar agora');
-  const difs = ['facil', 'medio', 'dificil'].map(d =>
-    `<button type="button" class="ql-dif${d === difUlt ? ' ult' : ''}" onclick="qlJogarLivre('${d}')"><i>${QL_DIF_PIPS[d]}</i> ${QL_DIF_NOMES[d]}</button>`).join('');
-  const melhorLivre = Math.min(...['facil', 'medio', 'dificil'].map(d => recs.livre[d] || Infinity));
+  let seqTxt;
+  if (seq > 0 && resolvido) seqTxt = `<b>${seq}</b> ${seq === 1 ? 'dia seguido' : 'dias seguidos'}`;
+  else if (seq > 0) seqTxt = `<b>${seq}</b> ${seq === 1 ? 'dia seguido' : 'dias seguidos'} · feche hoje para manter`;
+  else seqTxt = 'Comece sua sequência hoje';
+  const melhorSeq = st.melhorSequencia > seq ? `<span class="ql-streak-m">Recorde: ${st.melhorSequencia}</span>` : '';
+  const seg = ['facil', 'medio', 'dificil'].map(d =>
+    `<button type="button" role="radio" aria-checked="${d === dif}" class="ql-dif${d === dif ? ' on' : ''}" onclick="qlSelDif('${d}')"><i>${QL_DIF_PIPS[d]}</i> ${QL_DIF_NOMES[d]}</button>`).join('');
+  const recDif = recs.livre[dif];
   return `
     <div class="ql-home">
       <div class="ql-home-a">
@@ -1756,8 +1802,9 @@ function qlInicioHtml() {
           <p>Doze dados, uma grade e todas as palavras conectadas.</p>
         </div>
         <button type="button" class="ql-hero" onclick="qlJogarDia()">
-          <span class="ql-hero-rot">${qlIcon('relogio', 12)} Desafio do dia · ${qlDataExtenso(qlHoje())}</span>
+          <span class="ql-hero-rot">${qlIcon('relogio', 12)} Desafio do dia · ${qlDataExtenso(hoje)}</span>
           <span class="ql-hero-t">${heroTxt}</span>
+          <span class="ql-streak${seq > 0 ? ' on' : ''}">${qlIcon('chama', 14)} <span>${seqTxt}</span>${melhorSeq}</span>
           <span class="ql-cta">${heroCta} ${qlIcon('dir', 14)}</span>
         </button>
       </div>
@@ -1767,9 +1814,10 @@ function qlInicioHtml() {
             <div class="ql-modo-topo">
               <span class="ql-modo-ico">${qlIcon('girar', 22)}</span>
               <span class="ql-modo-txt"><b>Livre</b><small>Sem pressa, grades sem fim</small></span>
-              <span class="ql-modo-rec">${melhorLivre < Infinity ? `Recorde<br><b>${qlFormatarTempo(melhorLivre)}</b>` : ''}</span>
+              <span class="ql-modo-rec">Recorde · ${QL_DIF_NOMES[dif]}<br><b>${recDif ? qlFormatarTempo(recDif) : '-'}</b></span>
             </div>
-            <div class="ql-difs">${difs}</div>
+            <div class="ql-seg" role="radiogroup" aria-label="Dificuldade">${seg}</div>
+            <button type="button" class="ql-cta ql-cta-full" onclick="qlJogarLivre('${dif}')">Jogar ${QL_DIF_NOMES[dif]} ${qlIcon('dir', 14)}</button>
           </div>
           <button type="button" class="ql-modo" onclick="qlJogarRelogio()">
             <span class="ql-modo-ico">${qlIcon('relogio', 22)}</span>
@@ -1914,6 +1962,48 @@ function qlDesistiuHtml() {
       ${_ql.modo === 'dia' ? `<div class="ql-prox">${qlIcon('relogio', 13)} Próximo desafio em <b id="qlContagem">${qlFormatarContagem(qlSegundosAteMeiaNoite())}</b></div>` : ''}
       <div class="ql-acoes" style="width:100%">${acoes}</div>
     </div>`;
+}
+
+
+function qlSelDif(d) {
+  if (!QL_DIF_NOMES[d]) return;
+  _ql.difSel = d;
+  try { localStorage.setItem(QL_DIF_KEY, d); } catch (e) {}
+  const top = document.getElementById('qlBody').scrollTop;
+  qlRender();
+  document.getElementById('qlBody').scrollTop = top;
+}
+
+function qlPopup(lista) {
+  const box = document.querySelector('.ql-box');
+  if (!box) return;
+  qlFecharPop();
+  const el = document.createElement('div');
+  el.id = 'qlPop';
+  el.className = 'ql-pop';
+  el.setAttribute('role', 'dialog');
+  el.setAttribute('aria-label', 'Conquista desbloqueada');
+  el.onclick = qlFecharPop;
+  const itens = lista.map(d => `
+    <div class="ql-pop-i">
+      <span class="ql-pop-ico">${qlIcon(d.icone, 22)}</span>
+      <span class="ql-pop-t"><b>${qlEsc(d.nome)}</b><small>${qlEsc(d.desc)}</small></span>
+    </div>`).join('');
+  el.innerHTML = `<div class="ql-pop-card" onclick="event.stopPropagation()">
+      <div class="ql-pop-medalha">${qlIcon('medalha', 30)}</div>
+      <div class="ql-pop-tit">${lista.length > 1 ? 'Conquistas desbloqueadas!' : 'Conquista desbloqueada!'}</div>
+      ${itens}
+      <button type="button" class="ql-btn cheia" onclick="qlFecharPop()">Legal!</button>
+    </div>`;
+  box.appendChild(el);
+  requestAnimationFrame(() => el.classList.add('on'));
+  _ql.timers.pop = setTimeout(qlFecharPop, 6000);
+}
+
+function qlFecharPop() {
+  if (_ql.timers.pop) { clearTimeout(_ql.timers.pop); _ql.timers.pop = null; }
+  const el = document.getElementById('qlPop');
+  if (el) el.remove();
 }
 
 window.abrirQLess = qlAbrir;
