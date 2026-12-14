@@ -318,7 +318,7 @@ const QL_CSS = `
 .ql-cell{min-width:0;min-height:0;overflow:hidden;border:none;border-radius:22%;background:rgba(217,180,95,.07);padding:0;cursor:pointer;font-family:var(--sans,sans-serif);font-weight:800;font-size:calc(min(100cqw,100cqh) / var(--n) * .58);line-height:1;color:var(--tinta);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .ql-cell.vazia:hover{background:rgba(217,180,95,.16)}
 .ql-cell.alvo{background:rgba(217,180,95,.14)}
-.ql-cell.tile,.ql-slot.cheio,.ql-ghost,.ql-mini{background:linear-gradient(145deg,var(--d-face1,#fdf7e6) 0%,var(--d-face2,#efe4c4) 55%,var(--d-face3,#dccda3) 100%);color:var(--d-letra,var(--tinta));font-family:var(--sans,sans-serif);font-weight:800;box-shadow:inset 0 1px 0 var(--d-brilho,rgba(255,255,255,.9)),inset 0 -2px 3px rgba(0,0,0,.16),0 2px 0 var(--d-lado,#a99560);touch-action:none;cursor:grab;-webkit-touch-callout:none}
+.ql-cell.tile,.ql-slot.cheio,.ql-ghost,.ql-mini{background:var(--d-tex,none),linear-gradient(145deg,var(--d-face1,#fdf7e6) 0%,var(--d-face2,#efe4c4) 55%,var(--d-face3,#dccda3) 100%);color:var(--d-letra,var(--tinta));font-family:var(--sans,sans-serif);font-weight:800;box-shadow:inset 0 1px 0 var(--d-brilho,rgba(255,255,255,.9)),inset 0 -2px 3px rgba(0,0,0,.16),0 2px 0 var(--d-lado,#a99560);touch-action:none;cursor:grab;-webkit-touch-callout:none}
 .ql-cell.tile.sel{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 #a99560,0 0 0 2px var(--ouro),0 0 10px rgba(217,180,95,.6);z-index:1}
 .ql-cell.tile.erro{background:linear-gradient(145deg,#f7cbc7,#dc8f8a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 #9d4a46}
 .ql-cell.tile.ok{background:linear-gradient(145deg,#fbe9a8,#e0b84e);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 #8d6b1c;animation:qlOnda .6s ease both;animation-delay:calc(var(--w) * 70ms);cursor:default;touch-action:manipulation}
@@ -336,7 +336,11 @@ const QL_CSS = `
 @keyframes qlRolar{0%{transform:translate(var(--dx,0),-170px) rotate(var(--rot,200deg)) rotateX(300deg) scale(1.3);opacity:0}15%{opacity:1}65%{transform:translate(0,8px) rotate(calc(var(--rot,200deg) * -.08)) rotateX(-12deg) scale(1)}82%{transform:translateY(-9px) rotate(2deg)}100%{transform:none}}
 @keyframes qlPouso{0%{transform:translateY(-5px) scale(1.06)}100%{transform:none}}
 @keyframes qlOnda{0%{transform:scale(1)}45%{transform:scale(1.15)}100%{transform:scale(1)}}
-.ql-ferr{display:flex;justify-content:center;flex-wrap:nowrap;gap:5px;margin-bottom:6px}
+.ql-ferr{display:flex;justify-content:center;align-items:center;flex-wrap:nowrap;gap:8px;width:100%;max-width:400px;max-width:min(400px,60dvh);margin:0 auto 6px}
+.ql-ferr .ql-btn.grande{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 10px;font-size:13px}
+.ql-setas{display:flex;gap:5px;flex:none}
+.ql-ferr1{display:flex;gap:8px;width:100%;max-width:400px;max-width:min(400px,60dvh);margin:0 auto 10px}
+.ql-btn.med{flex:1;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:0 8px;font-size:12px}
 .ql-rodape{display:flex;justify-content:center;gap:18px;padding-top:0}
 .ql-link{background:none;border:none;color:#a8a396;font-family:var(--sans,sans-serif);font-size:11px;letter-spacing:.04em;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:4px}
 .ql-link:hover{color:var(--ouro)}
@@ -344,9 +348,11 @@ const QL_CSS = `
 .ql-btn:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgba(0,0,0,.4)}
 .ql-btn.sec{background:rgba(255,255,255,.06);color:#e8e3d8;border:1px solid rgba(255,255,255,.16)}
 .ql-btn.peq{padding:8px 14px;margin:0;white-space:nowrap}
-.ql-btn.seta{padding:8px 0;width:30px;flex:none}
-.ql-btn .ql-i{display:none}
-@media (max-width:400px),(max-height:560px) and (orientation:landscape){.ql-ferr{gap:4px}.ql-btn.peq{padding:8px 11px;font-size:10px}.ql-btn.seta{padding:8px 0;width:27px}.ql-btn .ql-t{display:none}.ql-btn .ql-i{display:inline-flex}}
+.ql-btn.seta{padding:0;width:40px;min-height:40px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:400px){.ql-btn.seta{width:36px;min-height:38px}.ql-setas{gap:4px}.ql-ferr{gap:6px}}
+@media (max-height:700px){.ql-btn.med{min-height:36px;font-size:11px}.ql-ferr1{margin-bottom:6px}.ql-ferr .ql-btn.grande{min-height:40px}.ql-btn.seta{min-height:36px}}
+@media (max-height:660px){.ql-btn.med{min-height:32px;font-size:10px;gap:5px}.ql-btn.med svg{width:14px;height:14px}.ql-ferr1{margin-bottom:4px}.ql-ferr .ql-btn.grande{min-height:36px;font-size:12px}.ql-ferr .ql-btn.grande svg{width:15px;height:15px}.ql-btn.seta{min-height:34px;width:34px}.ql-feltro{padding:7px;margin-bottom:5px}.ql-bandeja{gap:9px 6px}}
+@media (max-height:560px) and (orientation:landscape){.ql-ferr .ql-btn.grande svg{display:none}.ql-ferr .ql-btn.grande{font-size:11px;padding:0 6px}.ql-btn.seta{width:34px;min-height:34px}.ql-ferr{gap:5px}.ql-setas{gap:3px}.ql-btn.med{min-height:34px}}
 .ql-btn:disabled{opacity:.5;cursor:not-allowed}
 .ql-fim{text-align:center}
 .ql-fim-linha{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -379,7 +385,7 @@ const QL_CSS = `
 .ql-body.ql-jogo>*{grid-column:2;min-width:0}
 .ql-body.ql-jogo>.ql-area{display:contents}
 .ql-body.ql-jogo .ql-mesa{grid-column:1;grid-row:1 / 7;margin:0;max-width:none}
-.ql-body.ql-jogo .ql-feltro{grid-column:2;align-self:start}
+.ql-body.ql-jogo .ql-feltro,.ql-body.ql-jogo .ql-ferr1{grid-column:2;align-self:start}
 .ql-body.ql-jogo .ql-rodape{align-self:end}
 }
 .ql-body.ql-inicio{overflow-y:auto}
@@ -457,7 +463,7 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 .ql-slot.cheio.dropalvo{outline:2px solid var(--ouro);outline-offset:2px}
 .ql-slot.embaralhou{animation:qlEmb .38s cubic-bezier(.2,1.2,.4,1) var(--delay,0ms) both}
 @keyframes qlEmb{0%{transform:translateY(-14px) rotate(-16deg) scale(.86);opacity:.35}100%{transform:rotate(var(--r,0deg));opacity:1}}
-.ql-mini{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:16px;line-height:1;transform:rotate(var(--r,0deg));flex:none}
+.ql-mini{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:16px;line-height:1;transform:rotate(var(--r,0deg));flex:none}
 .ql-sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .ql-sk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 9px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-family:var(--sans,sans-serif);cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
 .ql-sk:hover{transform:translateY(-2px);border-color:rgba(217,180,95,.5)}
@@ -668,7 +674,11 @@ function qlBandejaHtml() {
   for (let i = visiveis.length; i < QL_DADOS; i++) {
     h += `<button type="button" class="ql-slot" data-vazio onclick="qlSlot(-1)" aria-label="Devolver letra"></button>`;
   }
-  return `<div class="ql-feltro"><div class="ql-bandeja" id="qlBandeja">${h}</div></div>`;
+  const topo = `<div class="ql-ferr1">
+      <button type="button" class="ql-btn med sec" onclick="qlEmbaralhar()">${qlIcon('embaralhar', 17)} Embaralhar</button>
+      <button type="button" class="ql-btn med sec" onclick="qlLimpar()">${qlIcon('lixeira', 17)} Limpar</button>
+    </div>`;
+  return `${topo}<div class="ql-feltro"><div class="ql-bandeja" id="qlBandeja">${h}</div></div>`;
 }
 
 function qlAreaHtml() {
@@ -714,13 +724,13 @@ function qlJogoHtml() {
     <div class="ql-msg" id="qlMsg" role="status" aria-live="polite"></div>
     <div class="ql-area" id="qlArea">${qlAreaHtml()}</div>
     <div class="ql-ferr">
-      <button type="button" class="ql-btn peq" onclick="qlVerificar()">Verificar</button>
-      <button type="button" class="ql-btn peq sec" onclick="qlLimpar()" aria-label="Limpar a grade"><span class="ql-t">Limpar</span><span class="ql-i">${qlIcon('lixeira', 14)}</span></button>
-      <button type="button" class="ql-btn peq sec seta" onclick="qlEmbaralhar()" aria-label="Embaralhar as letras" title="Embaralhar as letras">${qlIcon('embaralhar', 14)}</button>
-      <button type="button" class="ql-btn peq sec seta" onclick="qlMover(-1,0)" aria-label="Mover tudo para a esquerda">${qlIcon('esq', 14)}</button>
-      <button type="button" class="ql-btn peq sec seta" onclick="qlMover(0,-1)" aria-label="Mover tudo para cima">${qlIcon('cima', 14)}</button>
-      <button type="button" class="ql-btn peq sec seta" onclick="qlMover(0,1)" aria-label="Mover tudo para baixo">${qlIcon('baixo', 14)}</button>
-      <button type="button" class="ql-btn peq sec seta" onclick="qlMover(1,0)" aria-label="Mover tudo para a direita">${qlIcon('dir', 14)}</button>
+      <button type="button" class="ql-btn grande" onclick="qlVerificar()">${qlIcon('check', 18)} Verificar</button>
+      <span class="ql-setas">
+        <button type="button" class="ql-btn sec seta" onclick="qlMover(-1,0)" aria-label="Mover tudo para a esquerda">${qlIcon('esq', 17)}</button>
+        <button type="button" class="ql-btn sec seta" onclick="qlMover(0,-1)" aria-label="Mover tudo para cima">${qlIcon('cima', 17)}</button>
+        <button type="button" class="ql-btn sec seta" onclick="qlMover(0,1)" aria-label="Mover tudo para baixo">${qlIcon('baixo', 17)}</button>
+        <button type="button" class="ql-btn sec seta" onclick="qlMover(1,0)" aria-label="Mover tudo para a direita">${qlIcon('dir', 17)}</button>
+      </span>
     </div>${rodape}`;
 }
 
@@ -1139,7 +1149,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '1.5';
+const QL_VERSAO = '1.6';
 
 let _qlAudio = null;
 
@@ -1889,8 +1899,8 @@ function qlInicioHtml() {
         <div class="ql-menu">
           <button type="button" class="ql-mi" onclick="qlIr('conq')">${qlIcon('medalha', 20)}<span>Conquistas</span><em>${feitas}/${QL_CONQ.length}</em></button>
           <button type="button" class="ql-mi" onclick="qlIr('stats')">${qlIcon('grafico', 20)}<span>Estatísticas</span></button>
-          <button type="button" class="ql-mi" onclick="qlIr('ajuda')">${qlIcon('ajuda', 20)}<span>Como jogar</span></button>
           <button type="button" class="ql-mi" onclick="qlIr('dados')">${qlIcon('dado', 20)}<span>Dados</span><em>${QL_SKINS.filter(qlSkinLiberada).length}/${QL_SKINS.length}</em></button>
+          <button type="button" class="ql-mi" onclick="qlIr('ajuda')">${qlIcon('ajuda', 20)}<span>Como jogar</span></button>
         </div>
       </div>
     </div>
@@ -2065,20 +2075,20 @@ function qlFecharPop() {
 
 
 const QL_SKINS = [
-  { id: 'marfim', nome: 'Marfim', conq: null, f1: '#fdf7e6', f2: '#efe4c4', f3: '#dccda3', lado: '#a99560', letra: '#2a1f12', brilho: 'rgba(255,255,255,.9)', ts: 'rgba(255,255,255,.5)' },
-  { id: 'madeira', nome: 'Madeira', conq: 'dez', f1: '#ecc994', f2: '#d6a566', f3: '#b98547', lado: '#7b4f27', letra: '#3b2210', brilho: 'rgba(255,235,200,.7)', ts: 'rgba(255,235,200,.35)' },
-  { id: 'latao', nome: 'Latão', conq: 'palavrao', f1: '#f8e48f', f2: '#e0b84e', f3: '#c79a2e', lado: '#8d6b1c', letra: '#4a3208', brilho: 'rgba(255,248,200,.85)', ts: 'rgba(255,248,200,.5)' },
-  { id: 'prata', nome: 'Prata', conq: 'velocista', f1: '#f7f9fb', f2: '#cfd5db', f3: '#a9b1ba', lado: '#6f7882', letra: '#262c33', brilho: 'rgba(255,255,255,.95)', ts: 'rgba(255,255,255,.6)' },
-  { id: 'onix', nome: 'Ônix', conq: 'cinquenta', f1: '#4d4d57', f2: '#2f2f37', f3: '#1d1d23', lado: '#0a0a0d', letra: '#f3d27a', brilho: 'rgba(255,255,255,.28)', ts: 'rgba(0,0,0,.6)' },
-  { id: 'rubi', nome: 'Rubi', conq: 'maratona', f1: '#f2918c', f2: '#d04e4f', f3: '#a2323a', lado: '#6b1a20', letra: '#fff3ea', brilho: 'rgba(255,220,215,.6)', ts: 'rgba(80,0,10,.45)' },
-  { id: 'oceano', nome: 'Oceano', conq: 'semana', f1: '#a4d9e8', f2: '#52a5c6', f3: '#2f7ea3', lado: '#1d5776', letra: '#f4fbff', brilho: 'rgba(220,245,255,.7)', ts: 'rgba(10,50,75,.45)' },
-  { id: 'esmeralda', nome: 'Esmeralda', conq: 'dificil', f1: '#94deb2', f2: '#42b07b', f3: '#2a8559', lado: '#17583a', letra: '#effff6', brilho: 'rgba(220,255,235,.65)', ts: 'rgba(5,60,35,.45)' },
-  { id: 'ametista', nome: 'Ametista', conq: 'gigante', f1: '#cdaaf0', f2: '#9768d0', f3: '#6f3fa8', lado: '#47227a', letra: '#fbf5ff', brilho: 'rgba(240,225,255,.65)', ts: 'rgba(40,10,80,.45)' },
+  { id: 'marfim', tex: 'radial-gradient(circle at 18% 28%,rgba(120,90,40,.20) 0 .7px,rgba(0,0,0,0) 1.3px),radial-gradient(circle at 72% 62%,rgba(120,90,40,.18) 0 .7px,rgba(0,0,0,0) 1.3px),radial-gradient(circle at 42% 82%,rgba(120,90,40,.16) 0 .6px,rgba(0,0,0,0) 1.2px),radial-gradient(circle at 86% 22%,rgba(120,90,40,.16) 0 .6px,rgba(0,0,0,0) 1.2px),repeating-linear-gradient(100deg,rgba(150,120,60,.07) 0 1px,rgba(0,0,0,0) 1px 4px)', nome: 'Marfim', conq: null, f1: '#fdf7e6', f2: '#efe4c4', f3: '#dccda3', lado: '#a99560', letra: '#2a1f12', brilho: 'rgba(255,255,255,.9)', ts: 'rgba(255,255,255,.5)' },
+  { id: 'madeira', tex: 'repeating-radial-gradient(ellipse 180% 85% at 12% 140%,rgba(92,52,20,.26) 0 1px,rgba(0,0,0,0) 1px 4px),repeating-radial-gradient(ellipse 120% 60% at 90% -30%,rgba(255,225,180,.16) 0 1px,rgba(0,0,0,0) 1px 6px),radial-gradient(ellipse 26% 14% at 66% 60%,rgba(70,36,12,.42) 0 35%,rgba(70,36,12,.18) 55%,rgba(0,0,0,0) 75%)', nome: 'Madeira', conq: 'dez', f1: '#ecc994', f2: '#d6a566', f3: '#b98547', lado: '#7b4f27', letra: '#3b2210', brilho: 'rgba(255,235,200,.7)', ts: 'rgba(255,235,200,.35)' },
+  { id: 'latao', tex: 'repeating-linear-gradient(0deg,rgba(255,255,255,.24) 0 1px,rgba(0,0,0,0) 1px 2px,rgba(120,80,10,.14) 2px 3px,rgba(0,0,0,0) 3px 4px),linear-gradient(115deg,rgba(255,255,255,0) 28%,rgba(255,255,255,.42) 46%,rgba(255,255,255,0) 62%)', nome: 'Latão', conq: 'palavrao', f1: '#f8e48f', f2: '#e0b84e', f3: '#c79a2e', lado: '#8d6b1c', letra: '#4a3208', brilho: 'rgba(255,248,200,.85)', ts: 'rgba(255,248,200,.5)' },
+  { id: 'prata', tex: 'repeating-linear-gradient(0deg,rgba(255,255,255,.35) 0 1px,rgba(0,0,0,0) 1px 2px,rgba(60,70,80,.12) 2px 3px,rgba(0,0,0,0) 3px 4px),linear-gradient(115deg,rgba(255,255,255,0) 26%,rgba(255,255,255,.6) 46%,rgba(255,255,255,0) 64%)', nome: 'Prata', conq: 'velocista', f1: '#f7f9fb', f2: '#cfd5db', f3: '#a9b1ba', lado: '#6f7882', letra: '#262c33', brilho: 'rgba(255,255,255,.95)', ts: 'rgba(255,255,255,.6)' },
+  { id: 'onix', tex: 'linear-gradient(118deg,rgba(0,0,0,0) 36%,rgba(243,210,122,.30) 37.2%,rgba(0,0,0,0) 38.6%),linear-gradient(62deg,rgba(0,0,0,0) 62%,rgba(255,255,255,.22) 63%,rgba(0,0,0,0) 64.4%),linear-gradient(158deg,rgba(0,0,0,0) 14%,rgba(255,255,255,.12) 15%,rgba(0,0,0,0) 16.2%),radial-gradient(circle at 22% 24%,rgba(255,255,255,.14) 0 5%,rgba(0,0,0,0) 42%)', nome: 'Ônix', conq: 'cinquenta', f1: '#4d4d57', f2: '#2f2f37', f3: '#1d1d23', lado: '#0a0a0d', letra: '#f3d27a', brilho: 'rgba(255,255,255,.28)', ts: 'rgba(0,0,0,.6)' },
+  { id: 'rubi', tex: 'linear-gradient(135deg,rgba(255,255,255,.34) 0 22%,rgba(255,255,255,0) 22% 100%),linear-gradient(315deg,rgba(60,0,10,.30) 0 28%,rgba(0,0,0,0) 28% 100%),linear-gradient(45deg,rgba(255,255,255,0) 0 47%,rgba(255,255,255,.18) 47% 51%,rgba(255,255,255,0) 51% 100%)', nome: 'Rubi', conq: 'maratona', f1: '#f2918c', f2: '#d04e4f', f3: '#a2323a', lado: '#6b1a20', letra: '#fff3ea', brilho: 'rgba(255,220,215,.6)', ts: 'rgba(80,0,10,.45)' },
+  { id: 'oceano', tex: 'repeating-radial-gradient(circle at 25% 130%,rgba(255,255,255,.26) 0 2px,rgba(0,0,0,0) 2px 9px),repeating-radial-gradient(circle at 90% -20%,rgba(10,60,90,.20) 0 2px,rgba(0,0,0,0) 2px 11px),linear-gradient(135deg,rgba(255,255,255,.22) 0 18%,rgba(255,255,255,0) 18% 100%)', nome: 'Oceano', conq: 'semana', f1: '#a4d9e8', f2: '#52a5c6', f3: '#2f7ea3', lado: '#1d5776', letra: '#f4fbff', brilho: 'rgba(220,245,255,.7)', ts: 'rgba(10,50,75,.45)' },
+  { id: 'esmeralda', tex: 'linear-gradient(135deg,rgba(255,255,255,.32) 0 22%,rgba(255,255,255,0) 22% 100%),linear-gradient(315deg,rgba(0,40,20,.30) 0 28%,rgba(0,0,0,0) 28% 100%),linear-gradient(45deg,rgba(255,255,255,0) 0 47%,rgba(255,255,255,.18) 47% 51%,rgba(255,255,255,0) 51% 100%)', nome: 'Esmeralda', conq: 'dificil', f1: '#94deb2', f2: '#42b07b', f3: '#2a8559', lado: '#17583a', letra: '#effff6', brilho: 'rgba(220,255,235,.65)', ts: 'rgba(5,60,35,.45)' },
+  { id: 'ametista', tex: 'linear-gradient(135deg,rgba(255,255,255,.34) 0 22%,rgba(255,255,255,0) 22% 100%),linear-gradient(315deg,rgba(40,0,70,.30) 0 28%,rgba(0,0,0,0) 28% 100%),linear-gradient(45deg,rgba(255,255,255,0) 0 47%,rgba(255,255,255,.2) 47% 51%,rgba(255,255,255,0) 51% 100%)', nome: 'Ametista', conq: 'gigante', f1: '#cdaaf0', f2: '#9768d0', f3: '#6f3fa8', lado: '#47227a', letra: '#fbf5ff', brilho: 'rgba(240,225,255,.65)', ts: 'rgba(40,10,80,.45)' },
 ];
 const QL_SKIN_KEY = 'qlSkin';
 
 function qlSkinVars(k) {
-  return `--d-face1:${k.f1};--d-face2:${k.f2};--d-face3:${k.f3};--d-lado:${k.lado};--d-letra:${k.letra};--d-brilho:${k.brilho};--d-ts:${k.ts}`;
+  return `--d-tex:${k.tex || 'none'};--d-face1:${k.f1};--d-face2:${k.f2};--d-face3:${k.f3};--d-lado:${k.lado};--d-letra:${k.letra};--d-brilho:${k.brilho};--d-ts:${k.ts}`;
 }
 
 function qlSkinsCss() {
