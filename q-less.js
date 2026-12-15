@@ -332,7 +332,7 @@ const QL_CSS = `
 .ql-cell{min-width:0;min-height:0;overflow:hidden;border:none;border-radius:22%;background:rgba(217,180,95,.07);padding:0;cursor:pointer;font-family:var(--sans,sans-serif);font-weight:800;font-size:calc(min(100cqw,100cqh) / var(--n) * .58);line-height:1;color:var(--tinta);display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 .ql-cell.vazia:hover{background:rgba(217,180,95,.16)}
 .ql-cell.alvo{background:rgba(217,180,95,.14)}
-.ql-cell.tile,.ql-slot.cheio,.ql-ghost,.ql-mini{background:var(--d-tex,none),linear-gradient(145deg,var(--d-face1,#fdf7e6) 0%,var(--d-face2,#efe4c4) 55%,var(--d-face3,#dccda3) 100%);color:var(--d-letra,var(--tinta));font-family:var(--sans,sans-serif);font-weight:800;box-shadow:inset 0 1px 0 var(--d-brilho,rgba(255,255,255,.9)),inset 0 -2px 3px rgba(0,0,0,.16),0 2px 0 var(--d-lado,#a99560);touch-action:none;cursor:grab;-webkit-touch-callout:none}
+.ql-cell.tile,.ql-slot.cheio,.ql-ghost,.ql-mini{background:var(--d-tex,none),linear-gradient(145deg,var(--d-face1,#fdf7e6) 0%,var(--d-face2,#efe4c4) 55%,var(--d-face3,#dccda3) 100%);color:var(--d-letra,var(--tinta));font-family:var(--sans,sans-serif);font-weight:800;box-shadow:inset 0 1px 0 var(--d-brilho,rgba(255,255,255,.9)),inset 0 -2px 3px var(--d-sh,rgba(0,0,0,.16)),0 2px 0 var(--d-lado,#a99560),0 0 0 var(--d-bw,0px) var(--d-borda,transparent);touch-action:none;cursor:grab;-webkit-touch-callout:none}
 .ql-cell.tile.sel{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 #a99560,0 0 0 2px var(--ouro),0 0 10px rgba(217,180,95,.6);z-index:1}
 .ql-cell.tile.erro{background:linear-gradient(145deg,#f7cbc7,#dc8f8a);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 #9d4a46}
 .ql-cell.tile.ok{background:linear-gradient(145deg,#fbe9a8,#e0b84e);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 2px 0 #8d6b1c;animation:qlOnda .6s ease both;animation-delay:calc(var(--w) * 70ms);cursor:default;touch-action:manipulation}
@@ -393,6 +393,12 @@ const QL_CSS = `
 .ql-num b{display:block;font-size:22px;font-weight:800;color:var(--ouro);line-height:1.1;font-variant-numeric:tabular-nums}
 .ql-num span{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:#c9c4b8}
 .ql-voltar{margin-top:18px}
+.ql-tent{display:flex;gap:8px;justify-content:center}
+.ql-tent .ql-btn{margin:0;padding:10px 16px}
+.ql-mapa-acoes{display:flex;gap:8px;align-items:stretch;max-width:360px;margin:14px auto 6px}
+.ql-mapa-acoes .ql-btn{margin:0;padding:12px 10px;white-space:nowrap;flex:1}
+.ql-mapa-acoes .ql-btn.cheia{flex:1.7}
+.ql-mapa-acoes .ql-prox{flex:1.7;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px}
 @media (orientation:landscape) and (max-height:560px){
 .ql-box{max-width:860px}
 .ql-body.ql-jogo{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto auto auto auto 1fr;column-gap:14px;align-content:stretch}
@@ -413,6 +419,12 @@ const QL_CSS = `
 .ql-marca p{margin:4px 0 0;font-size:12px;color:#b9b3a4}
 .ql-hero{display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;text-align:left;border:1px solid rgba(217,180,95,.45);border-radius:18px;padding:14px 16px;cursor:pointer;color:#fff;font-family:var(--sans,sans-serif);background:linear-gradient(135deg,#8a3434 0%,#5a1f1f 55%,#2c1410 100%);box-shadow:0 10px 26px rgba(0,0,0,.45);transition:transform .15s,box-shadow .15s}
 .ql-hero:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.ql-hero{position:relative}
+.ql-home-a .ql-hero{margin-top:10px}
+.ql-balao{position:absolute;top:-14px;right:14px;background:linear-gradient(145deg,#f7dc8a,#e0b84e);color:#2a1f12;font-size:11px;font-weight:800;letter-spacing:.03em;padding:6px 12px;border-radius:12px;border:1px solid #8d6b1c;box-shadow:0 3px 0 #8d6b1c,0 8px 14px rgba(0,0,0,.4);animation:qlBalao 1.9s ease-in-out infinite;transform-origin:80% 100%;pointer-events:none;white-space:nowrap;z-index:2}
+.ql-balao:after{content:'';position:absolute;bottom:-7px;right:18px;width:11px;height:11px;background:#e0b84e;border-right:1px solid #8d6b1c;border-bottom:1px solid #8d6b1c;transform:rotate(45deg);border-radius:0 0 3px 0}
+@keyframes qlBalao{0%,100%{transform:translateY(0) rotate(2.5deg)}50%{transform:translateY(-3px) rotate(-1.5deg)}}
+@media (prefers-reduced-motion:reduce){.ql-balao{animation:none;transform:rotate(2deg)}}
 .ql-hero-rot{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ouro)}
 .ql-hero-t{font-size:15px;font-weight:700;line-height:1.3}
 .ql-cta{display:inline-flex;align-items:center;gap:6px;margin-top:4px;background:linear-gradient(145deg,#f3d27a,#d9b45f);color:#2a1f12;border-radius:999px;padding:9px 18px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 3px 0 #8d6b1c}
@@ -475,8 +487,8 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 .ql-voltarb{display:inline-flex;align-items:center;gap:4px}
 .ql-slot.cheio,.ql-mini{position:relative;border-radius:26%;overflow:visible;box-shadow:inset 0 2px 0 var(--d-brilho,rgba(255,255,255,.9)),inset 0 -5px 7px rgba(0,0,0,.16),inset 2px 0 3px rgba(255,255,255,.22),0 4px 0 var(--d-lado,#a99560),0 7px 7px rgba(0,0,0,.4);text-shadow:0 1px 0 var(--d-ts,rgba(255,255,255,.5))}
 .ql-slot.cheio{transform:rotate(var(--r,0deg));font-size:calc(100cqw / 6 * .54)}
-.ql-slot.cheio::before,.ql-mini::before{content:'';position:absolute;inset:8%;border-radius:22%;border:1.5px solid rgba(0,0,0,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);pointer-events:none}
-.ql-slot.cheio::after,.ql-mini::after{content:'';position:absolute;left:13%;top:9%;width:36%;height:12%;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,0));transform:rotate(-8deg);pointer-events:none}
+.ql-slot.cheio::before,.ql-mini::before{content:'';position:absolute;inset:8%;border-radius:22%;border:1.5px solid var(--d-inner,rgba(0,0,0,.12));box-shadow:inset 0 1px 0 var(--d-innerb,rgba(255,255,255,.3));pointer-events:none}
+.ql-slot.cheio::after,.ql-mini::after{content:'';position:absolute;left:13%;top:9%;width:36%;height:12%;border-radius:99px;background:linear-gradient(90deg,rgba(255,255,255,.6),rgba(255,255,255,0));opacity:var(--d-gl,1);transform:rotate(-8deg);pointer-events:none}
 .ql-slot.cheio.sel{transform:translateY(-4px) rotate(0deg);box-shadow:inset 0 2px 0 var(--d-brilho,rgba(255,255,255,.9)),0 5px 0 var(--d-lado,#a99560),0 0 0 2px var(--ouro),0 0 14px rgba(217,180,95,.65)}
 .ql-slot.cheio.dropalvo{outline:2px solid var(--ouro);outline-offset:2px}
 .ql-slot.embaralhou{animation:qlEmb .38s cubic-bezier(.2,1.2,.4,1) var(--delay,0ms) both}
@@ -490,7 +502,7 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 .ql-sk b{font-size:11px}
 .ql-sk small{font-size:9px;color:#b9b3a4;line-height:1.25;min-height:22px;display:flex;align-items:flex-start;text-align:center;padding:0 3px}
 .ql-sk.on small{color:var(--ouro);font-weight:700}
-.ql-sk.lock .ql-sk-dados{opacity:.38;filter:grayscale(.7)}
+.ql-sk.lock .ql-sk-dados{opacity:.5;filter:grayscale(.45) brightness(.8)}
 .ql-sk-cad{position:absolute;top:7px;right:8px;color:#b9b3a4}
 .ql-pop-sk{color:var(--ouro);font-weight:700}
 .ql-regra{display:flex;align-items:flex-start;gap:6px;font-size:12px;color:#f3d27a;line-height:1.3}
@@ -499,11 +511,11 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 .ql-card-acoes{display:flex;gap:8px;align-items:stretch}
 .ql-card-acoes .ql-cta-full{flex:1;width:auto}
 .ql-mapa-b{display:inline-flex;align-items:center;gap:6px;padding:0 16px;min-height:40px}
-.ql-outros{display:flex;flex-direction:column;gap:2px;align-items:flex-start;width:100%;text-align:left;border:1px dashed rgba(217,180,95,.5);background:rgba(217,180,95,.06);border-radius:16px;padding:12px 14px;color:#f1ece1;font-family:var(--sans,sans-serif);cursor:pointer;transition:transform .15s,background .15s}
+.ql-outros{display:flex;flex-direction:row;gap:8px;align-items:center;justify-content:space-between;width:100%;text-align:left;border:1px dashed rgba(217,180,95,.5);background:rgba(217,180,95,.06);border-radius:16px;padding:12px 14px;color:#f1ece1;font-family:var(--sans,sans-serif);cursor:pointer;transition:transform .15s,background .15s}
 .ql-outros:hover{transform:translateY(-2px);background:rgba(217,180,95,.14)}
 .ql-outros-t{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#fff}
 .ql-outros-t svg{color:var(--ouro)}
-.ql-outros-s{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#b9b3a4;padding-left:26px}
+.ql-outros>svg{color:var(--ouro);flex:none}
 .ql-modos-l{margin:12px 0}
 .ql-fgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-top:12px}
 .ql-fc{aspect-ratio:1;border:none;border-radius:8px;background:rgba(255,255,255,.07);color:#cfc9ba;font-family:var(--sans,sans-serif);font-size:10px;font-weight:700;cursor:pointer;padding:0;transition:transform .12s,background .12s}
@@ -514,7 +526,12 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 .ql-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:3px}
 .ql-seg .ql-dif{border:none;background:transparent;color:#b9b3a4;border-radius:999px;padding:9px 0;font-family:var(--sans,sans-serif);font-size:12px;font-weight:700;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s;white-space:nowrap}
 .ql-seg .ql-dif:hover{background:rgba(255,255,255,.08);transform:none;border:none;color:#fff}
-.ql-seg .ql-dif.on{background:linear-gradient(145deg,#f3d27a,#d9b45f);color:#2a1f12;box-shadow:0 2px 0 #8d6b1c}
+.ql-seg{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ql-seg-th{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 10px) / 3);border-radius:999px;background:linear-gradient(145deg,#f7dc8a,#d9b45f);box-shadow:0 2px 0 #8d6b1c;transform:translateX(calc(var(--i,0) * (100% + 2px)));animation:qlSegDe .26s cubic-bezier(.3,.8,.3,1) backwards;pointer-events:none}
+@keyframes qlSegDe{from{transform:translateX(calc(var(--de,0) * (100% + 2px)))}to{transform:translateX(calc(var(--i,0) * (100% + 2px)))}}
+.ql-seg.arrasta{cursor:grabbing}
+.ql-seg .ql-dif{position:relative;z-index:1}
+.ql-seg .ql-dif.on,.ql-seg .ql-dif.on:hover{background:transparent;color:#2a1f12;box-shadow:none}
 .ql-seg .ql-dif i{font-style:normal;color:inherit;opacity:.75;letter-spacing:1px;margin-right:3px}
 .ql-cta-full{width:100%;justify-content:center;border:none;cursor:pointer;font-family:var(--sans,sans-serif);margin-top:0;padding:10px 18px;transition:transform .15s}
 .ql-cta-full:hover{transform:translateY(-2px)}
@@ -851,6 +868,12 @@ function qlStatsHtml() {
       ${rec(r.relogio ? r.relogio + ' grades' : '-', 'Contra o relógio')}
       ${rec(t(r.maratona), 'Maratona de 5')}
     </div>
+    <h2 class="ql-h2" style="margin-top:14px">Palavras recusadas</h2>
+    <p class="ql-p">Palavras que o jogo não aceitou ao verificar. Ficam só neste aparelho, para revisar o dicionário: ${Object.keys(qlTentadasLer()).length} guardadas.</p>
+    <div class="ql-tent">
+      <button class="ql-btn sec" onclick="qlCopiarTentadas()">${qlIcon('check', 14)} Copiar lista</button>
+      <button class="ql-btn sec" onclick="qlLimparTentadas()">Limpar</button>
+    </div>
     <button class="ql-btn ql-voltar" onclick="qlVoltar()">Voltar</button>
   `;
 }
@@ -947,12 +970,75 @@ function qlMover(dx, dy) {
   qlAposMudanca();
 }
 
+const QL_TENTADAS_KEY = 'qlTentadas';
+const QL_TENTADAS_MAX = 500;
+
+function qlTentadasLer() {
+  try {
+    const o = JSON.parse(localStorage.getItem(QL_TENTADAS_KEY) || '{}');
+    return o && typeof o === 'object' ? o : {};
+  } catch (e) { return {}; }
+}
+
+function qlRegistrarTentadas(ruins) {
+  const o = qlTentadasLer();
+  const hoje = qlHoje();
+  const vistos = new Set();
+  ruins.forEach(p => {
+    const w = String(p.texto || '').toLowerCase();
+    if (w.length < 3 || vistos.has(w)) return;
+    vistos.add(w);
+    const e = o[w] || { n: 0, u: hoje };
+    e.n++;
+    e.u = hoje;
+    o[w] = e;
+  });
+  const ch = Object.keys(o);
+  if (ch.length > QL_TENTADAS_MAX) {
+    ch.sort((a, b) => (o[a].u < o[b].u ? -1 : (o[a].u > o[b].u ? 1 : 0)));
+    ch.slice(0, ch.length - QL_TENTADAS_MAX).forEach(k => { delete o[k]; });
+  }
+  try { localStorage.setItem(QL_TENTADAS_KEY, JSON.stringify(o)); } catch (e) {}
+}
+
+function qlTentadasTexto() {
+  const o = qlTentadasLer();
+  return Object.keys(o).sort((a, b) => o[b].n - o[a].n || (a < b ? -1 : 1)).map(k => `${k};${o[k].n};${o[k].u}`).join('\n');
+}
+
+function qlCopiarTentadas() {
+  const t = qlTentadasTexto();
+  if (!t) { qlToast('Ainda não há palavras guardadas'); return; }
+  const ok = () => qlToast(`${qlIcon('check', 15)} Lista copiada`);
+  const falha = () => {
+    const ta = document.createElement('textarea');
+    ta.value = t;
+    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
+    document.body.appendChild(ta);
+    ta.select();
+    let feito = false;
+    try { feito = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    if (feito) ok(); else qlToast('Não consegui copiar neste navegador');
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, falha);
+  else falha();
+}
+
+function qlLimparTentadas() {
+  if (!Object.keys(qlTentadasLer()).length) return;
+  if (!window.confirm('Apagar a lista de palavras guardadas?')) return;
+  try { localStorage.removeItem(QL_TENTADAS_KEY); } catch (e) {}
+  qlRender();
+}
+
 function qlVerificar() {
   if (!qlPodeJogar()) return;
   const a = qlAnalisar();
   if (a.pecas === 0) { qlAviso('Coloque letras na grade primeiro'); return; }
   _ql.verificacoes++;
   const ruins = a.palavras.filter(p => !p.ok);
+  if (ruins.length) qlRegistrarTentadas(ruins);
   _ql.erros = [...a.invalidas];
   qlRenderArea();
   if (ruins.length) {
@@ -1194,7 +1280,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '1.7';
+const QL_VERSAO = '1.8';
 
 let _qlAudio = null;
 
@@ -1902,13 +1988,13 @@ function qlInicioHtml() {
   const regraDia = QL_REGRAS[doDia && salvo.letras ? qlRegraId(salvo.letras) : (QL_REGRAS_DIA[((qlDiasEntre(QL_DATA_INICIO, hoje) % QL_DESAFIOS.length) + QL_DESAFIOS.length) % QL_DESAFIOS.length] || 'nenhuma')] || QL_REGRAS.nenhuma;
   const heroTxt = viuResposta ? 'Você viu a resposta de hoje. Volte amanhã!' : (resolvido ? `Resolvido em ${qlFormatarTempo(salvo.tempo || 0)}` : (andamento ? 'Você já começou. Continue de onde parou.' : 'Um desafio novo está esperando por você.'));
   const heroCta = resolvido || viuResposta ? 'Ver resultado' : (andamento ? 'Continuar' : 'Jogar agora');
+  const balao = resolvido || viuResposta ? '' : `<span class="ql-balao">${andamento ? 'Continue agora!' : 'Complete agora!'}</span>`;
   let seqTxt;
   if (seq > 0 && resolvido) seqTxt = `<b>${seq}</b> ${seq === 1 ? 'dia seguido' : 'dias seguidos'}`;
   else if (seq > 0) seqTxt = `<b>${seq}</b> ${seq === 1 ? 'dia seguido' : 'dias seguidos'} · feche hoje para manter`;
   else seqTxt = 'Comece sua sequência hoje';
   const melhorSeq = st.melhorSequencia > seq ? `<span class="ql-streak-m">Recorde: ${st.melhorSequencia}</span>` : '';
-  const seg = ['facil', 'medio', 'dificil'].map(d =>
-    `<button type="button" role="radio" aria-checked="${d === dif}" class="ql-dif${d === dif ? ' on' : ''}" onclick="qlSelDif('${d}')"><i>${QL_DIF_PIPS[d]}</i> ${QL_DIF_NOMES[d]}</button>`).join('');
+  const seg = qlSegHtml(dif, 'qlSelDif');
   const f = qlFasesLer();
   const nFeitas = qlFasesFeitas(f, dif);
   const atual = qlFasePendente(f, dif, f[dif].p || 0);
@@ -1922,6 +2008,7 @@ function qlInicioHtml() {
           <p>Doze dados, uma grade e todas as palavras conectadas.</p>
         </div>
         <button type="button" class="ql-hero" onclick="qlJogarDia()">
+          ${balao}
           <span class="ql-hero-rot">${qlIcon('relogio', 12)} Desafio do dia · ${qlDataExtenso(hoje)}</span>
           <span class="ql-hero-t">${heroTxt}</span>
           ${regraDia.curto ? `<span class="ql-regra">${qlIcon('estrela', 13)} <span><b>Regra de hoje:</b> ${qlEsc(regraDia.curto)}</span></span>` : ''}
@@ -1937,7 +2024,7 @@ function qlInicioHtml() {
               <span class="ql-modo-txt"><b>Fases</b><small>100 fases por nível, no seu ritmo</small></span>
               <span class="ql-modo-rec">Concluídas<br><b>${nFeitas}/${QL_FASES_N}</b></span>
             </div>
-            <div class="ql-seg" role="radiogroup" aria-label="Nível">${seg}</div>
+            ${seg}
             <div class="ql-card-acoes">
               <button type="button" class="ql-cta ql-cta-full" onclick="qlJogarFases('${dif}')">${ctaFase} ${qlIcon('dir', 14)}</button>
               <button type="button" class="ql-btn sec ql-mapa-b" onclick="qlAbrirMapa('${dif}')">${qlIcon('grade', 15)} Mapa</button>
@@ -1945,7 +2032,7 @@ function qlInicioHtml() {
           </div>
           <button type="button" class="ql-outros" onclick="qlIr('modos')">
             <span class="ql-outros-t">${qlIcon('relogio', 18)} <b>Outros modos de jogo</b></span>
-            <span class="ql-outros-s">Contra o relógio · Maratona de 5 ${qlIcon('dir', 14)}</span>
+            ${qlIcon('dir', 16)}
           </button>
         </div>
         <div class="ql-menu">
@@ -2138,11 +2225,28 @@ const QL_SKINS = [
   { id: 'oceano', tex: 'repeating-radial-gradient(circle at 25% 130%,rgba(255,255,255,.26) 0 2px,rgba(0,0,0,0) 2px 9px),repeating-radial-gradient(circle at 90% -20%,rgba(10,60,90,.20) 0 2px,rgba(0,0,0,0) 2px 11px),linear-gradient(135deg,rgba(255,255,255,.22) 0 18%,rgba(255,255,255,0) 18% 100%)', nome: 'Oceano', conq: 'semana', f1: '#a4d9e8', f2: '#52a5c6', f3: '#2f7ea3', lado: '#1d5776', letra: '#f4fbff', brilho: 'rgba(220,245,255,.7)', ts: 'rgba(10,50,75,.45)' },
   { id: 'esmeralda', tex: 'linear-gradient(135deg,rgba(255,255,255,.32) 0 22%,rgba(255,255,255,0) 22% 100%),linear-gradient(315deg,rgba(0,40,20,.30) 0 28%,rgba(0,0,0,0) 28% 100%),linear-gradient(45deg,rgba(255,255,255,0) 0 47%,rgba(255,255,255,.18) 47% 51%,rgba(255,255,255,0) 51% 100%)', nome: 'Esmeralda', conq: 'dificil', f1: '#94deb2', f2: '#42b07b', f3: '#2a8559', lado: '#17583a', letra: '#effff6', brilho: 'rgba(220,255,235,.65)', ts: 'rgba(5,60,35,.45)' },
   { id: 'ametista', tex: 'linear-gradient(135deg,rgba(255,255,255,.34) 0 22%,rgba(255,255,255,0) 22% 100%),linear-gradient(315deg,rgba(40,0,70,.30) 0 28%,rgba(0,0,0,0) 28% 100%),linear-gradient(45deg,rgba(255,255,255,0) 0 47%,rgba(255,255,255,.2) 47% 51%,rgba(255,255,255,0) 51% 100%)', nome: 'Ametista', conq: 'gigante', f1: '#cdaaf0', f2: '#9768d0', f3: '#6f3fa8', lado: '#47227a', letra: '#fbf5ff', brilho: 'rgba(240,225,255,.65)', ts: 'rgba(40,10,80,.45)' },
+  { id: 'mostarda', tex: 'repeating-linear-gradient(45deg,rgba(31,42,68,.11) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(135deg,rgba(255,255,255,.28) 0 14%,rgba(255,255,255,0) 14% 100%)', nome: 'Mostarda', conq: null, f1: '#f7cf5e', f2: '#f1bd35', f3: '#e6a826', lado: '#1f2a44', letra: '#1f2a44', brilho: 'rgba(0,0,0,0)', ts: 'rgba(255,255,255,.35)', sh: 'rgba(0,0,0,0)', bw: '1.5px', borda: '#1f2a44' },
+  { id: 'turquesa', tex: 'repeating-linear-gradient(45deg,rgba(10,50,45,.13) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(135deg,rgba(255,255,255,.25) 0 14%,rgba(255,255,255,0) 14% 100%)', nome: 'Turquesa', conq: null, f1: '#79cdbd', f2: '#48b4a2', f3: '#379d8c', lado: '#14433d', letra: '#fdf3dc', brilho: 'rgba(0,0,0,0)', ts: 'rgba(10,50,45,.45)', sh: 'rgba(0,0,0,0)', bw: '1.5px', borda: '#14433d' },
+  { id: 'tomate', tex: 'repeating-linear-gradient(45deg,rgba(74,26,18,.14) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(135deg,rgba(255,255,255,.22) 0 14%,rgba(255,255,255,0) 14% 100%)', nome: 'Tomate', conq: null, f1: '#f28a6b', f2: '#e55e41', f3: '#cf4a30', lado: '#4a1a12', letra: '#fff1d6', brilho: 'rgba(0,0,0,0)', ts: 'rgba(74,26,18,.45)', sh: 'rgba(0,0,0,0)', bw: '1.5px', borda: '#4a1a12' },
+  { id: 'papel', tex: 'repeating-linear-gradient(-45deg,rgba(201,65,43,.10) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(135deg,rgba(255,255,255,.5) 0 14%,rgba(255,255,255,0) 14% 100%)', nome: 'Papel', conq: null, f1: '#fcf3d6', f2: '#f6e8bf', f3: '#ecd9a4', lado: '#1f2a44', letra: '#c9412b', brilho: 'rgba(0,0,0,0)', ts: 'rgba(255,255,255,.5)', sh: 'rgba(0,0,0,0)', bw: '1.5px', borda: '#1f2a44' },
 ];
 const QL_SKIN_KEY = 'qlSkin';
 
+const QL_SKIN_EXTRA = {
+  marfim: { gl: .35 },
+  madeira: { gl: 0, inner: 'rgba(60,30,10,.22)', innerb: 'rgba(255,225,180,.18)' },
+  latao: { gl: .8 },
+  prata: { gl: .9 },
+  mostarda: { gl: 0, inner: 'rgba(31,42,68,.6)', innerb: 'rgba(0,0,0,0)' },
+  turquesa: { gl: 0, inner: 'rgba(20,67,61,.6)', innerb: 'rgba(0,0,0,0)' },
+  tomate: { gl: 0, inner: 'rgba(74,26,18,.6)', innerb: 'rgba(0,0,0,0)' },
+  papel: { gl: 0, inner: 'rgba(201,65,43,.55)', innerb: 'rgba(0,0,0,0)' }
+};
+
 function qlSkinVars(k) {
-  return `--d-tex:${k.tex || 'none'};--d-face1:${k.f1};--d-face2:${k.f2};--d-face3:${k.f3};--d-lado:${k.lado};--d-letra:${k.letra};--d-brilho:${k.brilho};--d-ts:${k.ts}`;
+  const x = QL_SKIN_EXTRA[k.id] || {};
+  const gl = x.gl === undefined ? 1 : x.gl;
+  return `--d-gl:${gl};--d-inner:${x.inner || 'rgba(0,0,0,.12)'};--d-innerb:${x.innerb || 'rgba(255,255,255,.3)'};--d-tex:${k.tex || 'none'};--d-face1:${k.f1};--d-face2:${k.f2};--d-face3:${k.f3};--d-lado:${k.lado};--d-letra:${k.letra};--d-brilho:${k.brilho};--d-ts:${k.ts};--d-sh:${k.sh || 'rgba(0,0,0,.16)'};--d-bw:${k.bw || '0px'};--d-borda:${k.borda || 'transparent'}`;
 }
 
 function qlSkinsCss() {
@@ -2325,6 +2429,64 @@ function qlProximaFase() {
   qlJogarFase(d, n);
 }
 
+const QL_NIVEIS = ['facil', 'medio', 'dificil'];
+
+function qlSegHtml(atual, cb) {
+  const i = Math.max(0, QL_NIVEIS.indexOf(atual));
+  const de = _ql.segDe;
+  _ql.segDe = null;
+  const ini = typeof de === 'number' ? de : i;
+  const bts = QL_NIVEIS.map(x =>
+    `<button type="button" role="radio" aria-checked="${x === atual}" class="ql-dif${x === atual ? ' on' : ''}" onclick="qlSegClique('${cb}','${x}')"><i>${QL_DIF_PIPS[x]}</i> ${QL_DIF_NOMES[x]}</button>`).join('');
+  return `<div class="ql-seg" role="radiogroup" aria-label="Nível" data-cb="${cb}" data-i="${i}" onpointerdown="qlSegDown(event)"><span class="ql-seg-th" style="--i:${i};--de:${ini}"></span>${bts}</div>`;
+}
+
+function qlSegIr(cb, d) {
+  const seg = document.querySelector('.ql-seg');
+  _ql.segDe = seg ? +seg.dataset.i : null;
+  if (typeof window[cb] === 'function') window[cb](d);
+}
+
+function qlSegClique(cb, d) {
+  if (_ql.segArrastou) return;
+  qlSegIr(cb, d);
+}
+
+function qlSegDown(e) {
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  const seg = e.currentTarget;
+  const th = seg.querySelector('.ql-seg-th');
+  if (!th) return;
+  const cb = seg.dataset.cb;
+  const i0 = +seg.dataset.i;
+  const x0 = e.clientX;
+  const passo = (seg.getBoundingClientRect().width - 10) / 3 + 2;
+  let moveu = false;
+  const mover = ev => {
+    const dx = ev.clientX - x0;
+    if (!moveu && Math.abs(dx) < 6) return;
+    if (!moveu) { moveu = true; seg.classList.add('arrasta'); th.style.animation = 'none'; }
+    th.style.setProperty('--i', Math.max(0, Math.min(2, i0 + dx / passo)));
+  };
+  const fim = ev => {
+    document.removeEventListener('pointermove', mover);
+    document.removeEventListener('pointerup', fim);
+    document.removeEventListener('pointercancel', fim);
+    seg.classList.remove('arrasta');
+    if (!moveu) return;
+    _ql.segArrastou = true;
+    setTimeout(() => { _ql.segArrastou = false; }, 80);
+    const alvo = Math.max(0, Math.min(2, Math.round(i0 + (ev.clientX - x0) / passo)));
+    th.style.animation = '';
+    th.style.setProperty('--de', Math.max(0, Math.min(2, i0 + (ev.clientX - x0) / passo)));
+    th.style.setProperty('--i', alvo);
+    if (alvo !== i0) qlSegIr(cb, QL_NIVEIS[alvo]);
+  };
+  document.addEventListener('pointermove', mover);
+  document.addEventListener('pointerup', fim);
+  document.addEventListener('pointercancel', fim);
+}
+
 function qlMapaNivel(d) {
   _ql.difSel = d;
   try { localStorage.setItem(QL_DIF_KEY, d); } catch (e) {}
@@ -2336,8 +2498,7 @@ function qlMapaHtml() {
   const f = qlFasesLer();
   const feitas = qlFasesFeitas(f, d);
   const atual = qlFasePendente(f, d, f[d].p || 0);
-  const seg = ['facil', 'medio', 'dificil'].map(x =>
-    `<button type="button" role="radio" aria-checked="${x === d}" class="ql-dif${x === d ? ' on' : ''}" onclick="qlMapaNivel('${x}')"><i>${QL_DIF_PIPS[x]}</i> ${QL_DIF_NOMES[x]}</button>`).join('');
+  const seg = qlSegHtml(d, 'qlMapaNivel');
   let cel = '';
   for (let n = 0; n < QL_FASES_N; n++) {
     const feita = !!f[d].t[n];
@@ -2345,14 +2506,14 @@ function qlMapaHtml() {
     cel += `<button type="button" class="${cls}" onclick="qlJogarFase('${d}',${n})" aria-label="Fase ${n + 1}${feita ? ', concluída' : ''}">${n + 1}</button>`;
   }
   const cta = atual < 0 ? `<div class="ql-prox">${qlIcon('trofeu', 14)} Nível zerado! Toque numa fase para jogar de novo.</div>`
-    : `<button class="ql-btn cheia" onclick="qlJogarFases('${d}')">Continuar na fase ${atual + 1} ${qlIcon('dir', 14)}</button>`;
+    : `<button class="ql-btn cheia" onclick="qlJogarFases('${d}')">Continuar fase ${atual + 1} ${qlIcon('dir', 14)}</button>`;
   return `
     <h2 class="ql-h2">Fases</h2>
-    <div class="ql-seg" role="radiogroup" aria-label="Nível">${seg}</div>
+    ${seg}
     <p class="ql-p" style="margin:10px 0 6px">${feitas} de ${QL_FASES_N} concluídas. Você pode jogar qualquer fase, na ordem que quiser.</p>
     <div class="ql-prog"><div class="ql-prog-b" style="width:${feitas}%"></div></div>
     <div class="ql-fgrid">${cel}</div>
-    <div class="ql-acoes" style="margin-top:12px">${cta}<button class="ql-btn sec ql-voltar" onclick="qlVoltar()">Voltar</button></div>
+    <div class="ql-mapa-acoes">${cta}<button class="ql-btn sec" onclick="qlVoltar()">Voltar</button></div>
   `;
 }
 
