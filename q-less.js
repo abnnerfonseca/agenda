@@ -1180,7 +1180,7 @@ function qlMover(dx, dy) {
 
 const QL_TENTADAS_KEY = 'qlTentadas';
 const QL_TENTADAS_MAX = 500;
-const QL_API_URL = '';
+const QL_API_URL = 'https://script.google.com/macros/s/AKfycbyx42PUUO2ZWNSQnQCWJKgmh90D-NhSHAELuwEl-e6iXnXBQ8p83s10XLfC1obMqvXaaQ/exec';
 const QL_FILA_KEY = 'qlTentadasFila';
 let _qlColetaUlt = 0;
 
