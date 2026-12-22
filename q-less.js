@@ -9,7 +9,9 @@ const QL_FUSO = 'America/Sao_Paulo';
 
 const QL_STATS_KEY = 'qlStats';
 const QL_DIA_KEY = 'qlDiaSalvo';
-const QL_AJUDA_KEY = 'qlAjudaVista';
+const QL_TUT_KEY = 'qlTutorial';
+const QL_PAL_KEY = 'qlPalavrario';
+const QL_NOMECONF_KEY = 'qlNomeConf';
 
 const QL_SHARE_SITE_URL = 'https://adbelembarueri.com.br/mais';
 const QL_SHARE_SITE_LABEL = 'adbelembarueri.com.br/mais';
@@ -586,6 +588,40 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 @media (max-height:600px){.ql-marca .ql-logo{display:none}.ql-hero-t{font-size:13px}.ql-streak{font-size:11px}.ql-seg .ql-dif{padding:7px 0}.ql-cta-full{padding:8px 16px}}
 @media (max-height:640px){.ql-marca .ql-logo{width:44px;height:44px}.ql-home{gap:8px;padding-top:6px}.ql-marca p,.ql-modo-txt small{display:none}.ql-modo{padding:8px 10px}.ql-modo-ico{width:32px;height:32px}.ql-hero{padding:10px 14px}.ql-marca .ql-logo{width:44px;height:44px}}
 @media (max-height:560px) and (orientation:landscape){.ql-home{flex-direction:row;align-items:center;gap:14px;padding-top:0}.ql-modo{max-height:none}.ql-home-a,.ql-home-b{flex:1;min-width:0;gap:8px}.ql-home-b{justify-content:center}.ql-marca p{display:block}.ql-seg .ql-dif{padding:6px 0}.ql-modo-topo{padding-right:36px}.ql-modo{padding:8px 10px}.ql-hero{padding:10px 14px}.ql-cta-full{padding:7px 14px}}
+.ql-oculto{display:none!important}
+.ql-cell.tile.pouso{animation:qlPouso .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes qlPouso{0%{transform:scale(1.35) translateY(-6px);filter:brightness(1.15)}60%{transform:scale(.92)}100%{transform:none}}
+.ql-slot.embaralhou{animation:qlEmb2 .5s cubic-bezier(.2,1.2,.4,1) var(--delay,0ms) both}
+@keyframes qlEmb2{0%{transform:translateY(-22px) rotate(-40deg) scale(.8);opacity:.2}55%{transform:translateY(3px) rotate(14deg) scale(1.06);opacity:1}100%{transform:rotate(var(--r,0deg));opacity:1}}
+.ql-cell.tile.brilha{animation:qlBrilha .55s ease var(--bd,0ms) both}
+@keyframes qlBrilha{40%{background:linear-gradient(145deg,#fff6cf,#f3d27a);box-shadow:0 0 0 2px var(--ouro),0 0 16px rgba(243,210,122,.9);transform:translateY(-3px) scale(1.08)}}
+.ql-cell.tile.treme{animation:qlTrem .4s}
+@keyframes qlTrem{0%,100%{transform:none}20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
+.ql-cell.tile.ok{animation:qlOnda .6s ease calc(var(--w,0)*55ms) both}
+@keyframes qlOnda{0%,100%{transform:none}40%{transform:translateY(-9px) scale(1.1)}}
+.ql-fx-box{position:fixed;inset:0;pointer-events:none;z-index:2147483000;overflow:hidden}
+.ql-fx{position:absolute;left:50%;top:42%;width:9px;height:9px;border-radius:2px;background:var(--c);opacity:0;animation:qlFx 1.1s ease-out var(--dl) forwards}
+@keyframes qlFx{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--rt)) scale(.5)}}
+.ql-btn:active{transform:scale(.94)!important}
+.ql-slot.cheio:active{transform:scale(.92)}
+.ql-coach{margin:6px auto 8px;width:100%;max-width:480px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:rgba(217,180,95,.12);border:1px solid rgba(217,180,95,.45);color:#fff;font-size:13px;line-height:1.38;text-align:center}
+.ql-coach b{color:var(--ouro)}
+.ql-coach .t{font-weight:800;margin-bottom:3px;font-size:14px}
+.ql-coach ol{text-align:left;margin:6px 0 0;padding-left:20px}
+.ql-coach li{margin:3px 0}
+.ql-coach .ql-btn{margin-top:10px}
+.ql-cell.vazia.tut-alvo{animation:qlTutP 1s ease-in-out infinite;outline:2px solid var(--ouro);outline-offset:-2px;border-radius:6px}
+@keyframes qlTutP{0%,100%{box-shadow:0 0 0 0 rgba(243,210,122,0);background:rgba(243,210,122,.12)}50%{box-shadow:0 0 14px 3px rgba(243,210,122,.9);background:rgba(243,210,122,.4)}}
+.ql-slot.cheio.tut-dado{animation:qlTutD 1s ease-in-out infinite}
+@keyframes qlTutD{0%,100%{translate:0 0}50%{translate:0 -7px;box-shadow:0 0 16px 3px rgba(243,210,122,.95)}}
+.ql-pal-topo{text-align:center;margin:4px 0 10px}
+.ql-pal-topo b{display:block;font-size:34px;color:var(--ouro);line-height:1.1}
+.ql-pal-topo span{font-size:12px;color:#c9c4b8}
+.ql-pals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.ql-pw{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid transparent}
+.ql-pw.nova{background:rgba(217,180,95,.22);border-color:var(--ouro)}
+.ql-pw sup{font-size:9px;color:#c9c4b8;margin-left:2px}
+@media (prefers-reduced-motion:reduce){.ql-cell.tile.pouso,.ql-cell.tile.brilha,.ql-cell.tile.treme,.ql-cell.tile.ok,.ql-slot.embaralhou,.ql-cell.vazia.tut-alvo,.ql-slot.cheio.tut-dado{animation:none}.ql-fx-box{display:none}}
 @media (prefers-reduced-motion:reduce){.ql-slot.embaralhou{animation:none}.ql-chip.urg{animation:none}.ql-toast,.ql-pop,.ql-pop-card{transition:none}}
 @media (prefers-reduced-motion:reduce){.ql-slot.rolando,.ql-slot.pousou,.ql-cell.tile.ok{animation:none}}
 `;
@@ -727,33 +763,38 @@ function qlAjustarRelogio() {
 function qlBoardHtml(fim) {
   const T = QL_TAM;
   const sel = _ql.sel;
+  const tc = qlTutCel();
+  const prev = _ql.prev;
   let h = '';
   let k = 0;
   for (let i = 0; i < T * T; i++) {
     const d = _ql.board[i];
     if (d === null) {
       const alvo = sel && !fim ? ' alvo' : '';
-      h += `<button type="button" class="ql-cell vazia${alvo}" data-cel="${i}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Casa vazia"></button>`;
+      h += `<button type="button" class="ql-cell vazia${alvo}${tc === i ? ' tut-alvo' : ''}" data-cel="${i}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Casa vazia"></button>`;
     } else {
       let cls = 'ql-cell tile';
       if (fim) cls += ' ok';
       else if (_ql.erros.includes(i)) cls += ' erro';
       if (sel && sel.tipo === 'tab' && sel.idx === i) cls += ' sel';
+      if (!fim && prev && prev[i] !== d) cls += ' pouso';
       const arr = fim ? '' : ` data-qdrag data-tipo="tab" data-idx="${i}"`;
       h += `<button type="button" class="${cls}" data-cel="${i}"${arr} style="--w:${k++}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
     }
   }
+  if (!fim) _ql.prev = _ql.board.slice();
   return `<div class="ql-mesa"><div class="ql-board" id="qlBoard" style="--n:${T}">${h}</div></div>`;
 }
 
 function qlBandejaHtml() {
   const naBoard = new Set(_ql.board.filter(v => v !== null));
   const visiveis = _ql.ordem.filter(d => !naBoard.has(d));
+  const td = qlTutDado(visiveis);
   let h = '';
   visiveis.forEach(d => {
     const sel = _ql.sel && _ql.sel.tipo === 'band' && _ql.sel.idx === d ? ' sel' : '';
     const r = (((d * 37) % 7) - 3) * 0.9;
-    h += `<button type="button" class="ql-slot cheio${sel}" data-qdrag data-tipo="band" data-idx="${d}" style="--r:${r.toFixed(1)}deg" onclick="qlSlot(${d})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
+    h += `<button type="button" class="ql-slot cheio${sel}${d === td ? ' tut-dado' : ''}" data-qdrag data-tipo="band" data-idx="${d}" style="--r:${r.toFixed(1)}deg" onclick="qlSlot(${d})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
   });
   for (let i = visiveis.length; i < QL_DADOS; i++) {
     h += `<button type="button" class="ql-slot" data-vazio onclick="qlSlot(-1)" aria-label="Devolver letra"></button>`;
@@ -793,18 +834,19 @@ function qlJogoHtml() {
       </div>
     </div>
     <div class="ql-sub">
-      <span class="ql-chip${rel !== null && rel < 30000 && _ql.sessao.fimEm ? ' urg' : ''}">${qlIcon('relogio', 13)} <span id="qlTempo">${qlFormatarTempo(tempo)}</span></span>
+      <span class="ql-chip${_ql.modo === 'tutorial' ? ' ql-oculto' : ''}${rel !== null && rel < 30000 && _ql.sessao.fimEm ? ' urg' : ''}">${qlIcon('relogio', 13)} <span id="qlTempo">${qlFormatarTempo(tempo)}</span></span>
       <span${_ql.modo === 'fases' && qlRegra().curto ? ' class="ql-esp-r"' : ''}>${qlEsc(qlRotuloModo())}</span>
     </div>`;
   const rs = _ql.sessao;
-  const desist = !venceu && !desistiu ? `<button type="button" class="ql-link" onclick="qlDesistir()">${qlIcon('bandeira', 14)} ${rs && rs.tipo === 'relogio' ? 'Pular grade' : 'Desistir'}</button>` : '';
+  const desist = _ql.modo === 'tutorial' ? `<button type="button" class="ql-link" onclick="qlTutSair()">Pular tutorial</button>` : !venceu && !desistiu ? `<button type="button" class="ql-link" onclick="qlDesistir()">${qlIcon('bandeira', 14)} ${rs && rs.tipo === 'relogio' ? 'Pular grade' : 'Desistir'}</button>` : '';
   const rodape = `
     <div class="ql-rodape">
       <button type="button" class="ql-link" id="qlSomBtn" onclick="qlAlternarSom()">${qlSomBtnHtml()}</button>${desist}
     </div>`;
+  if (_ql.modo === 'tutorial' && _ql.tut && _ql.tut.fim) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlTutCoachHtml()}`;
   if (desistiu) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlDesistiuHtml()}${rodape}`;
   if (venceu) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlFimHtml()}${rodape}`;
-  return `${cab}
+  return `${cab}${qlTutCoachHtml()}
     <div class="ql-msg" id="qlMsg" role="status" aria-live="polite"></div>
     <div class="ql-area" id="qlArea">${qlAreaHtml()}</div>
     <div class="ql-ferr">
@@ -868,6 +910,7 @@ function qlAjudaHtml() {
     <p class="ql-p"><b>Arraste</b> um dado da bandeja até a grade. Arraste um dado já colocado para mudá-lo de lugar, trocá-lo com outro ou devolvê-lo à bandeja. Se preferir, toque no dado e depois na casa. As setas movem a grade inteira.</p>
     <p class="ql-p">Acentos não importam. Plurais e verbos conjugados valem, mas nomes próprios não. Quando a grade estiver completa e correta, o jogo termina sozinho e o tempo é registrado.</p>
     <p class="ql-p"><b>Modos:</b> o <b>Desafio do dia</b> é igual para todos, muda à meia-noite e traz uma <b>regra extra</b> para cumprir. Nas <b>Fases</b> são 100 grades por nível (Fácil, Médio e Difícil), da mais simples para a mais complicada. Você pode começar em qualquer nível e jogar as fases na ordem que preferir. A cada 10 fases há uma <b>fase especial</b>, marcada com estrela no mapa, com uma regra extra como no desafio do dia. Em <b>Outros modos</b> ficam o <b>Contra o relógio</b>, com 5 minutos para fechar quantas grades conseguir, e a <b>Maratona de 5</b>, com cinco grades seguidas e o tempo somado. Suas conquistas e recordes ficam guardados neste navegador.</p>
+    <button class="ql-btn cheia" onclick="qlTutorialManual()">Jogar o tutorial</button>
     <button class="ql-btn ql-voltar" onclick="qlVoltar()">Entendi</button>
   `;
 }
@@ -910,7 +953,7 @@ function qlNomeValido(txt) {
   const nome = String(txt || '').replace(/\s+/g, ' ').trim();
   if (nome.length < 3 || nome.length > 14) return { ok: false, msg: 'Use de 3 a 14 caracteres.' };
   if (!/^[A-Za-zÀ-ÖØ-öø-ÿ0-9 ._-]+$/.test(nome)) return { ok: false, msg: 'Use só letras, números, espaço, ponto ou hífen.' };
-  if (!/[A-Za-zÀ-ÖØ-öø-ÿ]{2}/.test(nome)) return { ok: false, msg: 'O apelido precisa ter letras.' };
+  if (!/[A-Za-zÀ-ÖØ-öø-ÿ]/.test(nome)) return { ok: false, msg: 'O apelido precisa ter letras.' };
   if (qlNomeProibido(nome)) return { ok: false, msg: 'Esse apelido não pode. Escolha outro.' };
   return { ok: true, nome };
 }
@@ -971,7 +1014,7 @@ function qlRankAuto() {
 }
 
 function qlPlacarAba() {
-  return QL_API_URL ? (_ql.placarAba || 'rank') : 'meus';
+  return _ql.placarAba || (QL_API_URL ? 'rank' : 'meus');
 }
 
 function qlPlacarIr(a) {
@@ -1002,15 +1045,246 @@ function qlPlacarAbrirRank() {
   qlIr('stats');
 }
 
-function qlRankSalvarNome() {
+function qlTutFeito() {
+  try { return !!localStorage.getItem(QL_TUT_KEY); } catch (e) { return true; }
+}
+
+function qlTutorialManual() {
+  _ql.tutDepois = null;
+  qlComecar('tutorial');
+}
+
+function qlTutSair() {
+  try { localStorage.setItem(QL_TUT_KEY, '1'); } catch (e) {}
+  const d = _ql.tutDepois;
+  _ql.tutDepois = null;
+  _ql.tut = null;
+  if (d) qlComecar(d[0], Object.assign({}, d[1], { semTut: true }));
+  else qlInicio();
+}
+
+function qlTutEscolher(sol) {
+  if (!sol) return null;
+  const T = QL_TAM;
+  const rolls = qlPool('facil');
+  const guarda = _ql.letras;
+  let melhor = null;
+  for (let r = 0; r < Math.min(rolls.length, 400); r++) {
+    const roll = rolls[r];
+    let rows = sol[roll];
+    if (Array.isArray(rows)) rows = rows[0];
+    if (typeof rows !== 'string') continue;
+    _ql.letras = roll.split('');
+    const board = qlMontarSolucao(rows);
+    if (!board) continue;
+    const ocup = [];
+    board.forEach((d, i) => { if (d !== null) ocup.push(i); });
+    const folhas = ocup.filter(i => {
+      const x = i % T, y = Math.floor(i / T);
+      let n = 0;
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dx, dy]) => {
+        const nx = x + dx, ny = y + dy;
+        if (nx >= 0 && ny >= 0 && nx < T && ny < T && board[ny * T + nx] !== null) n++;
+      });
+      return n === 1;
+    });
+    if (folhas.length < 4) continue;
+    const linhas = rows.split('/');
+    const area = linhas.length * Math.max(...linhas.map(l => l.length));
+    if (!melhor || area < melhor.area) melhor = { area, roll, board, folhas };
+  }
+  _ql.letras = guarda;
+  if (!melhor) return null;
+  const alvos = melhor.folhas.slice(0, 4);
+  const base = melhor.board.slice();
+  const passos = alvos.map(c => ({ cel: c, letra: melhor.roll[melhor.board[c]] }));
+  alvos.forEach(c => { base[c] = null; });
+  const fixos = [];
+  base.forEach((d, i) => { if (d !== null) fixos.push(i); });
+  return { letras: melhor.roll, board: base, tut: { passos, fixos, i: 0, fim: false, snap: base.slice() } };
+}
+
+function qlTutCel() {
+  const t = _ql.tut;
+  if (_ql.modo !== 'tutorial' || !t || t.fim || !t.passos[t.i]) return -1;
+  return t.passos[t.i].cel;
+}
+
+function qlTutDado(visiveis) {
+  const t = _ql.tut;
+  if (_ql.modo !== 'tutorial' || !t || t.fim || !t.passos[t.i]) return -1;
+  const d = visiveis.find(x => _ql.letras[x] === t.passos[t.i].letra);
+  return d === undefined ? -1 : d;
+}
+
+function qlTutCoachHtml() {
+  const t = _ql.tut;
+  if (_ql.modo !== 'tutorial' || !t) return '';
+  if (t.fim) {
+    return `<div class="ql-coach"><div class="t">Pronto, você já sabe jogar!</div>
+      <ol>
+        <li>As palavras valem da esquerda para a direita e de cima para baixo, com ${QL_MIN_LETRAS} letras ou mais.</li>
+        <li>Onde duas palavras se cruzam, elas dividem a mesma letra.</li>
+        <li>Use todos os ${QL_DADOS} dados e deixe tudo conectado.</li>
+      </ol>
+      <button type="button" class="ql-btn cheia" onclick="qlTutSair()">Jogar agora</button></div>`;
+  }
+  const p = t.passos[t.i];
+  if (!p) return `<div class="ql-coach"><div class="t">Todos no lugar!</div>Agora toque em <b>Verificar</b> para o jogo conferir as palavras.</div>`;
+  if (t.i === 0) return `<div class="ql-coach"><div class="t">Bem-vindo ao Dados Cruzados</div>Esta grade já está quase pronta e faltam 4 dados. <b>Arraste</b> o dado <b>${p.letra}</b> que brilha na bandeja até a casa que brilha. Se preferir, toque no dado e depois na casa.</div>`;
+  return `<div class="ql-coach"><div class="t">Passo ${t.i + 1} de 4</div>Coloque o dado <b>${p.letra}</b> na casa que brilha.</div>`;
+}
+
+function qlTutAvaliar() {
+  const t = _ql.tut;
+  if (!t || t.fim) return;
+  const b = _ql.board;
+  const p = t.passos[t.i];
+  const esperado = new Set(t.fixos);
+  for (let k = 0; k < t.i; k++) esperado.add(t.passos[k].cel);
+  const alvoOk = !!p && b[p.cel] !== null && _ql.letras[b[p.cel]] === p.letra;
+  if (alvoOk) esperado.add(p.cel);
+  const ocup = [];
+  b.forEach((d, i) => { if (d !== null) ocup.push(i); });
+  const igual = ocup.length === esperado.size && ocup.every(i => esperado.has(i));
+  if (!igual) {
+    _ql.board = t.snap.slice();
+    _ql.sel = null;
+    qlRenderArea();
+    qlAviso('Use o dado que brilha e a casa que brilha.', 3000);
+    return;
+  }
+  t.snap = b.slice();
+  if (alvoOk) {
+    t.i++;
+    qlSomAcerto();
+    qlRender();
+    return;
+  }
+  qlRenderArea();
+}
+
+function qlTutVerificar() {
+  const t = _ql.tut;
+  if (!t || t.fim) return;
+  if (t.i < t.passos.length) { qlAviso(`Falta colocar ${t.passos.length - t.i} ${t.passos.length - t.i === 1 ? 'dado' : 'dados'}. Siga o brilho.`, 3000); return; }
+  const a = qlAnalisar();
+  qlRenderArea();
+  qlBrilhar(a.palavras.filter(p => p.ok));
+  setTimeout(() => {
+    if (_ql.modo !== 'tutorial' || _ql.tut !== t || !_ql.aberto) return;
+    t.fim = true;
+    qlSomVitoria();
+    qlRender();
+    qlConfete();
+  }, 1100);
+}
+
+function qlPalavrarioLer() {
+  try {
+    const o = JSON.parse(localStorage.getItem(QL_PAL_KEY) || '{}');
+    return o && typeof o === 'object' ? o : {};
+  } catch (e) { return {}; }
+}
+
+function qlPalavrarioTotal() {
+  return Object.keys(qlPalavrarioLer()).length;
+}
+
+function qlPalavrarioAdd(lista) {
+  if (!_ql.palVistas) _ql.palVistas = new Set();
+  const novas = [];
+  let o = null;
+  lista.forEach(t => {
+    const w = String(t || '').toLowerCase();
+    if (w.length < QL_MIN_LETRAS || _ql.palVistas.has(w)) return;
+    _ql.palVistas.add(w);
+    if (!o) o = qlPalavrarioLer();
+    if (o[w]) o[w][0]++;
+    else { o[w] = [1, qlHoje()]; novas.push(w); }
+  });
+  if (o) { try { localStorage.setItem(QL_PAL_KEY, JSON.stringify(o)); } catch (e) {} }
+  return novas;
+}
+
+function qlPalFiltro(n) {
+  _ql.palFiltro = n;
+  qlRender();
+}
+
+function qlPalavrarioHtml() {
+  const o = qlPalavrarioLer();
+  const ws = Object.keys(o);
+  if (!ws.length) return '<p class="ql-p">Seu palavrário está vazio. Cada palavra que o jogo aceitar entra aqui. Ele fica guardado só neste aparelho.</p>';
+  const hoje = qlHoje();
+  const f = _ql.palFiltro || 0;
+  const prox = [50, 100, 200].find(n => ws.length < n);
+  const maiores = ws.slice().sort((a, b) => b.length - a.length || a.localeCompare(b)).slice(0, 5).map(w => w.toUpperCase()).join(' · ');
+  const chips = [[0, 'Todas'], [3, '3'], [4, '4'], [5, '5'], [6, '6'], [7, '7+']].map(([n, r]) => `<button type="button" class="${f === n ? 'on' : ''}" onclick="qlPalFiltro(${n})">${r}</button>`).join('');
+  const lista = ws.filter(w => !f || Math.min(w.length, 7) === f).sort((a, b) => a.localeCompare(b)).slice(0, 600);
+  const itens = lista.map(w => `<span class="ql-pw${o[w][1] === hoje ? ' nova' : ''}">${qlEsc(w.toUpperCase())}${o[w][0] > 1 ? `<sup>${o[w][0]}</sup>` : ''}</span>`).join('');
+  return `<div class="ql-pal-topo"><b>${ws.length}</b><span>${ws.length === 1 ? 'palavra descoberta' : 'palavras descobertas'}${prox ? ` · próxima conquista em ${prox}` : ''}</span></div>
+    <p class="ql-p"><b>Maiores:</b> ${qlEsc(maiores)}</p>
+    <div class="ql-abas peq">${chips}</div>
+    <div class="ql-pals">${itens}</div>
+    <p class="ql-peq">Destacadas: descobertas hoje. O número pequeno mostra em quantas grades a palavra apareceu. Tudo fica só neste aparelho.</p>`;
+}
+
+async function qlNomeReservar(nome) {
+  const u = new URL(QL_API_URL);
+  u.searchParams.set('a', 'nome');
+  u.searchParams.set('id', qlIdLocal());
+  u.searchParams.set('nome', nome);
+  const r = await fetch(u.toString());
+  if (!r.ok) return null;
+  const d = await r.json();
+  return d && typeof d.ok === 'boolean' ? d : null;
+}
+
+async function qlNomeConferir() {
+  if (!QL_API_URL || typeof fetch !== 'function') return;
+  const nome = qlNomeLer();
+  let conf = '';
+  try { conf = localStorage.getItem(QL_NOMECONF_KEY) || ''; } catch (e) {}
+  if (!nome || conf === nome) return;
+  try {
+    const r = await qlNomeReservar(nome);
+    if (!r) return;
+    if (r.ok) { try { localStorage.setItem(QL_NOMECONF_KEY, nome); } catch (e) {} }
+    else if (r.motivo === 'em_uso') {
+      try { localStorage.removeItem(QL_NOME_KEY); } catch (e) {}
+      _ql.rank = null;
+    }
+  } catch (e) {}
+}
+
+async function qlRankSalvarNome() {
   const el = document.getElementById('qlNomeIn');
-  const msg = document.getElementById('qlNomeMsg');
+  let msg = document.getElementById('qlNomeMsg');
   const v = qlNomeValido(el ? el.value : '');
   if (!v.ok) {
     if (msg) { msg.textContent = v.msg; msg.classList.add('erro'); }
     return;
   }
-  try { localStorage.setItem(QL_NOME_KEY, v.nome); } catch (e) {}
+  if (_ql.salvandoNome) return;
+  _ql.salvandoNome = true;
+  const btn = document.querySelector('.ql-nomebox .ql-btn');
+  if (btn) btn.disabled = true;
+  if (msg) { msg.textContent = 'Verificando o apelido…'; msg.classList.remove('erro'); }
+  let r = null;
+  try { r = await qlNomeReservar(v.nome); } catch (e) { r = null; }
+  _ql.salvandoNome = false;
+  msg = document.getElementById('qlNomeMsg');
+  const btn2 = document.querySelector('.ql-nomebox .ql-btn');
+  if (btn2) btn2.disabled = false;
+  if (!r || !r.ok) {
+    let txt = 'Não foi possível confirmar agora. Confira a internet e tente de novo.';
+    if (r && r.motivo === 'em_uso') txt = 'Esse apelido já está em uso. Escolha outro.';
+    else if (r && r.motivo === 'proibido') txt = 'Esse apelido não pode. Escolha outro.';
+    if (msg) { msg.textContent = txt; msg.classList.add('erro'); }
+    return;
+  }
+  try { localStorage.setItem(QL_NOME_KEY, v.nome); localStorage.setItem(QL_NOMECONF_KEY, v.nome); } catch (e) {}
   _ql.editNome = false;
   const salvo = qlLerDiaSalvo();
   if (salvo && salvo.dia === qlHoje() && salvo.status === 'venceu' && salvo.tempo > 0) qlRankEnviarDia(salvo.tempo);
@@ -1049,11 +1323,11 @@ function qlRankHtml() {
 
 function qlPlacarHtml() {
   const aba = qlPlacarAba();
-  const abas = QL_API_URL ? `<div class="ql-abas"><button type="button" class="${aba === 'rank' ? 'on' : ''}" onclick="qlPlacarIr('rank')">Ranking</button><button type="button" class="${aba === 'meus' ? 'on' : ''}" onclick="qlPlacarIr('meus')">Meus números</button></div>` : '';
+  const abas = `<div class="ql-abas">${QL_API_URL ? `<button type="button" class="${aba === 'rank' ? 'on' : ''}" onclick="qlPlacarIr('rank')">Ranking</button>` : ''}<button type="button" class="${aba === 'meus' ? 'on' : ''}" onclick="qlPlacarIr('meus')">Meus números</button><button type="button" class="${aba === 'pal' ? 'on' : ''}" onclick="qlPlacarIr('pal')">Palavrário</button></div>`;
   return `
     <h2 class="ql-h2">${QL_API_URL ? 'Placar' : 'Estatísticas'}</h2>
     ${abas}
-    ${aba === 'rank' ? qlRankHtml() : qlMeusHtml()}
+    ${aba === 'rank' ? qlRankHtml() : aba === 'pal' ? qlPalavrarioHtml() : qlMeusHtml()}
     <button class="ql-btn ql-voltar" onclick="qlVoltar()">Voltar</button>
   `;
 }
@@ -1103,6 +1377,7 @@ function qlPodeJogar() {
 }
 
 function qlAposMudanca() {
+  if (_ql.modo === 'tutorial') { _ql.erros = []; qlTutAvaliar(); return; }
   _ql.erros = [];
   qlSalvarDia();
   qlRenderArea();
@@ -1275,6 +1550,7 @@ function qlVersaoToque() {
 
 function qlVerificar() {
   if (!qlPodeJogar()) return;
+  if (_ql.modo === 'tutorial') { qlTutVerificar(); return; }
   const a = qlAnalisar();
   if (a.pecas === 0) { qlAviso('Coloque letras na grade primeiro'); return; }
   _ql.verificacoes++;
@@ -1282,6 +1558,11 @@ function qlVerificar() {
   if (ruins.length) qlRegistrarTentadas(ruins);
   _ql.erros = [...a.invalidas];
   qlRenderArea();
+  const bons = a.palavras.filter(p => p.ok);
+  const novasPal = qlPalavrarioAdd(bons.map(p => p.texto));
+  if (bons.length) qlBrilhar(bons);
+  if (ruins.length) qlTremer();
+  if (novasPal.length) { const cn = qlAvaliarConquistas(null); if (cn.length) qlAvisarConquistas(cn); }
   if (ruins.length) {
     _ql.errosVerif++;
     const nomes = [...new Set(ruins.map(p => p.texto))].slice(0, 3).map(t => `"${t}"`).join(', ');
@@ -1295,7 +1576,7 @@ function qlVerificar() {
 }
 
 function qlChecarVitoria() {
-  if (_ql.status !== 'jogando') return;
+  if (_ql.status !== 'jogando' || _ql.modo === 'tutorial') return;
   const a = qlAnalisar();
   if (a.pecas !== QL_DADOS || !a.conectado || !a.palavras.length || !a.palavras.every(p => p.ok)) return;
   if (!qlRegraOk(a)) return;
@@ -1312,6 +1593,7 @@ function qlChecarVitoria() {
     if (m.zerou) reg.novos.push(`Nível ${QL_DIF_NOMES[_ql.dif]} zerado!`);
     qlRankEnviarFases();
   }
+  qlPalavrarioAdd(info.palavras);
   const conq = qlAvaliarConquistas(info);
   _ql.resultado = { info, novos: reg.novos, conq };
   qlSalvarDia();
@@ -1320,6 +1602,7 @@ function qlChecarVitoria() {
   if (s && s.tipo === 'maratona' && s.tempos.length >= QL_MARATONA_N) { qlFimSessao('completa'); return; }
   qlRender();
   qlSomVitoria();
+  qlConfete();
   qlAvisarConquistas(conq);
   if (s && s.tipo === 'relogio') _ql.timers.avanco = setTimeout(qlProximaGrade, 1300);
 }
@@ -1474,14 +1757,9 @@ async function qlAbrir() {
   qlEncerrarSessao();
   if (qlSomAtivo()) qlAudio();
   qlCarregarDicionario();
-  let vista = false;
-  try { vista = !!localStorage.getItem(QL_AJUDA_KEY); } catch (e) {}
   _ql.tela = 'inicio';
   _ql.anterior = 'inicio';
-  if (!vista) {
-    try { localStorage.setItem(QL_AJUDA_KEY, '1'); } catch (e) {}
-    _ql.tela = 'ajuda';
-  }
+  qlNomeConferir();
   qlRender();
 }
 
@@ -1522,7 +1800,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.0';
+const QL_VERSAO = '2.1';
 
 let _qlAudio = null;
 
@@ -1567,17 +1845,104 @@ function qlClack(vol, freq, dur) {
 }
 
 function qlVibrar(padrao) {
-  if (!qlSomAtivo() || !navigator.vibrate) return;
+  if (!qlSomAtivo() || !navigator.vibrate || qlReduzirMovimento()) return;
   try { navigator.vibrate(padrao); } catch (e) {}
 }
 
+function qlFamiliaSom() {
+  const id = qlSkinAtual();
+  if (id === 'espaco' || id === 'neon') return 'sint';
+  if (['latao', 'prata', 'onix', 'rubi', 'oceano', 'esmeralda', 'ametista'].indexOf(id) >= 0) return 'vidro';
+  return 'seco';
+}
+
+function qlTipoOnda() {
+  const f = qlFamiliaSom();
+  return f === 'sint' ? 'square' : f === 'vidro' ? 'sine' : 'triangle';
+}
+
+function qlTom(freq, vol, dur, atraso, tipo) {
+  if (!qlSomAtivo()) return;
+  const ctx = qlAudio();
+  if (!ctx) return;
+  try {
+    const t = ctx.currentTime + (atraso || 0);
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = tipo || qlTipoOnda();
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + (dur || 0.2));
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(t);
+    o.stop(t + (dur || 0.2) + 0.05);
+  } catch (e) {}
+}
+
 function qlSomPouso() {
-  qlClack(0.55, 1300 + Math.random() * 1400, 0.05);
+  const f = qlFamiliaSom();
+  if (f === 'vidro') { qlTom(1500 + Math.random() * 700, 0.16, 0.12, 0, 'sine'); qlClack(0.22, 3200, 0.03); }
+  else if (f === 'sint') qlTom(420 + Math.random() * 160, 0.07, 0.08, 0, 'square');
+  else qlClack(0.55, 1300 + Math.random() * 1400, 0.05);
   qlVibrar(8);
 }
 
+function qlSomErro() {
+  qlTom(190, qlFamiliaSom() === 'sint' ? 0.06 : 0.12, 0.22, 0, 'sawtooth');
+  qlVibrar([30, 40, 30]);
+}
+
+function qlSomAcerto() {
+  qlTom(880, 0.12, 0.16);
+  qlTom(1175, 0.1, 0.2, 0.08);
+  qlVibrar(10);
+}
+
+function qlBrilhar(palavras) {
+  const escala = [523.25, 587.33, 659.25, 783.99, 880, 987.77, 1046.5, 1174.66, 1318.5, 1479.98];
+  const rm = qlReduzirMovimento();
+  palavras.slice(0, 6).forEach((p, wi) => {
+    p.cells.forEach((c, k) => {
+      const atraso = wi * 0.12 + k * 0.07;
+      qlTom(escala[Math.min(k, escala.length - 1)], qlFamiliaSom() === 'sint' ? 0.05 : 0.09, 0.16, atraso);
+      if (rm) return;
+      const el = document.querySelector('#qlBoard [data-cel="' + c + '"]');
+      if (!el) return;
+      el.style.setProperty('--bd', Math.round(atraso * 1000) + 'ms');
+      el.classList.add('brilha');
+    });
+  });
+}
+
+function qlTremer() {
+  qlSomErro();
+  if (qlReduzirMovimento()) return;
+  document.querySelectorAll('#qlBoard .ql-cell.tile.erro').forEach(el => el.classList.add('treme'));
+}
+
+function qlConfete() {
+  if (qlReduzirMovimento()) return;
+  const box = document.createElement('div');
+  box.className = 'ql-fx-box';
+  const cores = ['var(--ouro,#d9b45f)', '#fff', 'var(--d-lado,#a99560)', 'var(--d-brilho,#fff1c6)'];
+  let h = '';
+  for (let i = 0; i < 22; i++) {
+    const ang = Math.random() * Math.PI * 2;
+    const dist = 90 + Math.random() * 170;
+    h += '<i class="ql-fx" style="--x:' + Math.round(Math.cos(ang) * dist) + 'px;--y:' + Math.round(Math.sin(ang) * dist - 40) + 'px;--rt:' + Math.round(Math.random() * 360) + 'deg;--dl:' + Math.round(Math.random() * 120) + 'ms;--c:' + cores[i % 4] + '"></i>';
+  }
+  box.innerHTML = h;
+  document.body.appendChild(box);
+  setTimeout(() => { if (box.parentNode) box.parentNode.removeChild(box); }, 1600);
+}
+
 function qlSomColocar() {
-  qlClack(0.38, 900 + Math.random() * 200, 0.04);
+  const f = qlFamiliaSom();
+  if (f === 'vidro') qlTom(1100 + Math.random() * 300, 0.14, 0.09, 0, 'sine');
+  else if (f === 'sint') qlTom(300 + Math.random() * 60, 0.06, 0.06, 0, 'square');
+  else qlClack(0.38, 900 + Math.random() * 200, 0.04);
   qlVibrar(6);
 }
 
@@ -1591,10 +1956,10 @@ function qlSomVitoria() {
       const t = ctx.currentTime + i * 0.11;
       const o = ctx.createOscillator();
       const g = ctx.createGain();
-      o.type = 'triangle';
+      o.type = qlTipoOnda();
       o.frequency.value = fr;
       g.gain.setValueAtTime(0.0001, t);
-      g.gain.exponentialRampToValueAtTime(0.22, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(qlFamiliaSom() === 'sint' ? 0.08 : 0.22, t + 0.02);
       g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
       o.connect(g);
       g.connect(ctx.destination);
@@ -1899,11 +2264,14 @@ const QL_CONQ = [
   { id: 'zerou_medio', nome: 'Médio zerado', desc: 'Conclua as 100 fases do nível Médio.', icone: 'bandeira', ok: c => qlFasesFeitas(c.fases, 'medio') >= QL_FASES_N },
   { id: 'zerou_dificil', nome: 'Difícil zerado', desc: 'Conclua as 100 fases do nível Difícil.', icone: 'trofeu', ok: c => qlFasesFeitas(c.fases, 'dificil') >= QL_FASES_N },
   { id: 'especial', nome: 'Fase especial', desc: 'Feche uma fase especial.', icone: 'estrela', ok: c => ['facil', 'medio', 'dificil'].some(d => Object.keys((c.fases[d] || {}).t || {}).some(n => +n % 10 === 9)) },
+  { id: 'pal50', nome: 'Palavreiro', desc: 'Descubra 50 palavras diferentes no palavrário.', icone: 'livro', ok: c => c.pal >= 50 },
+  { id: 'pal100', nome: 'Colecionador', desc: 'Descubra 100 palavras diferentes no palavrário.', icone: 'livro', ok: c => c.pal >= 100 },
+  { id: 'pal200', nome: 'Dicionário vivo', desc: 'Descubra 200 palavras diferentes no palavrário.', icone: 'trofeu', ok: c => c.pal >= 200 },
   { id: 'explorador', nome: 'Explorador', desc: 'Feche ao menos uma fase em cada nível.', icone: 'alvo', ok: c => ['facil', 'medio', 'dificil'].every(d => qlFasesFeitas(c.fases, d) >= 1) },
 ];
 
 function qlAvaliarConquistas(info) {
-  const c = { recs: qlLerRecs(), stats: qlLerStats(), fases: qlFasesLer(), info };
+  const c = { recs: qlLerRecs(), stats: qlLerStats(), fases: qlFasesLer(), pal: qlPalavrarioTotal(), info };
   const salvas = qlLerConq();
   const novas = [];
   QL_CONQ.forEach(d => {
@@ -2012,6 +2380,7 @@ function qlRestanteMs() {
 }
 
 function qlRotuloModo() {
+  if (_ql.modo === 'tutorial') return 'Tutorial';
   if (_ql.modo === 'dia') {
     const r = qlRegra();
     return r.curto ? `Regra: ${r.curto}` : `Desafio do dia · ${qlDataExtenso(_ql.dia)}`;
@@ -2046,6 +2415,9 @@ function qlNovaGrade(letras, opts) {
   _ql.resultado = null;
   _ql.pausaEm = 0;
   _ql.jaRolou = !!opts.semRolagem;
+  _ql.tut = opts.tutorial ? opts.tutorial.tut : null;
+  _ql.prev = null;
+  _ql.palVistas = new Set();
   _ql.tela = 'jogo';
   const salvo = opts.salvo;
   if (salvo) {
@@ -2056,12 +2428,14 @@ function qlNovaGrade(letras, opts) {
     _ql.jaRolou = true;
     if (_ql.status === 'jogando' && _ql.board.some(v => v !== null)) _ql.tIni = Date.now();
   }
+  if (opts.tutorial) { _ql.board = opts.tutorial.board.slice(); _ql.tut.snap = _ql.board.slice(); }
   qlRender();
   qlTentarRolar();
 }
 
 async function qlComecar(modo, opts) {
   opts = opts || {};
+  if (modo !== 'tutorial' && !opts.semTut && !qlTutFeito()) { _ql.tutDepois = [modo, opts]; modo = 'tutorial'; opts = {}; }
   _ql.ultimo = [modo, opts];
   qlLimparTimers();
   _ql.modo = modo;
@@ -2070,6 +2444,19 @@ async function qlComecar(modo, opts) {
   _ql.sessao = null;
   const dic = await qlCarregarDicionario();
   if (!dic) { _ql.letras = null; _ql.tela = 'jogo'; qlRender(); return; }
+  if (modo === 'tutorial') {
+    const sol = await qlCarregarSolucoes();
+    const p = qlTutEscolher(sol);
+    if (!p) {
+      const d = _ql.tutDepois;
+      _ql.tutDepois = null;
+      if (d) qlComecar(d[0], Object.assign({}, d[1], { semTut: true })); else qlInicio();
+      return;
+    }
+    _ql.regra = 'nenhuma';
+    qlNovaGrade(p.letras, { semRolagem: true, tutorial: p });
+    return;
+  }
   if (modo === 'dia') {
     const letras = await qlDesafioDoDia(_ql.dia);
     _ql.regra = qlRegraId(letras);
