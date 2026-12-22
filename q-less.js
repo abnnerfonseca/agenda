@@ -588,6 +588,15 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 @media (max-height:600px){.ql-marca .ql-logo{display:none}.ql-hero-t{font-size:13px}.ql-streak{font-size:11px}.ql-seg .ql-dif{padding:7px 0}.ql-cta-full{padding:8px 16px}}
 @media (max-height:640px){.ql-marca .ql-logo{width:44px;height:44px}.ql-home{gap:8px;padding-top:6px}.ql-marca p,.ql-modo-txt small{display:none}.ql-modo{padding:8px 10px}.ql-modo-ico{width:32px;height:32px}.ql-hero{padding:10px 14px}.ql-marca .ql-logo{width:44px;height:44px}}
 @media (max-height:560px) and (orientation:landscape){.ql-home{flex-direction:row;align-items:center;gap:14px;padding-top:0}.ql-modo{max-height:none}.ql-home-a,.ql-home-b{flex:1;min-width:0;gap:8px}.ql-home-b{justify-content:center}.ql-marca p{display:block}.ql-seg .ql-dif{padding:6px 0}.ql-modo-topo{padding-right:36px}.ql-modo{padding:8px 10px}.ql-hero{padding:10px 14px}.ql-cta-full{padding:7px 14px}}
+html[data-qlskin="pixel"] .ql-cell.tile,html[data-qlskin="pixel"] .ql-slot.cheio,html[data-qlskin="pixel"] .ql-ghost,.ql-sk[data-skin="pixel"] .ql-mini{border-radius:3px;font-family:'Press Start 2P','Courier New',monospace;font-weight:400;image-rendering:pixelated;text-shadow:2px 2px 0 var(--d-ts)}
+html[data-qlskin="pixel"] .ql-cell.tile:not(.sel){font-size:calc(min(100cqw,100cqh) / var(--n) * .48);box-shadow:0 0 0 2px #fff,0 3px 0 2px #0d0f3a}
+html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){font-size:calc(100cqw / 6 * .42);box-shadow:0 0 0 2px #fff,0 5px 0 2px #0d0f3a}
+html[data-qlskin="pixel"] .ql-cell.tile.sel{font-size:calc(min(100cqw,100cqh) / var(--n) * .48)}
+html[data-qlskin="pixel"] .ql-slot.cheio.sel{font-size:calc(100cqw / 6 * .42)}
+.ql-sk[data-skin="pixel"] .ql-mini{font-size:11px;box-shadow:0 0 0 1.5px #fff,0 2px 0 1.5px #0d0f3a}
+html[data-qlskin="pixel"] .ql-slot.cheio::before,.ql-sk[data-skin="pixel"] .ql-mini::before{border-style:dotted;border-radius:0}
+html[data-qlskin="pixel"] .ql-slot.cheio::after,.ql-sk[data-skin="pixel"] .ql-mini::after{display:none}
+html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 .ql-oculto{display:none!important}
 .ql-cell.tile.pouso{animation:qlPouso .3s cubic-bezier(.2,1.4,.4,1)}
 @keyframes qlPouso{0%{transform:scale(1.35) translateY(-6px);filter:brightness(1.15)}60%{transform:scale(.92)}100%{transform:none}}
@@ -604,9 +613,12 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 @keyframes qlFx{0%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--rt)) scale(.5)}}
 .ql-btn:active{transform:scale(.94)!important}
 .ql-slot.cheio:active{transform:scale(.92)}
-.ql-coach{margin:6px auto 8px;width:100%;max-width:480px;box-sizing:border-box;padding:10px 12px;border-radius:14px;background:rgba(217,180,95,.12);border:1px solid rgba(217,180,95,.45);color:#fff;font-size:13px;line-height:1.38;text-align:center}
+.ql-coach{margin:6px auto 8px;width:100%;max-width:480px;box-sizing:border-box;height:124px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:8px 12px;border-radius:14px;background:rgba(217,180,95,.12);border:1px solid rgba(217,180,95,.45);color:#fff;font-size:13px;line-height:1.38;text-align:center}
 .ql-coach b{color:var(--ouro)}
 .ql-coach .t{font-weight:800;margin-bottom:3px;font-size:14px}
+.ql-coach.vazio{visibility:hidden}
+.ql-tutfim{position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.6)}
+.ql-tutfim .ql-coach{height:auto;max-width:360px;background:#2a1b17;overflow:visible;padding:16px 16px 14px}
 .ql-coach ol{text-align:left;margin:6px 0 0;padding-left:20px}
 .ql-coach li{margin:3px 0}
 .ql-coach .ql-btn{margin-top:10px}
@@ -843,7 +855,7 @@ function qlJogoHtml() {
     <div class="ql-rodape">
       <button type="button" class="ql-link" id="qlSomBtn" onclick="qlAlternarSom()">${qlSomBtnHtml()}</button>${desist}
     </div>`;
-  if (_ql.modo === 'tutorial' && _ql.tut && _ql.tut.fim) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlTutCoachHtml()}`;
+  if (_ql.modo === 'tutorial' && _ql.tut && _ql.tut.fim) return `${cab}<div class="ql-coach vazio"></div><div class="ql-msg"></div><div class="ql-area">${qlBoardHtml(true)}${qlBandejaHtml()}</div><div class="ql-ferr"><button type="button" class="ql-btn grande" disabled>${qlIcon('check', 18)} Verificar</button></div>${rodape}${qlTutFimHtml()}`;
   if (desistiu) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlDesistiuHtml()}${rodape}`;
   if (venceu) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlFimHtml()}${rodape}`;
   return `${cab}${qlTutCoachHtml()}
@@ -1120,19 +1132,21 @@ function qlTutDado(visiveis) {
 function qlTutCoachHtml() {
   const t = _ql.tut;
   if (_ql.modo !== 'tutorial' || !t) return '';
-  if (t.fim) {
-    return `<div class="ql-coach"><div class="t">Pronto, você já sabe jogar!</div>
+  if (t.fim) return '';
+  const p = t.passos[t.i];
+  if (!p) return `<div class="ql-coach"><div class="t">Todos no lugar!</div>Agora toque em <b>Verificar</b> para o jogo conferir as palavras.</div>`;
+  if (t.i === 0) return `<div class="ql-coach"><div class="t">Bem-vindo ao Dados Cruzados</div>Faltam 4 dados. <b>Arraste</b> o dado <b>${p.letra}</b> que brilha até a casa que brilha, ou toque no dado e depois na casa.</div>`;
+  return `<div class="ql-coach"><div class="t">Passo ${t.i + 1} de 4</div>Coloque o dado <b>${p.letra}</b> na casa que brilha.</div>`;
+}
+
+function qlTutFimHtml() {
+  return `<div class="ql-tutfim"><div class="ql-coach"><div class="t">Pronto, você já sabe jogar!</div>
       <ol>
         <li>As palavras valem da esquerda para a direita e de cima para baixo, com ${QL_MIN_LETRAS} letras ou mais.</li>
         <li>Onde duas palavras se cruzam, elas dividem a mesma letra.</li>
         <li>Use todos os ${QL_DADOS} dados e deixe tudo conectado.</li>
       </ol>
-      <button type="button" class="ql-btn cheia" onclick="qlTutSair()">Jogar agora</button></div>`;
-  }
-  const p = t.passos[t.i];
-  if (!p) return `<div class="ql-coach"><div class="t">Todos no lugar!</div>Agora toque em <b>Verificar</b> para o jogo conferir as palavras.</div>`;
-  if (t.i === 0) return `<div class="ql-coach"><div class="t">Bem-vindo ao Dados Cruzados</div>Esta grade já está quase pronta e faltam 4 dados. <b>Arraste</b> o dado <b>${p.letra}</b> que brilha na bandeja até a casa que brilha. Se preferir, toque no dado e depois na casa.</div>`;
-  return `<div class="ql-coach"><div class="t">Passo ${t.i + 1} de 4</div>Coloque o dado <b>${p.letra}</b> na casa que brilha.</div>`;
+      <button type="button" class="ql-btn cheia" onclick="qlTutSair()">Jogar agora</button></div></div>`;
 }
 
 function qlTutAvaliar() {
@@ -1519,23 +1533,18 @@ function qlTentadasTexto() {
   return Object.keys(o).sort((a, b) => o[b].n - o[a].n || (a < b ? -1 : 1)).map(k => `${k};${o[k].n};${o[k].u}`).join('\n');
 }
 
-function qlCopiarTentadas() {
-  const t = qlTentadasTexto();
-  if (!t) { qlToast('Ainda não há palavras guardadas'); return; }
-  const ok = () => qlToast(`${qlIcon('check', 15)} Lista copiada`);
-  const falha = () => {
-    const ta = document.createElement('textarea');
-    ta.value = t;
-    ta.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
-    document.body.appendChild(ta);
-    ta.select();
-    let feito = false;
-    try { feito = document.execCommand('copy'); } catch (e) {}
-    ta.remove();
-    if (feito) ok(); else qlToast('Não consegui copiar neste navegador');
-  };
-  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok, falha);
-  else falha();
+const QL_SEGREDO_KEY = 'qlSegredo';
+
+function qlSegredoLiberado() {
+  try { return localStorage.getItem(QL_SEGREDO_KEY) === '1'; } catch (e) { return false; }
+}
+
+function qlSegredo() {
+  if (qlSegredoLiberado()) { qlToast(`${qlIcon('estrela', 15)} O dado secreto já está com você`); return; }
+  try { localStorage.setItem(QL_SEGREDO_KEY, '1'); } catch (e) { return; }
+  qlSomConquista();
+  qlConfete();
+  qlToast(`${qlIcon('estrela', 15)} Dado secreto liberado: Pixel`);
 }
 
 function qlVersaoToque() {
@@ -1544,7 +1553,7 @@ function qlVersaoToque() {
   if (_ql.vToques === 1) _ql.vToque0 = agora;
   if (_ql.vToques >= 5) {
     _ql.vToques = 0;
-    qlCopiarTentadas();
+    qlSegredo();
   }
 }
 
@@ -1559,10 +1568,8 @@ function qlVerificar() {
   _ql.erros = [...a.invalidas];
   qlRenderArea();
   const bons = a.palavras.filter(p => p.ok);
-  const novasPal = qlPalavrarioAdd(bons.map(p => p.texto));
   if (bons.length) qlBrilhar(bons);
   if (ruins.length) qlTremer();
-  if (novasPal.length) { const cn = qlAvaliarConquistas(null); if (cn.length) qlAvisarConquistas(cn); }
   if (ruins.length) {
     _ql.errosVerif++;
     const nomes = [...new Set(ruins.map(p => p.texto))].slice(0, 3).map(t => `"${t}"`).join(', ');
@@ -1851,7 +1858,7 @@ function qlVibrar(padrao) {
 
 function qlFamiliaSom() {
   const id = qlSkinAtual();
-  if (id === 'espaco' || id === 'neon') return 'sint';
+  if (id === 'espaco' || id === 'neon' || id === 'pixel') return 'sint';
   if (['latao', 'prata', 'onix', 'rubi', 'oceano', 'esmeralda', 'ametista'].indexOf(id) >= 0) return 'vidro';
   return 'seco';
 }
@@ -2670,7 +2677,7 @@ function qlInicioHtml() {
         <div class="ql-menu">
           <button type="button" class="ql-mi" onclick="qlIr('conq')">${qlIcon('medalha', 20)}<span>Conquistas</span><em>${feitas}/${QL_CONQ.length}</em></button>
           <button type="button" class="ql-mi" onclick="qlIr('stats')">${qlIcon(QL_API_URL ? 'trofeu' : 'grafico', 20)}<span>${QL_API_URL ? 'Placar' : 'Estatísticas'}</span></button>
-          <button type="button" class="ql-mi" onclick="qlIr('dados')">${qlIcon('dado', 20)}<span>Dados</span><em>${QL_SKINS.filter(qlSkinLiberada).length}/${QL_SKINS.length}</em></button>
+          <button type="button" class="ql-mi" onclick="qlIr('dados')">${qlIcon('dado', 20)}<span>Dados</span><em>${QL_SKINS.filter(k => qlSkinLiberada(k)).length}/${QL_SKINS.filter(k => !k.secreto || qlSkinLiberada(k)).length}</em></button>
           <button type="button" class="ql-mi" onclick="qlIr('ajuda')">${qlIcon('ajuda', 20)}<span>Como jogar</span></button>
         </div>
       </div>
@@ -2863,8 +2870,10 @@ const QL_SKINS = [
   { id: 'papel', tex: 'repeating-linear-gradient(-45deg,rgba(201,65,43,.10) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(135deg,rgba(255,255,255,.5) 0 14%,rgba(255,255,255,0) 14% 100%)', nome: 'Papel', conq: 'explorador', f1: '#fcf3d6', f2: '#f6e8bf', f3: '#ecd9a4', lado: '#1f2a44', letra: '#c9412b', brilho: 'rgba(0,0,0,0)', ts: 'rgba(255,255,255,.5)', sh: 'rgba(0,0,0,0)', bw: '1.5px', borda: '#1f2a44' },
   { id: 'espaco', tex: 'radial-gradient(circle at 14% 22%,rgba(255,255,255,1) 0 .7px,rgba(255,255,255,.28) 1.4px,rgba(0,0,0,0) 2.6px),radial-gradient(circle at 80% 16%,rgba(255,255,255,.8) 0 .6px,rgba(0,0,0,0) 1.2px),radial-gradient(circle at 64% 74%,rgba(255,255,255,1) 0 .8px,rgba(255,255,255,.22) 1.5px,rgba(0,0,0,0) 3px),radial-gradient(circle at 26% 84%,rgba(255,255,255,.85) 0 .5px,rgba(0,0,0,0) 1.1px),radial-gradient(circle at 91% 60%,rgba(255,255,255,.7) 0 .6px,rgba(0,0,0,0) 1.2px),radial-gradient(circle at 46% 38%,rgba(255,255,255,.55) 0 .5px,rgba(0,0,0,0) 1px),radial-gradient(circle at 6% 58%,rgba(255,255,255,.6) 0 .5px,rgba(0,0,0,0) 1px),radial-gradient(circle at 72% 44%,rgba(255,255,255,.5) 0 .4px,rgba(0,0,0,0) .9px),radial-gradient(circle at 36% 10%,rgba(255,255,255,.7) 0 .5px,rgba(0,0,0,0) 1.1px),radial-gradient(circle at 56% 92%,rgba(255,255,255,.6) 0 .5px,rgba(0,0,0,0) 1px)', nome: 'Espaço', conq: 'zerou_dificil', f1: '#0c0c10', f2: '#050507', f3: '#000000', lado: '#000000', letra: '#ffe81f', brilho: 'rgba(255,255,255,.16)', ts: 'rgba(255,232,31,.45)', sh: 'rgba(0,0,0,.7)', bw: '1px', borda: 'rgba(255,232,31,.75)' },
   { id: 'neon', tex: 'repeating-linear-gradient(0deg,rgba(255,61,240,.11) 0 1px,rgba(0,0,0,0) 1px 5px),linear-gradient(135deg,rgba(92,242,255,.14) 0 16%,rgba(0,0,0,0) 16% 100%)', nome: 'Neon', conq: 'maratonaveloz', f1: '#240d36', f2: '#150822', f3: '#0a0414', lado: '#4a0a52', letra: '#5cf2ff', brilho: 'rgba(255,61,240,.4)', ts: 'rgba(92,242,255,.65)', sh: 'rgba(0,0,0,.4)', bw: '1.5px', borda: '#ff3df0' },
+  { id: 'pixel', secreto: true, tex: 'repeating-conic-gradient(rgba(255,255,255,.07) 0 25%,rgba(0,0,0,0) 0 50%) 0 0/6px 6px', nome: 'Pixel', conq: null, f1: '#4a52d9', f2: '#3b3fb5', f3: '#2c2f8f', lado: '#0d0f3a', letra: '#ffe14d', brilho: 'rgba(0,0,0,0)', ts: '#0d0f3a', sh: 'rgba(0,0,0,0)', bw: '2px', borda: '#ffffff' },
 ];
 const QL_SKIN_KEY = 'qlSkin';
+const QL_FONTE_PIXEL = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';
 
 const QL_SKIN_EXTRA = {
   marfim: { gl: .35 },
@@ -2876,7 +2885,8 @@ const QL_SKIN_EXTRA = {
   tomate: { gl: 0, inner: 'rgba(74,26,18,.6)', innerb: 'rgba(0,0,0,0)' },
   espaco: { gl: .25, inner: 'rgba(255,232,31,.28)', innerb: 'rgba(0,0,0,0)' },
   neon: { gl: 0, inner: 'rgba(255,61,240,.55)', innerb: 'rgba(0,0,0,0)' },
-  papel: { gl: 0, inner: 'rgba(201,65,43,.55)', innerb: 'rgba(0,0,0,0)' }
+  papel: { gl: 0, inner: 'rgba(201,65,43,.55)', innerb: 'rgba(0,0,0,0)' },
+  pixel: { gl: 0, inner: 'rgba(255,255,255,.4)', innerb: 'rgba(0,0,0,0)' }
 };
 
 function qlSkinVars(k) {
@@ -2890,6 +2900,7 @@ function qlSkinsCss() {
 }
 
 function qlSkinLiberada(k) {
+  if (k.secreto) return qlSegredoLiberado();
   return !k.conq || !!qlLerConq()[k.conq];
 }
 
@@ -2900,8 +2911,19 @@ function qlSkinAtual() {
   return k && qlSkinLiberada(k) ? k.id : 'marfim';
 }
 
+function qlCarregarFontePixel() {
+  if (document.getElementById('qlFontePixel')) return;
+  const l = document.createElement('link');
+  l.id = 'qlFontePixel';
+  l.rel = 'stylesheet';
+  l.href = QL_FONTE_PIXEL;
+  document.head.appendChild(l);
+}
+
 function qlAplicarSkin() {
-  document.documentElement.setAttribute('data-qlskin', qlSkinAtual());
+  const id = qlSkinAtual();
+  document.documentElement.setAttribute('data-qlskin', id);
+  if (id === 'pixel') qlCarregarFontePixel();
 }
 
 function qlEscolherSkin(id) {
@@ -2919,12 +2941,13 @@ function qlEscolherSkin(id) {
 
 function qlDadosHtml() {
   const atual = qlSkinAtual();
-  const lib = QL_SKINS.filter(qlSkinLiberada).length;
-  const cards = QL_SKINS.map(k => {
+  const visiveis = QL_SKINS.filter(k => !k.secreto || qlSkinLiberada(k));
+  const lib = visiveis.filter(qlSkinLiberada).length;
+  const cards = visiveis.map(k => {
     const ok = qlSkinLiberada(k);
     const c = k.conq ? QL_CONQ.find(x => x.id === k.conq) : null;
-    const legenda = k.id === atual ? 'Em uso' : (ok ? 'Liberado' : `Conquista: ${qlEsc(c ? c.nome : '')}`);
-    return `<button type="button" class="ql-sk${ok ? '' : ' lock'}${k.id === atual ? ' on' : ''}" style="${qlSkinVars(k)}" onclick="qlEscolherSkin('${k.id}')" aria-label="Dados ${qlEsc(k.nome)}">
+    const legenda = k.id === atual ? 'Em uso' : (ok ? (k.secreto ? 'Secreto' : 'Liberado') : `Conquista: ${qlEsc(c ? c.nome : '')}`);
+    return `<button type="button" data-skin="${k.id}" class="ql-sk${ok ? '' : ' lock'}${k.id === atual ? ' on' : ''}" style="${qlSkinVars(k)}" onclick="qlEscolherSkin('${k.id}')" aria-label="Dados ${qlEsc(k.nome)}">
       ${ok ? '' : `<span class="ql-sk-cad">${qlIcon('cadeado', 13)}</span>`}
       <span class="ql-sk-dados"><i class="ql-mini" style="--r:-5deg">A</i><i class="ql-mini" style="--r:3deg">Z</i><i class="ql-mini" style="--r:-2deg">E</i></span>
       <b>${qlEsc(k.nome)}</b>
@@ -2933,7 +2956,7 @@ function qlDadosHtml() {
   }).join('');
   return `
     <h2 class="ql-h2">Seus dados</h2>
-    <p class="ql-p">Escolha o visual dos dados. Novos estilos são liberados com as conquistas. ${lib} de ${QL_SKINS.length} liberados.</p>
+    <p class="ql-p">Escolha o visual dos dados. Novos estilos são liberados com as conquistas. ${lib} de ${visiveis.length} liberados.</p>
     <div class="ql-sk-grid">${cards}</div>
     <button class="ql-btn ql-voltar" onclick="qlVoltar()">Voltar</button>
   `;
