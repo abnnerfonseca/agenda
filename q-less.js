@@ -647,6 +647,38 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 .arc-letras{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
 .arc-l{aspect-ratio:1;border:3px solid #1b1033;border-radius:30%;background:#ffd23f;color:#1b1033;font:900 16px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;cursor:pointer;box-shadow:2px 2px 0 #1b1033}
 .arc-l:active{transform:scale(.92)}
+.ql-hero{max-height:176px;padding:12px 16px;gap:5px}
+.ql-hero-t{font-size:14px}
+.ql-arc-card{flex:0 0 auto;display:flex;flex-direction:column;gap:9px;width:100%;text-align:left;cursor:pointer;padding:11px 13px 12px;border-radius:20px;border:3px solid #fff3d6;box-shadow:4px 5px 0 #ff4f8b;color:#fff3d6;font-family:'Arial Rounded MT Bold','Trebuchet MS',var(--sans,sans-serif);background:radial-gradient(circle at 86% 62%,#ffd23f 0 5%,#ff8a1f 5% 10%,#ff4f8b 10% 16%,#6a4cff 16% 23%,#2b1b6e 23% 31%,#ff4f8b 31% 37%,#ffd23f 37% 42%,#6a4cff 42% 48%,#1b1033 48% 100%);transition:transform .15s,box-shadow .15s;margin-bottom:5px}
+.ql-arc-card:hover{transform:translate(-1px,-3px);box-shadow:5px 8px 0 #ff4f8b}
+.ql-arc-card:active{transform:translate(2px,2px);box-shadow:2px 3px 0 #ff4f8b}
+.ql-arc-topo{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.ql-arc-tit{font-size:26px;font-weight:900;letter-spacing:.04em;line-height:1;color:#ffd23f;text-shadow:2px 2px 0 #1b1033,-1px -1px 0 #1b1033,1px -1px 0 #1b1033,-1px 1px 0 #1b1033}
+.ql-arc-sub{font-size:11px;font-weight:800;text-shadow:1px 1px 0 #1b1033}
+.ql-arc-rec{margin-left:auto;font-size:10px;font-weight:900;background:#fff3d6;color:#1b1033;border:2px solid #1b1033;border-radius:999px;padding:2px 9px}
+.ql-arc-rec b{font-size:12px}
+.ql-arc-base{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ql-arc-dados{display:flex;gap:5px}
+.arc-mini{position:relative;display:flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:30%;background:#fff3d6;color:#1b1033;border:2.5px solid #1b1033;box-shadow:2px 2px 0 #1b1033;font:900 15px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;font-style:normal;transform:rotate(var(--r,0deg))}
+.arc-mini:nth-child(odd){--r:-5deg}.arc-mini:nth-child(even){--r:4deg}
+.arc-mini u{position:absolute;left:-5px;top:-8px;text-decoration:none;font-size:7px;line-height:1;background:#1b1033;color:#fff3d6;border-radius:999px;padding:2px 4px;white-space:nowrap}
+.arc-mini[data-ef="x2"]{background:#2ec4a6}.arc-mini[data-ef="p2"]{background:#ff4f8b}.arc-mini[data-ef="ouro"]{background:linear-gradient(135deg,#fff0a0,#ffb800)}.arc-mini[data-ef="tempo"]{background:#ff8a1f}.arc-mini[data-ef="coringa"]{background:conic-gradient(from 20deg,#ff4f8b,#ffd23f,#2ec4a6,#6a4cff,#ff4f8b)}
+.ql-arc-cta{background:#ffd23f;color:#1b1033;border:3px solid #1b1033;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:900;letter-spacing:.06em;box-shadow:2px 3px 0 #1b1033}
+.ql-modos-g{display:flex;flex-direction:column;gap:14px;flex:1 1 auto;min-height:0;margin:10px 0 12px}
+.ql-mg{flex:1 1 0;min-height:0;max-height:360px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;text-align:left;cursor:pointer;color:#fff;font-family:var(--sans,sans-serif);border-radius:22px;padding:18px 18px 16px;border:1px solid rgba(217,180,95,.45);transition:transform .15s,box-shadow .15s}
+.ql-mg:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.ql-mg-rel{background:radial-gradient(120% 120% at 0% 0%,#8a3535 0%,#4a1b1b 60%,#2a1010 100%)}
+.ql-mg-mar{background:radial-gradient(120% 120% at 0% 0%,#4f4a1e 0%,#2e2a14 60%,#1a180c 100%)}
+.ql-mg-ico{width:58px;height:58px;border-radius:18px;background:rgba(217,180,95,.18);color:var(--ouro);display:flex;align-items:center;justify-content:center}
+.ql-mg-t{font-size:22px;font-weight:800;line-height:1.15}
+.ql-mg-d{font-size:13px;line-height:1.4;color:#d8d2c3}
+.ql-mg-base{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto}
+.ql-mg-rec{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#cfc8b6}
+.ql-mg-rec b{color:var(--ouro);font-size:14px;letter-spacing:0}
+@media (max-height:700px){.ql-arc-card{gap:6px;padding:8px 11px 9px}.ql-arc-tit{font-size:22px}.arc-mini{width:25px;height:25px;font-size:13px}.ql-arc-cta{padding:4px 12px;font-size:12px}.ql-mg-d{font-size:12px}.ql-mg-ico{width:46px;height:46px}.ql-mg{padding:12px 14px}}
+@media (max-height:600px){.ql-arc-sub{display:none}.ql-arc-dados{gap:3px}.arc-mini{width:22px;height:22px;font-size:11px}.ql-mg-d{display:none}}
+@media (max-height:700px){.ql-hero .ql-streak{display:none}.ql-hero{padding:9px 14px;gap:4px}.ql-outros{padding:8px 12px}.ql-home-b{gap:8px}}
+@media (max-height:600px){.ql-arc-card{padding:6px 10px 8px;gap:5px}.ql-outros{padding:6px 12px}.ql-hero{padding:7px 12px}}
 .ql-oculto{display:none!important}
 .ql-cell.tile.pouso{animation:qlPouso .3s cubic-bezier(.2,1.4,.4,1)}
 @keyframes qlPouso{0%{transform:scale(1.35) translateY(-6px);filter:brightness(1.15)}60%{transform:scale(.92)}100%{transform:none}}
@@ -1428,6 +1460,9 @@ function qlMeusHtml() {
       ${['facil', 'medio', 'dificil'].map(d => rec(`${qlFasesFeitas(qlFasesLer(), d)}/${QL_FASES_N}`, `Fases ${QL_DIF_NOMES[d]}${r.livre[d] ? ' · melhor ' + qlFormatarTempo(r.livre[d]) : ''}`)).join('')}
       ${rec(r.relogio ? r.relogio + ' grades' : '-', 'Contra o relógio')}
       ${rec(t(r.maratona), 'Maratona de 5')}
+      ${rec(r.arcade ? r.arcade + ' pts' : '-', 'Arcade · recorde')}
+      ${rec(r.arcadePalTxt ? qlEsc(r.arcadePalTxt) + ' · ' + r.arcadePalavra + ' pts' : '-', 'Arcade · melhor palavra')}
+      ${rec(r.arcadeJogos || '-', 'Arcade · partidas')}
     </div>
   `;
 }
@@ -1872,7 +1907,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.2';
+const QL_VERSAO = '2.3';
 
 let _qlAudio = null;
 
@@ -2340,6 +2375,11 @@ const QL_CONQ = [
   { id: 'pal50', nome: 'Palavreiro', desc: 'Descubra 50 palavras diferentes no palavrário.', icone: 'livro', ok: c => c.pal >= 50 },
   { id: 'pal100', nome: 'Colecionador', desc: 'Descubra 100 palavras diferentes no palavrário.', icone: 'livro', ok: c => c.pal >= 100 },
   { id: 'pal200', nome: 'Dicionário vivo', desc: 'Descubra 200 palavras diferentes no palavrário.', icone: 'trofeu', ok: c => c.pal >= 200 },
+  { id: 'arc1', nome: 'Fliperama', desc: 'Jogue uma partida do Arcade.', icone: 'estrela', ok: c => c.recs.arcadeJogos >= 1 },
+  { id: 'arc100', nome: 'Aquecendo', desc: 'Faça 100 pontos numa partida do Arcade.', icone: 'raio', ok: c => c.recs.arcade >= 100 },
+  { id: 'arc250', nome: 'Fora de série', desc: 'Faça 250 pontos numa partida do Arcade.', icone: 'raio', ok: c => c.recs.arcade >= 250 },
+  { id: 'arc400', nome: 'Lenda do Arcade', desc: 'Faça 400 pontos numa partida do Arcade.', icone: 'trofeu', ok: c => c.recs.arcade >= 400 },
+  { id: 'arcpal', nome: 'Palavra de peso', desc: 'Faça 40 pontos ou mais com uma só palavra no Arcade.', icone: 'livro', ok: c => c.recs.arcadePalavra >= 40 },
   { id: 'explorador', nome: 'Explorador', desc: 'Feche ao menos uma fase em cada nível.', icone: 'alvo', ok: c => ['facil', 'medio', 'dificil'].every(d => qlFasesFeitas(c.fases, d) >= 1) },
 ];
 
@@ -2737,7 +2777,6 @@ function qlInicioHtml() {
   if (!QL_DIF_NOMES[dif]) dif = 'medio';
   const st = qlLerStats();
   const seq = qlSequenciaAtual(st, hoje);
-  const regraDia = QL_REGRAS[doDia && salvo.letras ? qlRegraId(salvo.letras) : (QL_REGRAS_DIA[((qlDiasEntre(QL_DATA_INICIO, hoje) % QL_DESAFIOS.length) + QL_DESAFIOS.length) % QL_DESAFIOS.length] || 'nenhuma')] || QL_REGRAS.nenhuma;
   const heroTxt = viuResposta ? 'Resposta vista. Tem outra amanhã.' : (resolvido ? `Resolvido em ${qlFormatarTempo(salvo.tempo || 0)}` : (andamento ? 'Grade em andamento.' : 'Grade nova de hoje.'));
   const heroCta = resolvido || viuResposta ? 'Ver resultado' : (andamento ? 'Continuar' : 'Jogar agora');
   const balao = resolvido || viuResposta ? '' : `<span class="ql-balao">${andamento ? 'Continue agora!' : 'Complete agora!'}</span>`;
@@ -2761,13 +2800,25 @@ function qlInicioHtml() {
           ${balao}
           <span class="ql-hero-rot">${qlIcon('relogio', 12)} Desafio do dia · ${qlDataExtenso(hoje)}</span>
           <span class="ql-hero-t">${heroTxt}</span>
-          ${regraDia.curto ? `<span class="ql-regra">${qlIcon('estrela', 13)} <span><b>Regra de hoje:</b> ${qlEsc(regraDia.curto)}</span></span>` : ''}
           <span class="ql-streak${seq > 0 ? ' on' : ''}">${qlIcon('chama', 14)} <span>${seqTxt}</span>${melhorSeq}</span>
           <span class="ql-cta">${heroCta} ${qlIcon('dir', 14)}</span>
         </button>
       </div>
       <div class="ql-home-b">
         <div class="ql-modos">
+          <button type="button" class="ql-arc-card" onclick="qlJogarArcade()" aria-label="Jogar Arcade">
+            <span class="ql-arc-topo">
+              <span class="ql-arc-tit">ARCADE</span>
+              <span class="ql-arc-sub">2 min · dados com efeitos</span>
+              ${recs.arcade ? `<span class="ql-arc-rec">Recorde <b>${recs.arcade}</b></span>` : ''}
+            </span>
+            <span class="ql-arc-base">
+              <span class="ql-arc-dados" aria-hidden="true">
+                <i class="arc-mini">A</i><i class="arc-mini" data-ef="x2">R<u>×2</u></i><i class="arc-mini" data-ef="p2">C<u>P×2</u></i><i class="arc-mini" data-ef="ouro">A<u>★</u></i><i class="arc-mini" data-ef="tempo">D<u>+8s</u></i><i class="arc-mini" data-ef="coringa">?</i>
+              </span>
+              <span class="ql-arc-cta">JOGAR</span>
+            </span>
+          </button>
           <div class="ql-modo">
             <div class="ql-modo-topo">
               <span class="ql-modo-ico">${qlIcon('grade', 22)}</span>
@@ -3319,21 +3370,24 @@ function qlModosHtml() {
   const recs = qlLerRecs();
   return `
     <h2 class="ql-h2">Outros modos</h2>
-    <div class="ql-modos ql-modos-l">
-      <button type="button" class="ql-modo" onclick="qlJogarArcade()">
-        <span class="ql-modo-ico">${qlIcon('estrela', 22)}</span>
-        <span class="ql-modo-txt"><b>Arcade</b><small>2 minutos. Dados com efeitos, palavras somem e pontuam.</small></span>
-        <span class="ql-modo-rec">${recs.arcade ? `Recorde<br><b>${recs.arcade}</b>` : ''}</span>
+    <div class="ql-modos-g">
+      <button type="button" class="ql-mg ql-mg-rel" onclick="qlJogarRelogio()">
+        <span class="ql-mg-ico">${qlIcon('relogio', 30)}</span>
+        <span class="ql-mg-t">Contra o relógio</span>
+        <span class="ql-mg-d">5 minutos para fechar quantas grades você conseguir. Cada grade nova começa assim que a anterior fecha.</span>
+        <span class="ql-mg-base">
+          <span class="ql-mg-rec">${recs.relogio ? `Recorde <b>${recs.relogio}</b> ${recs.relogio === 1 ? 'grade' : 'grades'}` : 'Sem recorde ainda'}</span>
+          <span class="ql-cta">Jogar ${qlIcon('dir', 14)}</span>
+        </span>
       </button>
-      <button type="button" class="ql-modo" onclick="qlJogarRelogio()">
-        <span class="ql-modo-ico">${qlIcon('relogio', 22)}</span>
-        <span class="ql-modo-txt"><b>Contra o relógio</b><small>5 minutos. Quantas grades você fecha?</small></span>
-        <span class="ql-modo-rec">${recs.relogio ? `Recorde<br><b>${recs.relogio}</b>` : ''}</span>
-      </button>
-      <button type="button" class="ql-modo" onclick="qlJogarMaratona()">
-        <span class="ql-modo-ico">${qlIcon('bandeira', 22)}</span>
-        <span class="ql-modo-txt"><b>Maratona de 5</b><small>Cinco grades em sequência. O tempo soma.</small></span>
-        <span class="ql-modo-rec">${recs.maratona ? `Recorde<br><b>${qlFormatarTempo(recs.maratona)}</b>` : ''}</span>
+      <button type="button" class="ql-mg ql-mg-mar" onclick="qlJogarMaratona()">
+        <span class="ql-mg-ico">${qlIcon('bandeira', 30)}</span>
+        <span class="ql-mg-t">Maratona de 5</span>
+        <span class="ql-mg-d">Cinco grades em sequência, cada uma mais difícil que a anterior. O tempo de todas soma.</span>
+        <span class="ql-mg-base">
+          <span class="ql-mg-rec">${recs.maratona ? `Recorde <b>${qlFormatarTempo(recs.maratona)}</b>` : 'Sem recorde ainda'}</span>
+          <span class="ql-cta">Jogar ${qlIcon('dir', 14)}</span>
+        </span>
       </button>
     </div>
     <button class="ql-btn ql-voltar" onclick="qlVoltar()">Voltar</button>
