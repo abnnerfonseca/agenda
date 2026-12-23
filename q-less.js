@@ -1,7 +1,8 @@
 const QL_SHEET_URL = '';
 const QL_DICT_URL = 'palavras-pt.txt';
 const QL_SOLUCOES_URL = 'q-less-solucoes.json';
-const QL_TAM = 13;
+let QL_TAM = 13;
+const QL_TAM_ARCADE = 9;
 const QL_DADOS = 12;
 const QL_MIN_LETRAS = 3;
 const QL_DATA_INICIO = '2026-12-08';
@@ -597,6 +598,55 @@ html[data-qlskin="pixel"] .ql-slot.cheio.sel{font-size:calc(100cqw / 6 * .42)}
 html[data-qlskin="pixel"] .ql-slot.cheio::before,.ql-sk[data-skin="pixel"] .ql-mini::before{border-style:dotted;border-radius:0}
 html[data-qlskin="pixel"] .ql-slot.cheio::after,.ql-sk[data-skin="pixel"] .ql-mini::after{display:none}
 html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
+.ql-box:has(.ql-body.ql-arc){background:radial-gradient(circle at 50% 42%,#ffd23f 0 7%,#ff8a1f 7% 15%,#ff4f8b 15% 25%,#6a4cff 25% 36%,#2b1b6e 36% 46%,#ff4f8b 46% 54%,#ffd23f 54% 61%,#6a4cff 61% 70%,#1b1033 70% 100%);border:3px solid #1b1033}
+.ql-body.ql-arc{--a-ink:#1b1033;--a-cream:#fff3d6;--a-pink:#ff4f8b;--a-yel:#ffd23f;--a-teal:#2ec4a6;--a-vio:#6a4cff;--a-org:#ff8a1f;color:var(--a-cream)}
+.ql-body.ql-arc .ql-title span{color:var(--a-cream);font-weight:900;text-shadow:2px 2px 0 var(--a-ink),-1px -1px 0 var(--a-ink),1px -1px 0 var(--a-ink),-1px 1px 0 var(--a-ink)}
+.ql-body.ql-arc .ql-icbtn{background:var(--a-cream);color:var(--a-ink);border:3px solid var(--a-ink);border-radius:50%;box-shadow:2px 2px 0 var(--a-ink)}
+.ql-body.ql-arc .ql-chip{background:var(--a-yel);color:var(--a-ink);border:3px solid var(--a-ink);box-shadow:3px 3px 0 var(--a-ink);font-weight:900}
+.ql-body.ql-arc .ql-chip.urg{background:var(--a-pink)}
+.ql-body.ql-arc .ql-sub>span:last-child{background:var(--a-cream);color:var(--a-ink);border:3px solid var(--a-ink);border-radius:999px;padding:2px 12px;font-weight:900;box-shadow:3px 3px 0 var(--a-ink)}
+.ql-body.ql-arc .ql-msg.on{background:var(--a-cream);color:var(--a-ink);border:3px solid var(--a-ink);border-radius:999px;font-weight:800}
+.ql-body.ql-arc .ql-board{background:var(--a-cream);border:4px solid var(--a-ink);box-shadow:6px 6px 0 var(--a-ink);border-radius:18px}
+.ql-body.ql-arc .ql-cell.vazia{background:radial-gradient(circle,rgba(27,16,51,.2) 1.5px,transparent 2.2px);border:none;box-shadow:none}
+.ql-body.ql-arc .ql-cell.vazia.alvo{background:rgba(255,79,139,.28)}
+.ql-body.ql-arc .ql-feltro{background:var(--a-vio);border:4px solid var(--a-ink);box-shadow:5px 5px 0 var(--a-ink);border-radius:20px}
+.ql-body.ql-arc .ql-cell.tile,.ql-body.ql-arc .ql-slot.cheio{position:relative;overflow:hidden;background:var(--a-cream);color:var(--a-ink);border:3px solid var(--a-ink);border-radius:28%;box-shadow:2px 3px 0 var(--a-ink);font-family:'Arial Rounded MT Bold','Trebuchet MS',var(--sans),sans-serif;font-weight:900;text-shadow:none;letter-spacing:0}
+.ql-body.ql-arc .ql-cell.tile::before,.ql-body.ql-arc .ql-cell.tile::after,.ql-body.ql-arc .ql-slot.cheio::before,.ql-body.ql-arc .ql-slot.cheio::after{display:none}
+.ql-body.ql-arc .ql-cell.tile[data-ef="ouro"],.ql-body.ql-arc .ql-slot.cheio[data-ef="ouro"]{background:linear-gradient(135deg,#fff0a0,#ffb800)}
+.ql-body.ql-arc .ql-cell.tile[data-ef="x2"],.ql-body.ql-arc .ql-slot.cheio[data-ef="x2"]{background:var(--a-teal)}
+.ql-body.ql-arc .ql-cell.tile[data-ef="p2"],.ql-body.ql-arc .ql-slot.cheio[data-ef="p2"]{background:var(--a-pink)}
+.ql-body.ql-arc .ql-cell.tile[data-ef="tempo"],.ql-body.ql-arc .ql-slot.cheio[data-ef="tempo"]{background:var(--a-org)}
+.ql-body.ql-arc .ql-cell.tile[data-ef="coringa"],.ql-body.ql-arc .ql-slot.cheio[data-ef="coringa"]{background:conic-gradient(from 20deg,#ff4f8b,#ffd23f,#2ec4a6,#6a4cff,#ff4f8b)}
+.ql-body.ql-arc .ql-ef{position:absolute;left:5%;top:4%;font-style:normal;font-size:.3em;line-height:1;padding:.14em .3em;background:var(--a-ink);color:var(--a-cream);border-radius:999px;font-weight:900;letter-spacing:0}
+.ql-body.ql-arc .ql-pv{position:absolute;right:9%;bottom:5%;font-size:.3em;line-height:1;font-weight:900}
+.ql-body.ql-arc .ql-cell.tile.sel,.ql-body.ql-arc .ql-slot.cheio.sel{outline:3px solid var(--a-pink);outline-offset:1px;translate:0 -3px}
+.ql-body.ql-arc .ql-cell.tile.erro{background:#ffc2cf}
+.ql-body.ql-arc .ql-btn{background:var(--a-pink);color:var(--a-ink);border:3px solid var(--a-ink);box-shadow:3px 3px 0 var(--a-ink);font-weight:900}
+.ql-body.ql-arc .ql-btn:hover{transform:translateY(-2px);box-shadow:3px 5px 0 var(--a-ink)}
+.ql-body.ql-arc .ql-btn.sec{background:var(--a-cream)}
+.ql-body.ql-arc .ql-btn.grande,.ql-body.ql-arc .ql-btn.cheia{background:var(--a-yel)}
+.ql-body.ql-arc .ql-link{color:var(--a-cream);font-weight:800;text-shadow:1px 1px 0 var(--a-ink)}
+.ql-body.ql-arc .ql-res{background:var(--a-cream);color:var(--a-ink);border:4px solid var(--a-ink);box-shadow:6px 6px 0 var(--a-ink);border-radius:22px;padding:16px;margin-top:8px}
+.ql-body.ql-arc .ql-res .ql-p,.ql-body.ql-arc .ql-res .ql-fim-titulo{color:var(--a-ink)}
+.ql-body.ql-arc .ql-res-grande{color:var(--a-pink);font-size:72px;font-weight:900;line-height:1;text-shadow:3px 3px 0 var(--a-ink)}
+.ql-body.ql-arc .ql-split{background:var(--a-yel);color:var(--a-ink);border:2px solid var(--a-ink);border-radius:999px}
+.ql-body.ql-arc .ql-badge{background:var(--a-teal);color:var(--a-ink);border:2px solid var(--a-ink)}
+.ql-cell.tile.some{animation:arcSome .35s ease-in .25s forwards}
+@keyframes arcSome{to{transform:scale(0) rotate(160deg);opacity:0}}
+.ql-slot.cheio.chegou{animation:arcChega .5s cubic-bezier(.2,1.4,.4,1) var(--delay,0ms) both}
+@keyframes arcChega{0%{transform:translateY(-70px) scale(.4) rotate(-90deg);opacity:0}100%{transform:rotate(var(--r,0deg));opacity:1}}
+.arc-leg{display:flex;flex-wrap:nowrap;justify-content:center;gap:2px 6px;margin:2px 0 4px;font-size:9px;white-space:nowrap;font-weight:700;color:#fff3d6;text-shadow:1px 1px 0 #1b1033}
+.arc-leg b{background:#ffd23f;color:#1b1033;border:2px solid #1b1033;border-radius:999px;padding:0 5px;margin-right:2px;text-shadow:none}
+.ql-box:has(.ql-body.ql-arc) .ql-close{background:#fff3d6;color:#1b1033;border:3px solid #1b1033;box-shadow:2px 2px 0 #1b1033;opacity:1}
+@media (max-width:372px){.arc-leg{flex-wrap:wrap;white-space:normal}}
+.arc-pop{position:fixed;z-index:2147483001;pointer-events:none;transform:translate(-50%,0);font:900 24px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;color:#ffd23f;-webkit-text-stroke:2px #1b1033;paint-order:stroke fill;text-shadow:2px 2px 0 #1b1033;animation:arcPop 1s ease-out forwards}
+@keyframes arcPop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-4px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-56px) scale(1)}}
+.arc-pick{position:absolute;inset:0;z-index:30;background:rgba(27,16,51,.72);display:flex;align-items:center;justify-content:center;padding:14px}
+.arc-pick>div{background:#fff3d6;color:#1b1033;border:4px solid #1b1033;border-radius:20px;box-shadow:6px 6px 0 #1b1033;padding:14px;max-width:340px;width:100%;text-align:center}
+.arc-pick-t{font-weight:900;margin-bottom:10px}
+.arc-letras{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
+.arc-l{aspect-ratio:1;border:3px solid #1b1033;border-radius:30%;background:#ffd23f;color:#1b1033;font:900 16px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;cursor:pointer;box-shadow:2px 2px 0 #1b1033}
+.arc-l:active{transform:scale(.92)}
 .ql-oculto{display:none!important}
 .ql-cell.tile.pouso{animation:qlPouso .3s cubic-bezier(.2,1.4,.4,1)}
 @keyframes qlPouso{0%{transform:scale(1.35) translateY(-6px);filter:brightness(1.15)}60%{transform:scale(.92)}100%{transform:none}}
@@ -633,7 +683,7 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 .ql-pw{padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;border:1px solid transparent}
 .ql-pw.nova{background:rgba(217,180,95,.22);border-color:var(--ouro)}
 .ql-pw sup{font-size:9px;color:#c9c4b8;margin-left:2px}
-@media (prefers-reduced-motion:reduce){.ql-cell.tile.pouso,.ql-cell.tile.brilha,.ql-cell.tile.treme,.ql-cell.tile.ok,.ql-slot.embaralhou,.ql-cell.vazia.tut-alvo,.ql-slot.cheio.tut-dado{animation:none}.ql-fx-box{display:none}}
+@media (prefers-reduced-motion:reduce){.ql-cell.tile.pouso,.ql-cell.tile.brilha,.ql-cell.tile.treme,.ql-cell.tile.ok,.ql-slot.embaralhou,.ql-cell.vazia.tut-alvo,.ql-slot.cheio.tut-dado,.ql-cell.tile.some,.ql-slot.cheio.chegou,.arc-pop{animation:none}.ql-fx-box{display:none}}
 @media (prefers-reduced-motion:reduce){.ql-slot.embaralhou{animation:none}.ql-chip.urg{animation:none}.ql-toast,.ql-pop,.ql-pop-card{transition:none}}
 @media (prefers-reduced-motion:reduce){.ql-slot.rolando,.ql-slot.pousou,.ql-cell.tile.ok{animation:none}}
 `;
@@ -733,7 +783,11 @@ function qlRender() {
   if (!body) return;
   if (_ql.timers.contagem) { clearInterval(_ql.timers.contagem); _ql.timers.contagem = null; }
   qlPararRolagem();
-  body.className = 'ql-body' + (_ql.tela === 'jogo' && _ql.letras ? ' ql-jogo' : '') + (_ql.tela === 'inicio' ? ' ql-inicio' : '');
+  const arc = _ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo');
+  body.className = 'ql-body' + (_ql.tela === 'jogo' && _ql.letras ? ' ql-jogo' : '') + (_ql.tela === 'inicio' ? ' ql-inicio' : '') + (arc ? ' ql-arc' : '');
+  const raiz = document.documentElement;
+  if (arc) raiz.setAttribute('data-qlskin', 'arcade');
+  else if (raiz.getAttribute('data-qlskin') === 'arcade') qlAplicarSkin();
   const t = _ql.tela;
   if (t === 'inicio') body.innerHTML = qlInicioHtml();
   else if (t === 'ajuda') body.innerHTML = qlAjudaHtml();
@@ -755,7 +809,7 @@ function qlRender() {
 function qlAjustarRelogio() {
   if (_ql.timers.relogio) { clearInterval(_ql.timers.relogio); _ql.timers.relogio = null; }
   const s = _ql.sessao;
-  const vivo = !!(s && s.tipo === 'relogio' && s.fimEm && !s.fim);
+  const vivo = !!(s && (s.tipo === 'relogio' || s.tipo === 'arcade') && s.fimEm && !s.fim);
   if (_ql.tela !== 'jogo' || _ql.status !== 'jogando' || (!_ql.tIni && !vivo)) return;
   const tick = () => {
     const el = document.getElementById('qlTempo');
@@ -791,7 +845,8 @@ function qlBoardHtml(fim) {
       if (sel && sel.tipo === 'tab' && sel.idx === i) cls += ' sel';
       if (!fim && prev && prev[i] !== d) cls += ' pouso';
       const arr = fim ? '' : ` data-qdrag data-tipo="tab" data-idx="${i}"`;
-      h += `<button type="button" class="${cls}" data-cel="${i}"${arr} style="--w:${k++}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
+      const dc = qlArcDecor(d);
+      h += `<button type="button" class="${cls}" data-cel="${i}"${arr}${dc.attr} style="--w:${k++}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}${dc.extra}</button>`;
     }
   }
   if (!fim) _ql.prev = _ql.board.slice();
@@ -806,11 +861,14 @@ function qlBandejaHtml() {
   visiveis.forEach(d => {
     const sel = _ql.sel && _ql.sel.tipo === 'band' && _ql.sel.idx === d ? ' sel' : '';
     const r = (((d * 37) % 7) - 3) * 0.9;
-    h += `<button type="button" class="ql-slot cheio${sel}${d === td ? ' tut-dado' : ''}" data-qdrag data-tipo="band" data-idx="${d}" style="--r:${r.toFixed(1)}deg" onclick="qlSlot(${d})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}</button>`;
+    const dc = qlArcDecor(d);
+    const cheg = _ql.novos && _ql.novos.has(d) ? ' chegou' : '';
+    h += `<button type="button" class="ql-slot cheio${sel}${cheg}${d === td ? ' tut-dado' : ''}" data-qdrag data-tipo="band" data-idx="${d}"${dc.attr} style="--r:${r.toFixed(1)}deg;--delay:${cheg ? (visiveis.indexOf(d) % 6) * 50 : 0}ms" onclick="qlSlot(${d})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}${dc.extra}</button>`;
   });
   for (let i = visiveis.length; i < QL_DADOS; i++) {
     h += `<button type="button" class="ql-slot" data-vazio onclick="qlSlot(-1)" aria-label="Devolver letra"></button>`;
   }
+  _ql.novos = null;
   const topo = `<div class="ql-ferr1">
       <button type="button" class="ql-btn med sec" onclick="qlEmbaralhar()">${qlIcon('embaralhar', 17)} Embaralhar</button>
       <button type="button" class="ql-btn med sec" onclick="qlLimpar()">${qlIcon('lixeira', 17)} Limpar</button>
@@ -850,7 +908,7 @@ function qlJogoHtml() {
       <span${_ql.modo === 'fases' && qlRegra().curto ? ' class="ql-esp-r"' : ''}>${qlEsc(qlRotuloModo())}</span>
     </div>`;
   const rs = _ql.sessao;
-  const desist = _ql.modo === 'tutorial' ? `<button type="button" class="ql-link" onclick="qlTutSair()">Pular tutorial</button>` : !venceu && !desistiu ? `<button type="button" class="ql-link" onclick="qlDesistir()">${qlIcon('bandeira', 14)} ${rs && rs.tipo === 'relogio' ? 'Pular grade' : 'Desistir'}</button>` : '';
+  const desist = _ql.modo === 'tutorial' ? `<button type="button" class="ql-link" onclick="qlTutSair()">Pular tutorial</button>` : !venceu && !desistiu ? `<button type="button" class="ql-link" onclick="qlDesistir()">${qlIcon('bandeira', 14)} ${rs && rs.tipo === 'relogio' ? 'Pular grade' : rs && rs.tipo === 'arcade' ? 'Encerrar' : 'Desistir'}</button>` : '';
   const rodape = `
     <div class="ql-rodape">
       <button type="button" class="ql-link" id="qlSomBtn" onclick="qlAlternarSom()">${qlSomBtnHtml()}</button>${desist}
@@ -858,7 +916,7 @@ function qlJogoHtml() {
   if (_ql.modo === 'tutorial' && _ql.tut && _ql.tut.fim) return `${cab}<div class="ql-coach vazio"></div><div class="ql-msg"></div><div class="ql-area">${qlBoardHtml(true)}${qlBandejaHtml()}</div><div class="ql-ferr"><button type="button" class="ql-btn grande" disabled>${qlIcon('check', 18)} Verificar</button></div>${rodape}${qlTutFimHtml()}`;
   if (desistiu) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlDesistiuHtml()}${rodape}`;
   if (venceu) return `${cab}<div class="ql-area">${qlBoardHtml(true)}</div>${qlFimHtml()}${rodape}`;
-  return `${cab}${qlTutCoachHtml()}
+  return `${cab}${qlTutCoachHtml()}${qlArcLegendaHtml()}
     <div class="ql-msg" id="qlMsg" role="status" aria-live="polite"></div>
     <div class="ql-area" id="qlArea">${qlAreaHtml()}</div>
     <div class="ql-ferr">
@@ -869,7 +927,7 @@ function qlJogoHtml() {
         <button type="button" class="ql-btn sec seta" onclick="qlMover(0,1)" aria-label="Mover tudo para baixo">${qlIcon('baixo', 17)}</button>
         <button type="button" class="ql-btn sec seta" onclick="qlMover(1,0)" aria-label="Mover tudo para a direita">${qlIcon('dir', 17)}</button>
       </span>
-    </div>${rodape}`;
+    </div>${rodape}${qlArcPickHtml()}`;
 }
 
 function qlFimHtml() {
@@ -1387,10 +1445,16 @@ function qlAviso(msg, ms) {
 }
 
 function qlPodeJogar() {
-  return _ql.aberto && !!_ql.letras && _ql.tela === 'jogo' && _ql.status === 'jogando' && !_ql.rolando;
+  return _ql.aberto && !!_ql.letras && _ql.tela === 'jogo' && _ql.status === 'jogando' && !_ql.rolando && !_ql.arcBusy && !_ql.pick;
 }
 
 function qlAposMudanca() {
+  if (_ql.modo === 'arcade') {
+    _ql.erros = [];
+    const p = qlArcSync();
+    if (p >= 0) { _ql.pick = { dado: p }; qlRender(); } else qlRenderArea();
+    return;
+  }
   if (_ql.modo === 'tutorial') { _ql.erros = []; qlTutAvaliar(); return; }
   _ql.erros = [];
   qlSalvarDia();
@@ -1400,7 +1464,7 @@ function qlAposMudanca() {
 
 function qlIniciarRelogio() {
   const s = _ql.sessao;
-  if (s && s.tipo === 'relogio' && !s.fimEm) s.fimEm = Date.now() + QL_RELOGIO_MS;
+  if (s && (s.tipo === 'relogio' || s.tipo === 'arcade') && !s.fimEm) s.fimEm = Date.now() + (s.tipo === 'arcade' ? QL_ARCADE_MS : QL_RELOGIO_MS);
   if (!_ql.tIni) { _ql.tIni = Date.now(); qlAjustarRelogio(); }
 }
 
@@ -1560,6 +1624,7 @@ function qlVersaoToque() {
 function qlVerificar() {
   if (!qlPodeJogar()) return;
   if (_ql.modo === 'tutorial') { qlTutVerificar(); return; }
+  if (_ql.modo === 'arcade') { qlArcVerificar(); return; }
   const a = qlAnalisar();
   if (a.pecas === 0) { qlAviso('Coloque letras na grade primeiro'); return; }
   _ql.verificacoes++;
@@ -1583,7 +1648,7 @@ function qlVerificar() {
 }
 
 function qlChecarVitoria() {
-  if (_ql.status !== 'jogando' || _ql.modo === 'tutorial') return;
+  if (_ql.status !== 'jogando' || _ql.modo === 'tutorial' || _ql.modo === 'arcade') return;
   const a = qlAnalisar();
   if (a.pecas !== QL_DADOS || !a.conectado || !a.palavras.length || !a.palavras.every(p => p.ok)) return;
   if (!qlRegraOk(a)) return;
@@ -1807,7 +1872,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.1';
+const QL_VERSAO = '2.2';
 
 let _qlAudio = null;
 
@@ -1857,6 +1922,7 @@ function qlVibrar(padrao) {
 }
 
 function qlFamiliaSom() {
+  if (_ql.modo === 'arcade') return 'vidro';
   const id = qlSkinAtual();
   if (id === 'espaco' || id === 'neon' || id === 'pixel') return 'sint';
   if (['latao', 'prata', 'onix', 'rubi', 'oceano', 'esmeralda', 'ametista'].indexOf(id) >= 0) return 'vidro';
@@ -1907,12 +1973,12 @@ function qlSomAcerto() {
   qlVibrar(10);
 }
 
-function qlBrilhar(palavras) {
+function qlBrilhar(palavras, fator) {
   const escala = [523.25, 587.33, 659.25, 783.99, 880, 987.77, 1046.5, 1174.66, 1318.5, 1479.98];
   const rm = qlReduzirMovimento();
   palavras.slice(0, 6).forEach((p, wi) => {
     p.cells.forEach((c, k) => {
-      const atraso = wi * 0.12 + k * 0.07;
+      const atraso = (wi * 0.12 + k * 0.07) * (fator || 1);
       qlTom(escala[Math.min(k, escala.length - 1)], qlFamiliaSom() === 'sint' ? 0.05 : 0.09, 0.16, atraso);
       if (rm) return;
       const el = document.querySelector('#qlBoard [data-cel="' + c + '"]');
@@ -2227,7 +2293,7 @@ function qlSortear(dif) {
 function qlRecsVazios() {
   return {
     total: 0, tempo: 0, palavraLonga: '', maisPalavras: 0, relogio: 0, maratona: 0,
-    relogioJogos: 0, maratonas: 0, dificeis: 0, livre: { facil: 0, medio: 0, dificil: 0 },
+    relogioJogos: 0, maratonas: 0, arcade: 0, arcadeJogos: 0, arcadePalavra: 0, arcadePalTxt: '', dificeis: 0, livre: { facil: 0, medio: 0, dificil: 0 },
   };
 }
 
@@ -2381,12 +2447,13 @@ function qlSomConquista() {
 
 function qlRestanteMs() {
   const s = _ql.sessao;
-  if (!s || s.tipo !== 'relogio') return null;
-  if (!s.fimEm) return QL_RELOGIO_MS;
+  if (!s || (s.tipo !== 'relogio' && s.tipo !== 'arcade')) return null;
+  if (!s.fimEm) return s.tipo === 'arcade' ? QL_ARCADE_MS : QL_RELOGIO_MS;
   return Math.max(0, s.fimEm - Date.now());
 }
 
 function qlRotuloModo() {
+  if (_ql.modo === 'arcade') return `Arcade · ${_ql.sessao ? _ql.sessao.pontos : 0} pts`;
   if (_ql.modo === 'tutorial') return 'Tutorial';
   if (_ql.modo === 'dia') {
     const r = qlRegra();
@@ -2425,6 +2492,9 @@ function qlNovaGrade(letras, opts) {
   _ql.tut = opts.tutorial ? opts.tutorial.tut : null;
   _ql.prev = null;
   _ql.palVistas = new Set();
+  _ql.novos = null;
+  _ql.arcBusy = false;
+  _ql.pick = null;
   _ql.tela = 'jogo';
   const salvo = opts.salvo;
   if (salvo) {
@@ -2444,6 +2514,7 @@ async function qlComecar(modo, opts) {
   opts = opts || {};
   if (modo !== 'tutorial' && !opts.semTut && !qlTutFeito()) { _ql.tutDepois = [modo, opts]; modo = 'tutorial'; opts = {}; }
   _ql.ultimo = [modo, opts];
+  QL_TAM = modo === 'arcade' ? QL_TAM_ARCADE : 13;
   qlLimparTimers();
   _ql.modo = modo;
   if (opts.dif) _ql.dif = opts.dif;
@@ -2478,6 +2549,15 @@ async function qlComecar(modo, opts) {
     qlNovaGrade(qlFaseLetras(opts.dif, opts.fase));
     return;
   }
+  if (modo === 'arcade') {
+    const g = qlArcGerarInicial();
+    _ql.ef = g.ef;
+    _ql.curEsc = {};
+    _ql.regra = 'nenhuma';
+    _ql.sessao = { tipo: 'arcade', tempos: [], fimEm: 0, fim: false, pontos: 0, total: 0, novos: [], conq: [], palavras: [], verifs: 0, erros: 0, maior: '', melhorPts: 0, melhorTxt: '', motivo: '' };
+    qlNovaGrade(g.letras.join(''), { semRolagem: true });
+    return;
+  }
   _ql.sessao = { tipo: modo, tempos: [], fimEm: 0, fim: false, usados: [], pontos: 0, total: 0, novos: [], conq: [] };
   qlNovaGrade(qlSortear(modo === 'relogio' ? 'facil' : QL_ROTA_MARATONA[0]), { semRolagem: modo === 'relogio' });
 }
@@ -2485,6 +2565,7 @@ async function qlComecar(modo, opts) {
 function qlJogarDia() { qlComecar('dia'); }
 function qlJogarRelogio() { qlComecar('relogio'); }
 function qlJogarMaratona() { qlComecar('maratona'); }
+function qlJogarArcade() { qlComecar('arcade'); }
 function qlRepetir() {
   const u = _ql.ultimo;
   if (u) qlComecar(u[0], u[1]); else qlInicio();
@@ -2509,7 +2590,17 @@ function qlFimSessao(motivo) {
   qlPararRolagem();
   const r = qlLerRecs();
   const novos = [];
-  if (s.tipo === 'relogio') {
+  s.motivo = motivo;
+  if (s.tipo === 'arcade') {
+    r.arcadeJogos++;
+    if (r.arcade && s.pontos > r.arcade) novos.push(`Novo recorde: ${s.pontos} pts`);
+    if (s.pontos > r.arcade) r.arcade = s.pontos;
+    if (s.melhorPts > r.arcadePalavra) {
+      if (r.arcadePalavra) novos.push(`Melhor palavra: ${s.melhorTxt} (${s.melhorPts} pts)`);
+      r.arcadePalavra = s.melhorPts;
+      r.arcadePalTxt = s.melhorTxt;
+    }
+  } else if (s.tipo === 'relogio') {
     const n = s.tempos.length;
     s.pontos = n;
     r.relogioJogos++;
@@ -2587,6 +2678,26 @@ function qlConquistasHtml() {
 function qlResumoHtml() {
   const s = _ql.sessao;
   if (!s) return '';
+  if (s.tipo === 'arcade') {
+    const top = s.palavras.slice().sort((a, b) => b.pts - a.pts).slice(0, 5).map(p => `<span class="ql-split"><b>${p.pts}</b>${qlEsc(p.texto)}</span>`).join('');
+    const bd = s.novos.map(n => `<span class="ql-badge rec">${qlIcon('estrela', 12)} ${qlEsc(n)}</span>`).join('');
+    const rec = qlLerRecs();
+    return `
+    <div class="ql-res">
+      <div class="ql-fim-titulo" style="font-size:17px">${s.motivo === 'tempo' ? 'Tempo esgotado!' : 'Partida encerrada'}</div>
+      <div class="ql-res-grande">${s.pontos}</div>
+      <div class="ql-p" style="margin:2px 0 8px">${s.pontos === 1 ? 'ponto' : 'pontos'} em 2:00</div>
+      <div class="ql-p">${s.palavras.length} ${s.palavras.length === 1 ? 'palavra' : 'palavras'}${s.maior ? ` · maior: <b>${qlEsc(s.maior)}</b>` : ''}</div>
+      ${top ? `<div class="ql-p" style="margin-top:8px"><b>Melhores palavras</b></div><div class="ql-splits">${top}</div>` : ''}
+      ${bd ? `<div class="ql-novas">${bd}</div>` : ''}
+      <div class="ql-p" style="margin-top:8px">Seu recorde: <b>${rec.arcade}</b> pts</div>
+    </div>
+    <div class="ql-acoes ql-res-acoes">
+      <button class="ql-btn cheia" onclick="qlRepetir()">${qlIcon('girar', 14)} Jogar de novo</button>
+      <button class="ql-btn sec" onclick="qlCompartilharTexto()">${qlIcon('camera', 14)} Compartilhar</button>
+      <button class="ql-btn sec" onclick="qlInicio()">Início</button>
+    </div>`;
+  }
   const rel = s.tipo === 'relogio';
   const grande = rel ? String(s.pontos) : qlFormatarTempo(s.total);
   const legenda = rel ? (s.pontos === 1 ? 'grade fechada em 5:00' : 'grades fechadas em 5:00') : 'tempo total das 5 grades';
@@ -2691,7 +2802,9 @@ function qlInicioHtml() {
 async function qlCompartilharTexto() {
   const s = _ql.sessao;
   if (!s) return;
-  const txt = s.tipo === 'relogio'
+  const txt = s.tipo === 'arcade'
+    ? `Dados Cruzados, Arcade: ${s.pontos} pontos em 2 minutos. Consegue mais? ${QL_SHARE_SITE_URL}`
+    : s.tipo === 'relogio'
     ? `Dados Cruzados, Contra o relógio: ${s.pontos} ${s.pontos === 1 ? 'grade' : 'grades'} em 5 minutos. Consegue fazer mais? ${QL_SHARE_SITE_URL}`
     : `Dados Cruzados, Maratona de 5: ${qlFormatarTempo(s.total)} no total. Consegue fazer em menos tempo? ${QL_SHARE_SITE_URL}`;
   try {
@@ -2726,7 +2839,7 @@ function qlPausar() {
   if (_ql.tela !== 'jogo' || _ql.status !== 'jogando') return;
   if (_ql.tIni) { _ql.acum = qlTempoMs(); _ql.tIni = null; }
   const s = _ql.sessao;
-  if (s && s.tipo === 'relogio' && s.fimEm && !s.fim) _ql.pausaEm = Date.now();
+  if (s && (s.tipo === 'relogio' || s.tipo === 'arcade') && s.fimEm && !s.fim) _ql.pausaEm = Date.now();
   if (_ql.timers.relogio) { clearInterval(_ql.timers.relogio); _ql.timers.relogio = null; }
 }
 
@@ -2767,6 +2880,10 @@ function qlMontarSolucao(rows) {
 async function qlDesistir() {
   if (!qlPodeJogar()) return;
   const s = _ql.sessao;
+  if (s && s.tipo === 'arcade') {
+    if (window.confirm('Encerrar o Arcade agora? Seus pontos contam para o recorde.')) qlFimSessao('encerrou');
+    return;
+  }
   if (s && s.tipo === 'relogio') { qlProximaGrade(); return; }
   const aviso = s ? 'Desistir encerra esta maratona. Ver uma resposta?' : 'Desistir e ver uma resposta possível?';
   if (!window.confirm(aviso)) return;
@@ -3203,6 +3320,11 @@ function qlModosHtml() {
   return `
     <h2 class="ql-h2">Outros modos</h2>
     <div class="ql-modos ql-modos-l">
+      <button type="button" class="ql-modo" onclick="qlJogarArcade()">
+        <span class="ql-modo-ico">${qlIcon('estrela', 22)}</span>
+        <span class="ql-modo-txt"><b>Arcade</b><small>2 minutos. Dados com efeitos, palavras somem e pontuam.</small></span>
+        <span class="ql-modo-rec">${recs.arcade ? `Recorde<br><b>${recs.arcade}</b>` : ''}</span>
+      </button>
       <button type="button" class="ql-modo" onclick="qlJogarRelogio()">
         <span class="ql-modo-ico">${qlIcon('relogio', 22)}</span>
         <span class="ql-modo-txt"><b>Contra o relógio</b><small>5 minutos. Quantas grades você fecha?</small></span>
@@ -3216,6 +3338,244 @@ function qlModosHtml() {
     </div>
     <button class="ql-btn ql-voltar" onclick="qlVoltar()">Voltar</button>
   `;
+}
+
+
+const QL_ARCADE_MS = 120000;
+const QL_ARC_PENALIDADE_MS = 3000;
+const QL_ARC_TEMPO_MS = 8000;
+const QL_ARC_VOGAIS = 'AEIOU';
+const QL_ARC_VALOR = { A: 1, E: 1, I: 1, O: 1, S: 1, R: 1, U: 2, N: 2, T: 2, D: 2, M: 2, L: 3, C: 3, P: 3, B: 4, G: 4, V: 4, F: 4, H: 4, Q: 6, J: 6, X: 6, Z: 6 };
+const QL_ARC_PESOS = { A: 14, E: 12, O: 10, I: 8, S: 8, R: 6, T: 5, D: 5, M: 5, N: 5, U: 4, C: 4, L: 4, P: 4, V: 2, G: 2, B: 2, F: 2, H: 2, Q: 1, X: 1, Z: 1, J: 1 };
+const QL_ARC_BONUS = [0, 0, 0, 0, 3, 7, 12, 18];
+const QL_ARC_EF = {
+  ouro: { rot: '★+10', peso: 4 },
+  x2: { rot: '×2', peso: 5 },
+  p2: { rot: 'P×2', peso: 3 },
+  tempo: { rot: '+8s', peso: 3 },
+  coringa: { rot: '', peso: 2 },
+};
+
+function qlArcSortLetra(precisaVogal) {
+  const t = Object.keys(QL_ARC_PESOS).filter(l => !precisaVogal || QL_ARC_VOGAIS.indexOf(l) >= 0);
+  let soma = 0;
+  t.forEach(l => { soma += QL_ARC_PESOS[l]; });
+  let r = Math.random() * soma;
+  for (let i = 0; i < t.length; i++) {
+    r -= QL_ARC_PESOS[t[i]];
+    if (r < 0) return t[i];
+  }
+  return t[0];
+}
+
+function qlArcSortEf(forcar, temCoringa) {
+  if (!forcar && Math.random() > 0.2) return null;
+  const ks = Object.keys(QL_ARC_EF).filter(k => !(k === 'coringa' && temCoringa));
+  let soma = 0;
+  ks.forEach(k => { soma += QL_ARC_EF[k].peso; });
+  let r = Math.random() * soma;
+  for (let i = 0; i < ks.length; i++) {
+    r -= QL_ARC_EF[ks[i]].peso;
+    if (r < 0) return ks[i];
+  }
+  return ks[0];
+}
+
+function qlArcGerarInicial() {
+  const letras = [];
+  const ef = [];
+  for (let i = 0; i < QL_DADOS; i++) {
+    const vog = letras.filter(l => QL_ARC_VOGAIS.indexOf(l) >= 0).length;
+    const e = qlArcSortEf(false, ef.indexOf('coringa') >= 0);
+    letras.push(e === 'coringa' ? '?' : qlArcSortLetra(vog < 4 && i >= QL_DADOS - 5));
+    ef.push(e);
+  }
+  let guard = 0;
+  while (ef.filter(Boolean).length < 2 && guard++ < 40) {
+    const i = Math.floor(Math.random() * QL_DADOS);
+    if (ef[i] || letras[i] === '?') continue;
+    ef[i] = qlArcSortEf(true, true);
+  }
+  return { letras, ef };
+}
+
+function qlArcAdicionar() {
+  const vog = _ql.ordem.filter(d => QL_ARC_VOGAIS.indexOf(_ql.letras[d]) >= 0).length;
+  const tem = _ql.ordem.some(d => _ql.ef[d] === 'coringa');
+  const e = qlArcSortEf(false, tem);
+  _ql.letras.push(e === 'coringa' ? '?' : qlArcSortLetra(vog < 4));
+  _ql.ef.push(e);
+  return _ql.letras.length - 1;
+}
+
+function qlArcDecor(d) {
+  if (_ql.modo !== 'arcade' || !_ql.ef) return { attr: '', extra: '' };
+  const e = _ql.ef[d];
+  const l = _ql.letras[d];
+  const v = l && l !== '?' && e !== 'coringa' ? (QL_ARC_VALOR[l] || 1) : 0;
+  const rot = e ? QL_ARC_EF[e].rot : '';
+  return {
+    attr: e ? ` data-ef="${e}"` : '',
+    extra: (rot ? `<i class="ql-ef">${rot}</i>` : '') + (v ? `<b class="ql-pv">${v}</b>` : ''),
+  };
+}
+
+function qlArcSync() {
+  let precisa = -1;
+  _ql.ef.forEach((e, d) => {
+    if (e !== 'coringa') return;
+    if (_ql.board.indexOf(d) >= 0) {
+      if (_ql.curEsc[d]) _ql.letras[d] = _ql.curEsc[d];
+      else if (precisa < 0) precisa = d;
+    } else {
+      delete _ql.curEsc[d];
+      _ql.letras[d] = '?';
+    }
+  });
+  return precisa;
+}
+
+function qlArcLegendaHtml() {
+  if (_ql.modo !== 'arcade') return '';
+  return '<div class="arc-leg"><span><b>★+10</b> bônus</span><span><b>×2</b> letra</span><span><b>P×2</b> palavra</span><span><b>+8s</b> tempo</span><span><b>?</b> coringa</span></div>';
+}
+
+function qlArcPickHtml() {
+  if (_ql.modo !== 'arcade' || !_ql.pick) return '';
+  const ls = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => `<button type="button" class="arc-l" onclick="qlArcEscolher('${l}')">${l}</button>`).join('');
+  return `<div class="arc-pick"><div><div class="arc-pick-t">Que letra o coringa vira?</div><div class="arc-letras">${ls}</div><button type="button" class="ql-btn sec" onclick="qlArcCancelarPick()">Cancelar</button></div></div>`;
+}
+
+function qlArcEscolher(l) {
+  const p = _ql.pick;
+  if (!p) return;
+  _ql.curEsc[p.dado] = l;
+  _ql.letras[p.dado] = l;
+  _ql.pick = null;
+  qlSomColocar();
+  qlRender();
+}
+
+function qlArcCancelarPick() {
+  const p = _ql.pick;
+  if (!p) return;
+  _ql.board = _ql.board.map(v => (v === p.dado ? null : v));
+  qlRetornarOrdem(p.dado);
+  _ql.pick = null;
+  qlArcSync();
+  qlRender();
+}
+
+function qlArcPontuar(a) {
+  const itens = [];
+  const vanish = new Set();
+  const mal = new Set();
+  const tempoVisto = new Set();
+  let tempo = 0;
+  a.invalidas.forEach(c => { if (_ql.board[c] !== null) mal.add(_ql.board[c]); });
+  a.palavras.forEach(p => {
+    if (!p.ok) return;
+    let soma = 0, mult = 1, extra = 0;
+    p.cells.forEach(c => {
+      const d = _ql.board[c];
+      const e = _ql.ef[d];
+      let v = e === 'coringa' ? 0 : (QL_ARC_VALOR[_ql.letras[d]] || 1);
+      if (e === 'x2') v *= 2;
+      soma += v;
+      if (e === 'p2') mult *= 2;
+      if (e === 'ouro') extra += 10;
+      if (e === 'tempo' && !tempoVisto.has(d)) { tempoVisto.add(d); tempo += QL_ARC_TEMPO_MS; }
+      if (!mal.has(d)) vanish.add(d);
+    });
+    const len = p.texto.length;
+    const bonus = len >= 8 ? 18 + (len - 7) * 6 : (QL_ARC_BONUS[len] || 0);
+    itens.push({ texto: p.texto, pts: Math.round(soma * mult) + bonus + extra, cells: p.cells, mult });
+  });
+  const combo = itens.length > 1 ? 5 * (itens.length - 1) : 0;
+  return { itens, vanish, tempo, combo, total: itens.reduce((x, i) => x + i.pts, 0) + combo };
+}
+
+function qlArcPopup(el, txt) {
+  if (!el) return;
+  const r = el.getBoundingClientRect();
+  const p = document.createElement('div');
+  p.className = 'arc-pop';
+  p.textContent = txt;
+  p.style.left = Math.round(r.left + r.width / 2) + 'px';
+  p.style.top = Math.round(r.top) + 'px';
+  document.body.appendChild(p);
+  setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 1100);
+}
+
+function qlArcVerificar() {
+  const s = _ql.sessao;
+  if (!s || s.fim) return;
+  const a = qlAnalisar();
+  if (a.pecas === 0) { qlAviso('Coloque letras na grade primeiro'); return; }
+  if (!a.palavras.length) { qlAviso(`Forme palavras de ${QL_MIN_LETRAS} letras ou mais`, 2600); return; }
+  s.verifs++;
+  const ruins = a.palavras.filter(p => !p.ok);
+  const bons = a.palavras.filter(p => p.ok);
+  if (ruins.length) qlRegistrarTentadas(ruins);
+  const nomes = [...new Set(ruins.map(p => p.texto))].slice(0, 3).map(t => `"${t}"`).join(', ');
+  if (!bons.length) {
+    _ql.erros = [...a.invalidas];
+    qlRenderArea();
+    qlTremer();
+    s.erros++;
+    if (s.fimEm) { s.fimEm -= QL_ARC_PENALIDADE_MS; qlAjustarRelogio(); }
+    qlAviso(`${nomes} não vale. −${QL_ARC_PENALIDADE_MS / 1000} s`, 3000);
+    return;
+  }
+  const r = qlArcPontuar(a);
+  s.pontos += r.total;
+  r.itens.forEach(i => {
+    s.palavras.push({ texto: i.texto, pts: i.pts });
+    if (i.texto.length > s.maior.length) s.maior = i.texto;
+    if (i.pts > s.melhorPts) { s.melhorPts = i.pts; s.melhorTxt = i.texto; }
+  });
+  if (r.tempo) s.fimEm += r.tempo;
+  let msg = `+${r.total} pts${r.combo ? ` (combo +${r.combo})` : ''}${r.tempo ? ` · +${r.tempo / 1000} s` : ''}`;
+  if (ruins.length) {
+    s.erros++;
+    s.fimEm -= QL_ARC_PENALIDADE_MS;
+    msg += ` · ${nomes} não vale, −${QL_ARC_PENALIDADE_MS / 1000} s`;
+  }
+  qlBrilhar(bons, 0.5);
+  r.itens.forEach(i => qlArcPopup(document.querySelector('#qlBoard [data-cel="' + i.cells[0] + '"]'), '+' + i.pts));
+  r.vanish.forEach(d => {
+    const c = _ql.board.indexOf(d);
+    const el = c >= 0 ? document.querySelector('#qlBoard .ql-cell.tile[data-cel="' + c + '"]') : null;
+    if (el) el.classList.add('some');
+  });
+  r.vanish.forEach(d => {
+    const c = _ql.board.indexOf(d);
+    if (c >= 0) _ql.board[c] = null;
+  });
+  _ql.ordem = _ql.ordem.filter(d => !r.vanish.has(d));
+  _ql.novos = new Set();
+  for (let i = 0; i < r.vanish.size; i++) {
+    const idx = qlArcAdicionar();
+    _ql.ordem.push(idx);
+    _ql.novos.add(idx);
+  }
+  _ql.erros = [...a.invalidas];
+  _ql.sel = null;
+  _ql.arcBusy = true;
+  qlTom(784, 0.12, 0.14, 0.05);
+  qlTom(988, 0.1, 0.14, 0.14);
+  qlTom(1319, 0.12, 0.2, 0.23);
+  qlVibrar(12);
+  qlAjustarRelogio();
+  if (_ql.timers.avanco) clearTimeout(_ql.timers.avanco);
+  _ql.timers.avanco = setTimeout(() => {
+    _ql.timers.avanco = null;
+    _ql.arcBusy = false;
+    if (_ql.sessao !== s || s.fim || _ql.tela !== 'jogo') return;
+    qlRender();
+    qlAviso(msg, 3200);
+    if (ruins.length) qlTremer();
+  }, 650);
 }
 
 window.abrirQLess = qlAbrir;
