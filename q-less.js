@@ -635,18 +635,12 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 @keyframes arcSome{to{transform:scale(0) rotate(160deg);opacity:0}}
 .ql-slot.cheio.chegou{animation:arcChega .5s cubic-bezier(.2,1.4,.4,1) var(--delay,0ms) both}
 @keyframes arcChega{0%{transform:translateY(-70px) scale(.4) rotate(-90deg);opacity:0}100%{transform:rotate(var(--r,0deg));opacity:1}}
-.arc-leg{display:flex;flex-wrap:nowrap;justify-content:center;gap:2px 6px;margin:2px 0 4px;font-size:9px;white-space:nowrap;font-weight:700;color:#fff3d6;text-shadow:1px 1px 0 #1b1033}
+.arc-leg{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:2px 6px;margin:2px 0 4px;min-height:17px;overflow:hidden;font-size:9px;white-space:nowrap;font-weight:700;color:#fff3d6;text-shadow:1px 1px 0 #1b1033}
 .arc-leg b{background:#ffd23f;color:#1b1033;border:2px solid #1b1033;border-radius:999px;padding:0 5px;margin-right:2px;text-shadow:none}
 .ql-box:has(.ql-body.ql-arc) .ql-close{background:#fff3d6;color:#1b1033;border:3px solid #1b1033;box-shadow:2px 2px 0 #1b1033;opacity:1}
-@media (max-width:372px){.arc-leg{flex-wrap:wrap;white-space:normal}}
+@media (max-width:372px){.arc-leg{font-size:8px;gap:2px 4px}}
 .arc-pop{position:fixed;z-index:2147483001;pointer-events:none;transform:translate(-50%,0);font:900 24px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;color:#ffd23f;-webkit-text-stroke:2px #1b1033;paint-order:stroke fill;text-shadow:2px 2px 0 #1b1033;animation:arcPop 1s ease-out forwards}
 @keyframes arcPop{0%{opacity:0;transform:translate(-50%,10px) scale(.6)}20%{opacity:1;transform:translate(-50%,-4px) scale(1.25)}100%{opacity:0;transform:translate(-50%,-56px) scale(1)}}
-.arc-pick{position:absolute;inset:0;z-index:30;background:rgba(27,16,51,.72);display:flex;align-items:center;justify-content:center;padding:14px}
-.arc-pick>div{background:#fff3d6;color:#1b1033;border:4px solid #1b1033;border-radius:20px;box-shadow:6px 6px 0 #1b1033;padding:14px;max-width:340px;width:100%;text-align:center}
-.arc-pick-t{font-weight:900;margin-bottom:10px}
-.arc-letras{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:12px}
-.arc-l{aspect-ratio:1;border:3px solid #1b1033;border-radius:30%;background:#ffd23f;color:#1b1033;font:900 16px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;cursor:pointer;box-shadow:2px 2px 0 #1b1033}
-.arc-l:active{transform:scale(.92)}
 .ql-hero{max-height:176px;padding:12px 16px;gap:5px}
 .ql-hero-t{font-size:14px}
 .ql-arc-card{flex:0 0 auto;display:flex;flex-direction:column;gap:9px;width:100%;text-align:left;cursor:pointer;padding:11px 13px 12px;border-radius:20px;border:3px solid #fff3d6;box-shadow:4px 5px 0 #ff4f8b;color:#fff3d6;font-family:'Arial Rounded MT Bold','Trebuchet MS',var(--sans,sans-serif);background:radial-gradient(circle at 86% 62%,#ffd23f 0 5%,#ff8a1f 5% 10%,#ff4f8b 10% 16%,#6a4cff 16% 23%,#2b1b6e 23% 31%,#ff4f8b 31% 37%,#ffd23f 37% 42%,#6a4cff 42% 48%,#1b1033 48% 100%);transition:transform .15s,box-shadow .15s;margin-bottom:5px}
@@ -679,6 +673,22 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 @media (max-height:600px){.ql-arc-sub{display:none}.ql-arc-dados{gap:3px}.arc-mini{width:22px;height:22px;font-size:11px}.ql-mg-d{display:none}}
 @media (max-height:700px){.ql-hero .ql-streak{display:none}.ql-hero{padding:9px 14px;gap:4px}.ql-outros{padding:8px 12px}.ql-home-b{gap:8px}}
 @media (max-height:600px){.ql-arc-card{padding:6px 10px 8px;gap:5px}.ql-outros{padding:6px 12px}.ql-hero{padding:7px 12px}}
+.ql-body.ql-arc .ql-cell.tile[data-ef="clone"],.ql-body.ql-arc .ql-slot.cheio[data-ef="clone"]{background:#9be564}
+.ql-body.ql-arc .ql-cell.tile[data-ef="preso"]{background:repeating-linear-gradient(45deg,#c9f27a 0 5px,#9be564 5px 10px)}
+.ql-body.ql-arc .ql-cell.tile[data-ef="pesado"],.ql-body.ql-arc .ql-slot.cheio[data-ef="pesado"]{background:linear-gradient(135deg,#b9bfd6,#7d83a3);border-width:4px}
+.ql-body.ql-arc .ql-cell.tile[data-ef="fantasma"],.ql-body.ql-arc .ql-slot.cheio[data-ef="fantasma"]{background:#e9e6ff}
+.ql-body.ql-arc .ql-cell.tile.trava{cursor:not-allowed}
+.ql-body.ql-arc .ql-ef svg{vertical-align:-1px;margin-right:1px}
+.ql-body.ql-arc .ql-cell.tile.fant{animation:arcFant 6s linear var(--fd,0ms) forwards}
+.ql-body.ql-arc .ql-cell.tile.fant.some{animation:arcSome .35s ease-in .25s forwards}
+@keyframes arcFant{0%{opacity:1}70%{opacity:.8}100%{opacity:.15;transform:scale(.88)}}
+.arc-trans{position:absolute;inset:0;z-index:60;overflow:hidden;border-radius:inherit;pointer-events:auto;touch-action:none}
+.arc-trans i{position:absolute;border-radius:50%;transform:scale(0)}
+.arc-trans.entra i{animation:arcAnelIn .38s cubic-bezier(.3,.9,.3,1) calc(var(--d)*55ms) forwards}
+.arc-trans.sai i{transform:scale(1);animation:arcAnelOut .32s ease-in calc(var(--d)*40ms) forwards}
+@keyframes arcAnelIn{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes arcAnelOut{from{transform:scale(1)}to{transform:scale(0)}}
+@media (prefers-reduced-motion:reduce){.arc-trans{display:none}.ql-body.ql-arc .ql-cell.tile.fant{animation:none;opacity:.6}}
 .ql-oculto{display:none!important}
 .ql-cell.tile.pouso{animation:qlPouso .3s cubic-bezier(.2,1.4,.4,1)}
 @keyframes qlPouso{0%{transform:scale(1.35) translateY(-6px);filter:brightness(1.15)}60%{transform:scale(.92)}100%{transform:none}}
@@ -853,6 +863,7 @@ function qlAjustarRelogio() {
         if (el.parentNode) el.parentNode.classList.toggle('urg', rel < 30000);
       }
     } else if (el) el.textContent = qlFormatarTempo(qlTempoMs());
+    if (_ql.modo === 'arcade') qlArcTick();
   };
   tick();
   if (_ql.status === 'jogando' && _ql.tela === 'jogo') _ql.timers.relogio = setInterval(tick, 250);
@@ -876,9 +887,16 @@ function qlBoardHtml(fim) {
       else if (_ql.erros.includes(i)) cls += ' erro';
       if (sel && sel.tipo === 'tab' && sel.idx === i) cls += ' sel';
       if (!fim && prev && prev[i] !== d) cls += ' pouso';
-      const arr = fim ? '' : ` data-qdrag data-tipo="tab" data-idx="${i}"`;
+      const trv = !fim && qlTrava(d);
+      if (trv) cls += ' trava';
+      let est = `--w:${k++}`;
+      if (!fim && _ql.modo === 'arcade' && _ql.fant && _ql.fant[d]) {
+        cls += ' fant';
+        est += `;--fd:${Math.round(_ql.fant[d] - Date.now() - QL_ARC_FANT_MS)}ms`;
+      }
+      const arr = fim || trv ? '' : ` data-qdrag data-tipo="tab" data-idx="${i}"`;
       const dc = qlArcDecor(d);
-      h += `<button type="button" class="${cls}" data-cel="${i}"${arr}${dc.attr} style="--w:${k++}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}${dc.extra}</button>`;
+      h += `<button type="button" class="${cls}" data-cel="${i}"${arr}${dc.attr} style="${est}" ${fim ? 'disabled' : ''} onclick="qlCelula(${i})" aria-label="Letra ${_ql.letras[d]}">${_ql.letras[d]}${dc.extra}</button>`;
     }
   }
   if (!fim) _ql.prev = _ql.board.slice();
@@ -914,8 +932,11 @@ function qlAreaHtml() {
 
 function qlRenderArea() {
   const el = document.getElementById('qlArea');
-  if (el) el.innerHTML = qlAreaHtml();
-  else qlRender();
+  if (el) {
+    el.innerHTML = qlAreaHtml();
+    const lg = document.getElementById('qlLeg');
+    if (lg) lg.innerHTML = qlArcLegInner();
+  } else qlRender();
 }
 
 function qlJogoHtml() {
@@ -959,7 +980,7 @@ function qlJogoHtml() {
         <button type="button" class="ql-btn sec seta" onclick="qlMover(0,1)" aria-label="Mover tudo para baixo">${qlIcon('baixo', 17)}</button>
         <button type="button" class="ql-btn sec seta" onclick="qlMover(1,0)" aria-label="Mover tudo para a direita">${qlIcon('dir', 17)}</button>
       </span>
-    </div>${rodape}${qlArcPickHtml()}`;
+    </div>${rodape}`;
 }
 
 function qlFimHtml() {
@@ -1480,14 +1501,15 @@ function qlAviso(msg, ms) {
 }
 
 function qlPodeJogar() {
-  return _ql.aberto && !!_ql.letras && _ql.tela === 'jogo' && _ql.status === 'jogando' && !_ql.rolando && !_ql.arcBusy && !_ql.pick;
+  return _ql.aberto && !!_ql.letras && _ql.tela === 'jogo' && _ql.status === 'jogando' && !_ql.rolando && !_ql.arcBusy;
 }
 
 function qlAposMudanca() {
   if (_ql.modo === 'arcade') {
     _ql.erros = [];
-    const p = qlArcSync();
-    if (p >= 0) { _ql.pick = { dado: p }; qlRender(); } else qlRenderArea();
+    const aviso = qlArcDisparos();
+    qlRenderArea();
+    if (aviso) qlAviso(aviso, 3200);
     return;
   }
   if (_ql.modo === 'tutorial') { _ql.erros = []; qlTutAvaliar(); return; }
@@ -1507,6 +1529,7 @@ function qlCelula(i) {
   if (_ql.suprimirClique || !qlPodeJogar()) return;
   const b = _ql.board;
   const sel = _ql.sel;
+  if (b[i] !== null && qlTrava(b[i])) { qlAviso('Esse dado está preso', 1800); return; }
   if (b[i] === null) {
     if (!sel) return;
     if (sel.tipo === 'band') {
@@ -1545,8 +1568,13 @@ function qlSlot(d) {
 
 function qlLimpar() {
   if (!qlPodeJogar()) return;
-  _ql.board.forEach(d => { if (d !== null) qlRetornarOrdem(d); });
-  _ql.board = new Array(QL_TAM * QL_TAM).fill(null);
+  const nova = new Array(QL_TAM * QL_TAM).fill(null);
+  _ql.board.forEach((d, i) => {
+    if (d === null) return;
+    if (qlTrava(d)) nova[i] = d;
+    else qlRetornarOrdem(d);
+  });
+  _ql.board = nova;
   _ql.sel = null;
   qlAposMudanca();
 }
@@ -1872,6 +1900,7 @@ async function qlAbrir() {
 
 function qlFechar() {
   qlDragLimpar();
+  qlArcTransLimpar();
   if (_ql.modo === 'dia' && _ql.tela === 'jogo') qlGuardarProgresso();
   const ov = document.getElementById('qlOverlay');
   if (ov) ov.classList.remove('open');
@@ -1907,7 +1936,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.3';
+const QL_VERSAO = '2.4';
 
 let _qlAudio = null;
 
@@ -2152,6 +2181,7 @@ function qlDestinoValido(d, alvo) {
   if (alvo.tipo === 'bsl') return d.tipo === 'band' && alvo.idx !== d.idx;
   if (alvo.tipo === 'bandeja') return d.tipo === 'tab';
   const ocupada = _ql.board[alvo.idx] !== null;
+  if (ocupada && qlTrava(_ql.board[alvo.idx])) return false;
   if (d.tipo === 'tab' && alvo.idx === d.idx) return false;
   if (!ocupada) return true;
   return d.tipo === 'tab';
@@ -2250,6 +2280,7 @@ function qlPointerCancel() {
 
 function qlSoltar(origem, alvo) {
   const b = _ql.board;
+  if (origem.tipo === 'tab' && b[origem.idx] === null) return;
   if (alvo.tipo === 'bsl') {
     const antes = _ql.ordem.indexOf(origem.idx) < _ql.ordem.indexOf(alvo.idx);
     const o = _ql.ordem.filter(x => x !== origem.idx);
@@ -2534,7 +2565,6 @@ function qlNovaGrade(letras, opts) {
   _ql.palVistas = new Set();
   _ql.novos = null;
   _ql.arcBusy = false;
-  _ql.pick = null;
   _ql.tela = 'jogo';
   const salvo = opts.salvo;
   if (salvo) {
@@ -2554,6 +2584,8 @@ async function qlComecar(modo, opts) {
   opts = opts || {};
   if (modo !== 'tutorial' && !opts.semTut && !qlTutFeito()) { _ql.tutDepois = [modo, opts]; modo = 'tutorial'; opts = {}; }
   _ql.ultimo = [modo, opts];
+  _ql.trava = null;
+  _ql.fant = null;
   QL_TAM = modo === 'arcade' ? QL_TAM_ARCADE : 13;
   qlLimparTimers();
   _ql.modo = modo;
@@ -2592,7 +2624,10 @@ async function qlComecar(modo, opts) {
   if (modo === 'arcade') {
     const g = qlArcGerarInicial();
     _ql.ef = g.ef;
-    _ql.curEsc = {};
+    _ql.trava = new Set();
+    _ql.clone = { restam: 0, ids: new Set() };
+    _ql.clonado = new Set();
+    _ql.fant = {};
     _ql.regra = 'nenhuma';
     _ql.sessao = { tipo: 'arcade', tempos: [], fimEm: 0, fim: false, pontos: 0, total: 0, novos: [], conq: [], palavras: [], verifs: 0, erros: 0, maior: '', melhorPts: 0, melhorTxt: '', motivo: '' };
     qlNovaGrade(g.letras.join(''), { semRolagem: true });
@@ -2605,7 +2640,6 @@ async function qlComecar(modo, opts) {
 function qlJogarDia() { qlComecar('dia'); }
 function qlJogarRelogio() { qlComecar('relogio'); }
 function qlJogarMaratona() { qlComecar('maratona'); }
-function qlJogarArcade() { qlComecar('arcade'); }
 function qlRepetir() {
   const u = _ql.ultimo;
   if (u) qlComecar(u[0], u[1]); else qlInicio();
@@ -2680,6 +2714,14 @@ function qlInicio() {
   if (s && !s.fim && _ql.tela === 'jogo') {
     if (!window.confirm('Sair agora? O progresso desta rodada será perdido.')) return;
   }
+  if (_ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo')) {
+    qlArcTransicao(qlArcCentro('.ql-board'), () => qlInicioAgora(), () => qlArcCentro('.ql-arc-card'));
+    return;
+  }
+  qlInicioAgora();
+}
+
+function qlInicioAgora() {
   if (_ql.modo === 'dia' && _ql.tela === 'jogo') qlGuardarProgresso();
   qlLimparTimers();
   qlEncerrarSessao();
@@ -2898,6 +2940,7 @@ function qlRetomar() {
   const s = _ql.sessao;
   if (_ql.pausaEm) {
     if (s && s.fimEm) s.fimEm += Date.now() - _ql.pausaEm;
+    if (_ql.fant) Object.keys(_ql.fant).forEach(k => { _ql.fant[k] += Date.now() - _ql.pausaEm; });
     _ql.pausaEm = 0;
   }
   if (_ql.status === 'jogando' && !_ql.tIni && _ql.board.some(v => v !== null)) _ql.tIni = Date.now();
@@ -3396,9 +3439,16 @@ function qlModosHtml() {
 
 
 const QL_ARCADE_MS = 120000;
-const QL_ARC_PENALIDADE_MS = 3000;
 const QL_ARC_TEMPO_MS = 8000;
 const QL_ARC_VOGAIS = 'AEIOU';
+const QL_ARC_VOG_MIN = 4;
+const QL_ARC_VOG_MAX = 6;
+const QL_ARC_CLONES = 2;
+const QL_ARC_CLONE_PALAVRAS = 5;
+const QL_ARC_CLONE_BONUS = 5;
+const QL_ARC_PESADO_BONUS = 15;
+const QL_ARC_FANT_MS = 6000;
+const QL_ARC_FANT_BONUS = 12;
 const QL_ARC_VALOR = { A: 1, E: 1, I: 1, O: 1, S: 1, R: 1, U: 2, N: 2, T: 2, D: 2, M: 2, L: 3, C: 3, P: 3, B: 4, G: 4, V: 4, F: 4, H: 4, Q: 6, J: 6, X: 6, Z: 6 };
 const QL_ARC_PESOS = { A: 14, E: 12, O: 10, I: 8, S: 8, R: 6, T: 5, D: 5, M: 5, N: 5, U: 4, C: 4, L: 4, P: 4, V: 2, G: 2, B: 2, F: 2, H: 2, Q: 1, X: 1, Z: 1, J: 1 };
 const QL_ARC_BONUS = [0, 0, 0, 0, 3, 7, 12, 18];
@@ -3408,10 +3458,76 @@ const QL_ARC_EF = {
   p2: { rot: 'P×2', peso: 3 },
   tempo: { rot: '+8s', peso: 3 },
   coringa: { rot: '', peso: 2 },
+  clone: { rot: 'CLONE', peso: 2, ruim: true },
+  pesado: { rot: 'FIXO', peso: 2, ruim: true },
+  fantasma: { rot: 'SOME', peso: 2, ruim: true },
 };
+const QL_ARC_LEG = {
+  ouro: ['★+10', 'bônus'], x2: ['×2', 'letra'], p2: ['P×2', 'palavra'], tempo: ['+8s', 'tempo'], coringa: ['?', 'coringa'],
+  clone: ['CLONE', 'prende cópias'], pesado: ['FIXO', '+15'], fantasma: ['SOME', '6 s · +12'], preso: ['PRESO', 'some em 5 palavras'],
+};
+const QL_ANEIS = ['#1b1033', '#2b1b6e', '#6a4cff', '#ff4f8b', '#ff8a1f', '#ffd23f', '#fff3d6'];
+let _qlArcLista = null;
+let _qlTransBusy = false;
 
-function qlArcSortLetra(precisaVogal) {
-  const t = Object.keys(QL_ARC_PESOS).filter(l => !precisaVogal || QL_ARC_VOGAIS.indexOf(l) >= 0);
+function qlTrava(d) {
+  return !!(_ql.trava && _ql.trava.has(d));
+}
+
+function qlArcRuimEm(efs) {
+  return efs.some(e => e && QL_ARC_EF[e] && QL_ARC_EF[e].ruim);
+}
+
+function qlArcLista() {
+  const dic = window._dicionarioSet;
+  if (!dic) return null;
+  if (!_qlArcLista || _qlArcLista.n !== dic.size) {
+    _qlArcLista = { n: dic.size, w: Array.from(dic).filter(w => w.length >= 5 && w.length <= QL_DADOS) };
+  }
+  return _qlArcLista.w;
+}
+
+function qlArcJogavel(letras) {
+  const lista = qlArcLista();
+  if (!lista) return true;
+  const cont = {};
+  let cor = 0;
+  letras.forEach(l => {
+    if (l === '?') cor++;
+    else { const k = l.toLowerCase(); cont[k] = (cont[k] || 0) + 1; }
+  });
+  for (let j = 0; j < lista.length; j++) {
+    const w = lista[j];
+    const usa = {};
+    let falta = 0;
+    for (let i = 0; i < w.length; i++) {
+      const c = w[i];
+      const u = (usa[c] || 0) + 1;
+      usa[c] = u;
+      if (u > (cont[c] || 0)) { falta++; if (falta > cor) break; }
+    }
+    if (falta <= cor) return true;
+  }
+  return false;
+}
+
+function qlArcSortLetra(ctx, restantes) {
+  const cont = {};
+  ctx.forEach(l => { cont[l] = (cont[l] || 0) + 1; });
+  const vog = ctx.filter(l => QL_ARC_VOGAIS.indexOf(l) >= 0).length;
+  const raros = ctx.filter(l => 'QJXZ'.indexOf(l) >= 0).length;
+  const forcaVogal = QL_ARC_VOG_MIN - vog >= restantes;
+  const forcaCons = vog >= QL_ARC_VOG_MAX;
+  let t = Object.keys(QL_ARC_PESOS).filter(l => {
+    const v = QL_ARC_VOGAIS.indexOf(l) >= 0;
+    if (forcaVogal && !v) return false;
+    if (forcaCons && v) return false;
+    if ((cont[l] || 0) >= 3) return false;
+    if ('QJXZ'.indexOf(l) >= 0 && raros >= 2) return false;
+    if (l === 'Q' && !cont.U) return false;
+    return true;
+  });
+  if (!t.length) t = Object.keys(QL_ARC_PESOS);
   let soma = 0;
   t.forEach(l => { soma += QL_ARC_PESOS[l]; });
   let r = Math.random() * soma;
@@ -3422,9 +3538,9 @@ function qlArcSortLetra(precisaVogal) {
   return t[0];
 }
 
-function qlArcSortEf(forcar, temCoringa) {
+function qlArcSortEf(forcar, temCoringa, temRuim) {
   if (!forcar && Math.random() > 0.2) return null;
-  const ks = Object.keys(QL_ARC_EF).filter(k => !(k === 'coringa' && temCoringa));
+  const ks = Object.keys(QL_ARC_EF).filter(k => !(k === 'coringa' && temCoringa) && !(QL_ARC_EF[k].ruim && temRuim));
   let soma = 0;
   ks.forEach(k => { soma += QL_ARC_EF[k].peso; });
   let r = Math.random() * soma;
@@ -3436,30 +3552,45 @@ function qlArcSortEf(forcar, temCoringa) {
 }
 
 function qlArcGerarInicial() {
-  const letras = [];
-  const ef = [];
-  for (let i = 0; i < QL_DADOS; i++) {
-    const vog = letras.filter(l => QL_ARC_VOGAIS.indexOf(l) >= 0).length;
-    const e = qlArcSortEf(false, ef.indexOf('coringa') >= 0);
-    letras.push(e === 'coringa' ? '?' : qlArcSortLetra(vog < 4 && i >= QL_DADOS - 5));
-    ef.push(e);
+  let g = null;
+  for (let t = 0; t < 40; t++) {
+    const letras = [];
+    const ef = [];
+    for (let i = 0; i < QL_DADOS; i++) {
+      const e = qlArcSortEf(false, ef.indexOf('coringa') >= 0, qlArcRuimEm(ef));
+      letras.push(e === 'coringa' ? '?' : qlArcSortLetra(letras.filter(l => l !== '?'), QL_DADOS - i));
+      ef.push(e);
+    }
+    let guard = 0;
+    while (ef.filter(Boolean).length < 2 && guard++ < 40) {
+      const i = Math.floor(Math.random() * QL_DADOS);
+      if (ef[i] || letras[i] === '?') continue;
+      ef[i] = qlArcSortEf(true, true, qlArcRuimEm(ef));
+    }
+    g = { letras, ef };
+    if (qlArcJogavel(letras)) return g;
   }
-  let guard = 0;
-  while (ef.filter(Boolean).length < 2 && guard++ < 40) {
-    const i = Math.floor(Math.random() * QL_DADOS);
-    if (ef[i] || letras[i] === '?') continue;
-    ef[i] = qlArcSortEf(true, true);
-  }
-  return { letras, ef };
+  return g;
 }
 
-function qlArcAdicionar() {
-  const vog = _ql.ordem.filter(d => QL_ARC_VOGAIS.indexOf(_ql.letras[d]) >= 0).length;
+function qlArcAdicionar(restantes) {
   const tem = _ql.ordem.some(d => _ql.ef[d] === 'coringa');
-  const e = qlArcSortEf(false, tem);
-  _ql.letras.push(e === 'coringa' ? '?' : qlArcSortLetra(vog < 4));
+  const e = qlArcSortEf(false, tem, qlArcRuimEm(_ql.ordem.map(d => _ql.ef[d])));
+  const ctx = _ql.ordem.map(d => _ql.letras[d]).filter(l => l !== '?');
+  _ql.letras.push(e === 'coringa' ? '?' : qlArcSortLetra(ctx, restantes));
   _ql.ef.push(e);
   return _ql.letras.length - 1;
+}
+
+function qlArcGarantir(novos) {
+  let t = 0;
+  while (!qlArcJogavel(_ql.ordem.map(d => _ql.letras[d])) && t++ < 40) {
+    const alvos = novos.filter(d => !_ql.ef[d]);
+    if (!alvos.length) break;
+    const d = alvos[Math.floor(Math.random() * alvos.length)];
+    const ctx = _ql.ordem.filter(x => x !== d).map(x => _ql.letras[x]).filter(l => l !== '?');
+    _ql.letras[d] = qlArcSortLetra(ctx, 1);
+  }
 }
 
 function qlArcDecor(d) {
@@ -3467,57 +3598,49 @@ function qlArcDecor(d) {
   const e = _ql.ef[d];
   const l = _ql.letras[d];
   const v = l && l !== '?' && e !== 'coringa' ? (QL_ARC_VALOR[l] || 1) : 0;
-  const rot = e ? QL_ARC_EF[e].rot : '';
+  let rot = '';
+  if (e === 'preso') rot = `${qlIcon('cadeado', 7)}${_ql.clone ? _ql.clone.restam : ''}`;
+  else if (e) rot = QL_ARC_EF[e].rot;
   return {
     attr: e ? ` data-ef="${e}"` : '',
     extra: (rot ? `<i class="ql-ef">${rot}</i>` : '') + (v ? `<b class="ql-pv">${v}</b>` : ''),
   };
 }
 
-function qlArcSync() {
-  let precisa = -1;
-  _ql.ef.forEach((e, d) => {
-    if (e !== 'coringa') return;
-    if (_ql.board.indexOf(d) >= 0) {
-      if (_ql.curEsc[d]) _ql.letras[d] = _ql.curEsc[d];
-      else if (precisa < 0) precisa = d;
-    } else {
-      delete _ql.curEsc[d];
-      _ql.letras[d] = '?';
-    }
-  });
-  return precisa;
+function qlArcLegInner() {
+  const ids = new Set();
+  _ql.ordem.forEach(d => { if (_ql.ef[d]) ids.add(_ql.ef[d]); });
+  _ql.board.forEach(d => { if (d !== null && _ql.ef[d] === 'preso') ids.add('preso'); });
+  if (!ids.size) return '<span>Dados coloridos têm efeitos</span>';
+  return [...ids].map(k => `<span><b>${QL_ARC_LEG[k][0]}</b> ${QL_ARC_LEG[k][1]}</span>`).join('');
 }
 
 function qlArcLegendaHtml() {
   if (_ql.modo !== 'arcade') return '';
-  return '<div class="arc-leg"><span><b>★+10</b> bônus</span><span><b>×2</b> letra</span><span><b>P×2</b> palavra</span><span><b>+8s</b> tempo</span><span><b>?</b> coringa</span></div>';
+  return `<div class="arc-leg" id="qlLeg">${qlArcLegInner()}</div>`;
 }
 
-function qlArcPickHtml() {
-  if (_ql.modo !== 'arcade' || !_ql.pick) return '';
-  const ls = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(l => `<button type="button" class="arc-l" onclick="qlArcEscolher('${l}')">${l}</button>`).join('');
-  return `<div class="arc-pick"><div><div class="arc-pick-t">Que letra o coringa vira?</div><div class="arc-letras">${ls}</div><button type="button" class="ql-btn sec" onclick="qlArcCancelarPick()">Cancelar</button></div></div>`;
-}
-
-function qlArcEscolher(l) {
-  const p = _ql.pick;
-  if (!p) return;
-  _ql.curEsc[p.dado] = l;
-  _ql.letras[p.dado] = l;
-  _ql.pick = null;
-  qlSomColocar();
-  qlRender();
-}
-
-function qlArcCancelarPick() {
-  const p = _ql.pick;
-  if (!p) return;
-  _ql.board = _ql.board.map(v => (v === p.dado ? null : v));
-  qlRetornarOrdem(p.dado);
-  _ql.pick = null;
-  qlArcSync();
-  qlRender();
+function qlArcResolver() {
+  const out = {};
+  _ql.ef.forEach((e, d) => {
+    if (e !== 'coringa') return;
+    const cel = _ql.board.indexOf(d);
+    if (cel < 0) return;
+    let melhor = null;
+    let ms = -Infinity;
+    'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(L => {
+      _ql.letras[d] = L;
+      const a = qlAnalisar();
+      const ok = a.palavras.filter(p => p.ok && p.cells.indexOf(cel) >= 0).length;
+      if (!ok) return;
+      const mal = a.palavras.filter(p => !p.ok && p.cells.indexOf(cel) >= 0).length;
+      const sc = ok * 10000 - mal * 5000 + qlArcPontuar(a).total;
+      if (sc > ms) { ms = sc; melhor = L; }
+    });
+    _ql.letras[d] = melhor || '?';
+    if (melhor) out[d] = melhor;
+  });
+  return out;
 }
 
 function qlArcPontuar(a) {
@@ -3525,6 +3648,7 @@ function qlArcPontuar(a) {
   const vanish = new Set();
   const mal = new Set();
   const tempoVisto = new Set();
+  const bonusVisto = new Set();
   let tempo = 0;
   a.invalidas.forEach(c => { if (_ql.board[c] !== null) mal.add(_ql.board[c]); });
   a.palavras.forEach(p => {
@@ -3539,7 +3663,15 @@ function qlArcPontuar(a) {
       if (e === 'p2') mult *= 2;
       if (e === 'ouro') extra += 10;
       if (e === 'tempo' && !tempoVisto.has(d)) { tempoVisto.add(d); tempo += QL_ARC_TEMPO_MS; }
-      if (!mal.has(d)) vanish.add(d);
+      if (!mal.has(d)) {
+        vanish.add(d);
+        if (!bonusVisto.has(d)) {
+          bonusVisto.add(d);
+          if (e === 'pesado') extra += QL_ARC_PESADO_BONUS;
+          else if (e === 'fantasma') extra += QL_ARC_FANT_BONUS;
+          else if (e === 'preso') extra += QL_ARC_CLONE_BONUS;
+        }
+      }
     });
     const len = p.texto.length;
     const bonus = len >= 8 ? 18 + (len - 7) * 6 : (QL_ARC_BONUS[len] || 0);
@@ -3561,24 +3693,104 @@ function qlArcPopup(el, txt) {
   setTimeout(() => { if (p.parentNode) p.parentNode.removeChild(p); }, 1100);
 }
 
+function qlArcClonar(d) {
+  const T = QL_TAM;
+  const b = _ql.board;
+  const livre = (i, interno) => {
+    if (b[i] !== null) return false;
+    const x = i % T, y = Math.floor(i / T);
+    if (interno && (x === 0 || y === 0 || x === T - 1 || y === T - 1)) return false;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        const nx = x + dx, ny = y + dy;
+        if (nx < 0 || ny < 0 || nx >= T || ny >= T) continue;
+        if (b[ny * T + nx] !== null) return false;
+      }
+    }
+    return true;
+  };
+  const letra = _ql.letras[d];
+  let criados = 0;
+  for (let k = 0; k < QL_ARC_CLONES; k++) {
+    let c = [];
+    for (let i = 0; i < T * T; i++) if (livre(i, true)) c.push(i);
+    if (!c.length) for (let i = 0; i < T * T; i++) if (livre(i, false)) c.push(i);
+    if (!c.length) break;
+    const cel = c[Math.floor(Math.random() * c.length)];
+    _ql.letras.push(letra);
+    _ql.ef.push('preso');
+    const idx = _ql.letras.length - 1;
+    b[cel] = idx;
+    _ql.trava.add(idx);
+    _ql.clone.ids.add(idx);
+    criados++;
+  }
+  if (criados) _ql.clone.restam = QL_ARC_CLONE_PALAVRAS;
+  return criados;
+}
+
+function qlArcDisparos() {
+  let msg = '';
+  _ql.board.forEach((d, i) => {
+    if (d === null) return;
+    const e = _ql.ef[d];
+    if (e === 'pesado' && !_ql.trava.has(d)) { _ql.trava.add(d); msg = 'Dado pesado: agora ele fica fixo na grade'; }
+    if (e === 'fantasma' && !_ql.fant[d]) _ql.fant[d] = Date.now() + QL_ARC_FANT_MS;
+    if (e === 'clone' && !_ql.clonado.has(d)) {
+      _ql.clonado.add(d);
+      if (qlArcClonar(d)) msg = `Clones presos! Use-os ou espere ${QL_ARC_CLONE_PALAVRAS} palavras`;
+    }
+  });
+  Object.keys(_ql.fant).forEach(k => { if (_ql.board.indexOf(+k) < 0) delete _ql.fant[k]; });
+  return msg;
+}
+
+function qlArcTick() {
+  if (_ql.modo !== 'arcade' || _ql.arcBusy || !_ql.fant) return;
+  const agora = Date.now();
+  const venc = Object.keys(_ql.fant).filter(k => _ql.fant[k] <= agora).map(Number);
+  if (!venc.length) return;
+  const novos = [];
+  venc.forEach(d => {
+    delete _ql.fant[d];
+    const c = _ql.board.indexOf(d);
+    if (c < 0) return;
+    _ql.board[c] = null;
+    _ql.ordem = _ql.ordem.filter(x => x !== d);
+    if (_ql.sel && _ql.sel.tipo === 'tab' && _ql.sel.idx === c) _ql.sel = null;
+    const idx = qlArcAdicionar(1);
+    _ql.ordem.push(idx);
+    novos.push(idx);
+  });
+  if (!novos.length) return;
+  qlArcGarantir(novos);
+  _ql.novos = new Set(novos);
+  _ql.erros = [];
+  qlRenderArea();
+  qlAviso('O dado fantasma evaporou', 2400);
+  qlTom(220, 0.1, 0.2, 0);
+}
+
 function qlArcVerificar() {
   const s = _ql.sessao;
   if (!s || s.fim) return;
+  const a0 = qlAnalisar();
+  if (a0.pecas === 0) { qlAviso('Coloque letras na grade primeiro'); return; }
+  if (!a0.palavras.length) { qlAviso(`Forme palavras de ${QL_MIN_LETRAS} letras ou mais`, 2600); return; }
+  const resol = qlArcResolver();
   const a = qlAnalisar();
-  if (a.pecas === 0) { qlAviso('Coloque letras na grade primeiro'); return; }
-  if (!a.palavras.length) { qlAviso(`Forme palavras de ${QL_MIN_LETRAS} letras ou mais`, 2600); return; }
   s.verifs++;
   const ruins = a.palavras.filter(p => !p.ok);
   const bons = a.palavras.filter(p => p.ok);
-  if (ruins.length) qlRegistrarTentadas(ruins);
+  const reais = ruins.filter(p => p.texto.indexOf('?') < 0);
+  if (reais.length) qlRegistrarTentadas(reais);
   const nomes = [...new Set(ruins.map(p => p.texto))].slice(0, 3).map(t => `"${t}"`).join(', ');
   if (!bons.length) {
     _ql.erros = [...a.invalidas];
     qlRenderArea();
     qlTremer();
     s.erros++;
-    if (s.fimEm) { s.fimEm -= QL_ARC_PENALIDADE_MS; qlAjustarRelogio(); }
-    qlAviso(`${nomes} não vale. −${QL_ARC_PENALIDADE_MS / 1000} s`, 3000);
+    qlAviso(`${nomes} não vale`, 3000);
     return;
   }
   const r = qlArcPontuar(a);
@@ -3589,30 +3801,47 @@ function qlArcVerificar() {
     if (i.pts > s.melhorPts) { s.melhorPts = i.pts; s.melhorTxt = i.texto; }
   });
   if (r.tempo) s.fimEm += r.tempo;
-  let msg = `+${r.total} pts${r.combo ? ` (combo +${r.combo})` : ''}${r.tempo ? ` · +${r.tempo / 1000} s` : ''}`;
-  if (ruins.length) {
-    s.erros++;
-    s.fimEm -= QL_ARC_PENALIDADE_MS;
-    msg += ` · ${nomes} não vale, −${QL_ARC_PENALIDADE_MS / 1000} s`;
+  const cor = Object.keys(resol).filter(k => r.vanish.has(+k)).map(k => resol[k]);
+  let msg = `+${r.total} pts${r.combo ? ` (combo +${r.combo})` : ''}${r.tempo ? ` · +${r.tempo / 1000} s` : ''}${cor.length ? ` · coringa = ${cor.join(', ')}` : ''}`;
+  if (ruins.length) { s.erros++; msg += ` · ${nomes} não vale`; }
+  const clonesUsados = [...r.vanish].filter(d => _ql.clone.ids.has(d));
+  const sair = new Set(r.vanish);
+  if (_ql.clone.ids.size) {
+    _ql.clone.restam -= r.itens.length;
+    if (_ql.clone.restam <= 0) {
+      _ql.clone.ids.forEach(d => sair.add(d));
+      msg += ' · os clones sumiram';
+    }
   }
   qlBrilhar(bons, 0.5);
   r.itens.forEach(i => qlArcPopup(document.querySelector('#qlBoard [data-cel="' + i.cells[0] + '"]'), '+' + i.pts));
-  r.vanish.forEach(d => {
+  sair.forEach(d => {
     const c = _ql.board.indexOf(d);
     const el = c >= 0 ? document.querySelector('#qlBoard .ql-cell.tile[data-cel="' + c + '"]') : null;
-    if (el) el.classList.add('some');
+    if (el) {
+      if (_ql.ef[d] === 'coringa' && el.firstChild) el.firstChild.nodeValue = _ql.letras[d];
+      el.classList.add('some');
+    }
   });
-  r.vanish.forEach(d => {
+  sair.forEach(d => {
     const c = _ql.board.indexOf(d);
     if (c >= 0) _ql.board[c] = null;
+    _ql.trava.delete(d);
+    _ql.clone.ids.delete(d);
+    delete _ql.fant[d];
   });
+  Object.keys(resol).forEach(k => { if (!sair.has(+k)) _ql.letras[+k] = '?'; });
+  const repor = [...r.vanish].filter(d => clonesUsados.indexOf(d) < 0);
   _ql.ordem = _ql.ordem.filter(d => !r.vanish.has(d));
   _ql.novos = new Set();
-  for (let i = 0; i < r.vanish.size; i++) {
-    const idx = qlArcAdicionar();
+  const novos = [];
+  repor.forEach((_, i) => {
+    const idx = qlArcAdicionar(repor.length - i);
     _ql.ordem.push(idx);
     _ql.novos.add(idx);
-  }
+    novos.push(idx);
+  });
+  qlArcGarantir(novos);
   _ql.erros = [...a.invalidas];
   _ql.sel = null;
   _ql.arcBusy = true;
@@ -3630,6 +3859,63 @@ function qlArcVerificar() {
     qlAviso(msg, 3200);
     if (ruins.length) qlTremer();
   }, 650);
+}
+
+function qlArcCentro(seletor) {
+  const box = document.querySelector('#qlOverlay .ql-box');
+  if (!box) return { x: 0, y: 0 };
+  const rb = box.getBoundingClientRect();
+  const el = seletor ? document.querySelector('#qlOverlay ' + seletor) : null;
+  if (!el) return { x: rb.width / 2, y: rb.height * 0.45 };
+  const r = el.getBoundingClientRect();
+  return { x: r.left - rb.left + r.width / 2, y: r.top - rb.top + r.height / 2 };
+}
+
+function qlArcAneis(c, modo) {
+  const box = document.querySelector('#qlOverlay .ql-box');
+  const rb = box.getBoundingClientRect();
+  const maxd = Math.max(Math.hypot(c.x, c.y), Math.hypot(rb.width - c.x, c.y), Math.hypot(c.x, rb.height - c.y), Math.hypot(rb.width - c.x, rb.height - c.y));
+  const n = QL_ANEIS.length;
+  const el = document.createElement('div');
+  el.className = 'arc-trans ' + modo;
+  QL_ANEIS.forEach((cor, i) => {
+    const dia = Math.round(2 * maxd * (1.04 - i * (0.8 / n)));
+    const a = document.createElement('i');
+    a.style.cssText = `left:${Math.round(c.x)}px;top:${Math.round(c.y)}px;width:${dia}px;height:${dia}px;margin:${-dia / 2}px 0 0 ${-dia / 2}px;background:${cor};--d:${modo === 'entra' ? i : n - 1 - i}`;
+    el.appendChild(a);
+  });
+  return el;
+}
+
+function qlArcTransLimpar() {
+  document.querySelectorAll('#qlOverlay .arc-trans').forEach(n => n.remove());
+  _qlTransBusy = false;
+}
+
+function qlArcTransicao(origem, acao, destino) {
+  const box = document.querySelector('#qlOverlay .ql-box');
+  const reduz = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (_qlTransBusy) return;
+  if (!box || reduz) { acao(); return; }
+  _qlTransBusy = true;
+  const cob = qlArcAneis(origem, 'entra');
+  box.appendChild(cob);
+  qlTom(392, 0.1, 0.12, 0);
+  qlTom(523, 0.1, 0.12, 0.12);
+  qlTom(659, 0.1, 0.14, 0.24);
+  setTimeout(async () => {
+    if (!_ql.aberto) { qlArcTransLimpar(); return; }
+    try { await acao(); } catch (e) {}
+    if (!_ql.aberto) { qlArcTransLimpar(); return; }
+    const sai = qlArcAneis(destino(), 'sai');
+    box.appendChild(sai);
+    cob.remove();
+    setTimeout(() => { sai.remove(); _qlTransBusy = false; }, 600);
+  }, 720);
+}
+
+function qlJogarArcade() {
+  qlArcTransicao(qlArcCentro('.ql-arc-card'), () => qlComecar('arcade'), () => qlArcCentro('.ql-board'));
 }
 
 window.abrirQLess = qlAbrir;
