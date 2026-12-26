@@ -649,7 +649,7 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 .ql-arc-topo{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
 .ql-arc-tit{font-size:26px;font-weight:900;letter-spacing:.04em;line-height:1;color:#ffd23f;text-shadow:2px 2px 0 #1b1033,-1px -1px 0 #1b1033,1px -1px 0 #1b1033,-1px 1px 0 #1b1033}
 .ql-arc-sub{font-size:11px;font-weight:800;text-shadow:1px 1px 0 #1b1033}
-.ql-arc-rec{margin-left:auto;font-size:10px;font-weight:900;background:#fff3d6;color:#1b1033;border:2px solid #1b1033;border-radius:999px;padding:2px 9px}
+.ql-arc-rec{margin-left:0;font-size:10px;font-weight:900;background:#fff3d6;color:#1b1033;border:2px solid #1b1033;border-radius:999px;padding:2px 9px}
 .ql-arc-rec b{font-size:12px}
 .ql-arc-base{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ql-arc-dados{display:flex;gap:5px}
@@ -669,7 +669,7 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 .ql-mg-base{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin-top:auto}
 .ql-mg-rec{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#cfc8b6}
 .ql-mg-rec b{color:var(--ouro);font-size:14px;letter-spacing:0}
-@media (max-height:700px){.ql-arc-card{gap:6px;padding:8px 11px 9px}.ql-arc-tit{font-size:22px}.arc-mini{width:25px;height:25px;font-size:13px}.ql-arc-cta{padding:4px 12px;font-size:12px}.ql-mg-d{font-size:12px}.ql-mg-ico{width:46px;height:46px}.ql-mg{padding:12px 14px}}
+@media (max-height:700px){.ql-arc-sub{display:none}.ql-arc-card{gap:6px;padding:8px 11px 9px}.ql-arc-tit{font-size:22px}.arc-mini{width:25px;height:25px;font-size:13px}.ql-arc-cta{padding:4px 12px;font-size:12px}.ql-mg-d{font-size:12px}.ql-mg-ico{width:46px;height:46px}.ql-mg{padding:12px 14px}}
 @media (max-height:600px){.ql-arc-sub{display:none}.ql-arc-dados{gap:3px}.arc-mini{width:22px;height:22px;font-size:11px}.ql-mg-d{display:none}}
 @media (max-height:700px){.ql-hero .ql-streak{display:none}.ql-hero{padding:9px 14px;gap:4px}.ql-outros{padding:8px 12px}.ql-home-b{gap:8px}}
 @media (max-height:600px){.ql-arc-card{padding:6px 10px 8px;gap:5px}.ql-outros{padding:6px 12px}.ql-hero{padding:7px 12px}}
@@ -689,6 +689,67 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 @keyframes arcAnelIn{from{transform:scale(0)}to{transform:scale(1)}}
 @keyframes arcAnelOut{from{transform:scale(1)}to{transform:scale(0)}}
 @media (prefers-reduced-motion:reduce){.arc-trans{display:none}.ql-body.ql-arc .ql-cell.tile.fant{animation:none;opacity:.6}}
+.ql-arc-card{position:relative;user-select:none;-webkit-user-select:none;outline-offset:3px}
+.ql-arc-info{position:absolute;top:8px;right:9px;width:24px;height:24px;border-radius:50%;background:#fff3d6;color:#1b1033;border:2.5px solid #1b1033;box-shadow:1.5px 2px 0 #1b1033;font:900 13px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:transform .15s}
+.ql-arc-info:hover{transform:translateY(-2px)}
+.ql-arc-topo{padding-right:32px}
+.arc-leg{cursor:pointer}
+.arc-fogo{background:linear-gradient(90deg,#ff8a1f,#ff4f8b);color:#1b1033;border:2px solid #1b1033;border-radius:999px;padding:0 8px;font-weight:900;text-shadow:none;animation:arcFogoPulso .5s ease-in-out infinite alternate}
+.arc-fogo b{background:#ffd23f;margin-right:4px}
+@keyframes arcFogoPulso{to{transform:scale(1.05)}}
+.ql-body.ql-arc.ql-fogo .ql-board{border-color:#ff8a1f;animation:arcFogoBorda .6s ease-in-out infinite alternate}
+@keyframes arcFogoBorda{0%{box-shadow:6px 6px 0 #1b1033,0 0 12px 3px #ff8a1f}100%{box-shadow:6px 6px 0 #1b1033,0 0 26px 8px #ffd23f}}
+.arc-fogo-fx{position:absolute;inset:0;z-index:55;pointer-events:none;overflow:hidden;border-radius:inherit}
+.arc-fogo-fx i{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;opacity:.9;transform:scale(0);animation:arcFogoAnel .8s ease-out calc(var(--d)*90ms) forwards}
+@keyframes arcFogoAnel{0%{transform:scale(0);opacity:.95}100%{transform:scale(22);opacity:0}}
+.arc-pop.fogo{font-size:34px;color:#ff8a1f;top:auto}
+.ql-body.ql-arc .ql-cell.tile[data-ef="eco"],.ql-body.ql-arc .ql-slot.cheio[data-ef="eco"]{background:#d9b8ff}
+.ql-body.ql-arc .ql-cell.tile[data-ef="silaba"],.ql-body.ql-arc .ql-slot.cheio[data-ef="silaba"]{background:#8fd3ff}
+.ql-body.ql-arc .ql-cell.tile[data-ef="bomba"],.ql-body.ql-arc .ql-slot.cheio[data-ef="bomba"]{background:#ff6a5c}
+.ql-body.ql-arc .ql-cell.tile[data-ef="silaba"]{font-size:calc(min(100cqw,100cqh) / var(--n) * .4)}
+.ql-body.ql-arc .ql-slot.cheio[data-ef="silaba"]{font-size:calc(100cqw / 6 * .4)}
+.ql-body.ql-arc .ql-cell.tile[data-ef="silaba"] .ql-ef,.ql-body.ql-arc .slot[data-ef="silaba"] .ql-ef,.ql-body.ql-arc .ql-slot.cheio[data-ef="silaba"] .ql-ef{font-size:.43em}
+.ql-body.ql-arc .ql-cell.tile[data-ef="silaba"] .ql-pv,.ql-body.ql-arc .ql-slot.cheio[data-ef="silaba"] .ql-pv{font-size:.43em}
+.ql-body.ql-arc .ql-cell.tile[data-rar="1"],.ql-body.ql-arc .ql-slot.cheio[data-rar="1"]{box-shadow:0 0 0 3px #35c7ff,2px 4px 0 3px var(--a-ink)}
+.ql-body.ql-arc .ql-cell.tile[data-rar="2"],.ql-body.ql-arc .ql-slot.cheio[data-rar="2"]{animation:arcEpico 1.4s linear infinite}
+.ql-body.ql-arc .ql-cell.tile[data-rar="1"] .ql-ef,.ql-body.ql-arc .ql-slot.cheio[data-rar="1"] .ql-ef{background:#35c7ff;color:var(--a-ink)}
+.ql-body.ql-arc .ql-cell.tile[data-rar="2"] .ql-ef,.ql-body.ql-arc .ql-slot.cheio[data-rar="2"] .ql-ef{background:linear-gradient(90deg,#ff4f8b,#ffd23f);color:var(--a-ink)}
+@keyframes arcEpico{0%{box-shadow:0 0 0 3px #ff4f8b,0 0 12px 2px #ff4f8b,2px 4px 0 3px #1b1033}25%{box-shadow:0 0 0 3px #ffd23f,0 0 12px 2px #ffd23f,2px 4px 0 3px #1b1033}50%{box-shadow:0 0 0 3px #2ec4a6,0 0 12px 2px #2ec4a6,2px 4px 0 3px #1b1033}75%{box-shadow:0 0 0 3px #6a4cff,0 0 12px 2px #6a4cff,2px 4px 0 3px #1b1033}100%{box-shadow:0 0 0 3px #ff4f8b,0 0 12px 2px #ff4f8b,2px 4px 0 3px #1b1033}}
+.ql-body.ql-arc .ql-cell.tile.bomba{animation:arcBomba 15s linear var(--fd,0ms) forwards}
+.ql-body.ql-arc .ql-cell.tile.bomba.some{animation:arcSome .35s ease-in .25s forwards}
+@keyframes arcBomba{0%,55%{transform:none;filter:none}60%{transform:rotate(-4deg)}65%{transform:rotate(4deg)}70%{transform:rotate(-5deg);filter:brightness(1.15)}75%{transform:rotate(5deg)}80%{transform:rotate(-6deg);filter:brightness(1.25) saturate(1.4)}85%{transform:rotate(6deg)}90%{transform:rotate(-7deg);filter:brightness(1.35) saturate(1.7)}95%{transform:rotate(7deg)}100%{transform:scale(1.12) rotate(0);filter:brightness(1.5) saturate(2)}}
+html[data-qlskin="fliper"] .ql-cell.tile,html[data-qlskin="fliper"] .ql-slot.cheio,html[data-qlskin="fliper"] .ql-ghost,.ql-sk[data-skin="fliper"] .ql-mini{border-radius:28%;font-family:'Arial Rounded MT Bold','Trebuchet MS',var(--sans),sans-serif;font-weight:900;text-shadow:none}
+html[data-qlskin="fliper"] .ql-cell.tile:not(.sel){box-shadow:0 0 0 2.5px #1b1033,2px 3px 0 2.5px #1b1033}
+html[data-qlskin="fliper"] .ql-slot.cheio:not(.sel){box-shadow:0 0 0 3px #1b1033,2px 4px 0 3px #1b1033}
+.ql-sk[data-skin="fliper"] .ql-mini{box-shadow:0 0 0 2.5px #1b1033,2px 3px 0 2.5px #1b1033}
+html[data-qlskin="fliper"] .ql-slot.cheio::before,.ql-sk[data-skin="fliper"] .ql-mini::before,html[data-qlskin="fliper"] .ql-slot.cheio::after,.ql-sk[data-skin="fliper"] .ql-mini::after{display:none}
+.arc-mini.dois{font-size:14px;letter-spacing:-.04em}
+.arc-mini[data-ef="eco"]{background:#d9b8ff}.arc-mini[data-ef="silaba"]{background:#8fd3ff}.arc-mini[data-ef="clone"]{background:#9be564}.arc-mini[data-ef="pesado"]{background:linear-gradient(135deg,#b9bfd6,#7d83a3)}.arc-mini[data-ef="fantasma"]{background:#e9e6ff}.arc-mini[data-ef="bomba"]{background:#ff6a5c}.arc-mini[data-ef="fogo"]{background:linear-gradient(135deg,#ffd23f,#ff4f8b)}
+.arc-mini[data-rar="1"]{box-shadow:0 0 0 3px #35c7ff,2px 3px 0 3px #1b1033}
+.arc-mini[data-rar="2"]{animation:arcEpico 1.4s linear infinite}
+.ql-body.ql-arc .al-wrap{display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
+.al-h{font:900 15px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;color:#ffd23f;text-shadow:2px 2px 0 #1b1033,-1px -1px 0 #1b1033,1px -1px 0 #1b1033,-1px 1px 0 #1b1033;letter-spacing:.04em;margin-top:6px}
+.al-p{font-size:12px;font-weight:800;color:#fff3d6;text-shadow:1px 1px 0 #1b1033;margin:-4px 0 0}
+.al-c{display:flex;gap:12px;align-items:center;background:#fff3d6;color:#1b1033;border:3px solid #1b1033;border-radius:18px;box-shadow:4px 4px 0 #1b1033;padding:11px 12px}
+.al-c.risco{background:#ffe0d6}
+.al-c.fogo{background:linear-gradient(135deg,#ffe49a,#ffb0a0)}
+.al-c.intro{background:#fff3d6}
+.al-die{display:flex;gap:9px;flex:none;align-items:center;justify-content:center;min-width:56px;padding:8px 6px 2px}
+.al-die .arc-mini{width:46px;height:46px;font-size:21px;transform:rotate(-4deg)}
+.al-die .arc-mini.dois{font-size:16px}
+.al-die .arc-mini u{font-size:8px;left:-6px;top:-9px}
+.al-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.al-txt>b{font-size:15px;font-weight:900}
+.al-txt>span{font-size:12.5px;line-height:1.35;font-weight:700}
+.al-vals{display:flex;flex-wrap:wrap;gap:4px 6px;margin-top:2px}
+.al-vals em{font-style:normal;font-size:11px;font-weight:800;border:2px solid #1b1033;border-radius:999px;padding:1px 8px;background:#fff}
+.al-vals em b{font-weight:900;margin-right:3px}
+.al-vals em.r1{background:#d4f1ff;border-color:#1b1033}
+.al-vals em.r2{background:linear-gradient(90deg,#ffd9e6,#fff1b3)}
+.al-c.rar .al-die{flex-direction:column;gap:16px;padding-top:12px}
+.al-c.rar .al-die .arc-mini{width:34px;height:34px;font-size:16px}
+@media (max-width:372px){.al-die{min-width:46px}.al-die .arc-mini{width:40px;height:40px}.al-txt>span{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.arc-fogo-fx{display:none}.arc-fogo,.ql-body.ql-arc.ql-fogo .ql-board,.ql-body.ql-arc .ql-cell.tile[data-rar="2"],.ql-body.ql-arc .ql-slot.cheio[data-rar="2"],.arc-mini[data-rar="2"],.ql-body.ql-arc .ql-cell.tile.bomba{animation:none}}
 .ql-oculto{display:none!important}
 .ql-cell.tile.pouso{animation:qlPouso .3s cubic-bezier(.2,1.4,.4,1)}
 @keyframes qlPouso{0%{transform:scale(1.35) translateY(-6px);filter:brightness(1.15)}60%{transform:scale(.92)}100%{transform:none}}
@@ -794,7 +855,7 @@ function qlAnalisar() {
           cells.push(cy * T + cx);
           cx += dx; cy += dy;
         }
-        if (s.length < 2) return;
+        if (cells.length < 2) return;
         const ok = s.length >= QL_MIN_LETRAS && !!dic && dic.has(s.toLowerCase());
         palavras.push({ texto: s, ok, cells });
         if (!ok) cells.forEach(c => invalidas.add(c));
@@ -825,8 +886,8 @@ function qlRender() {
   if (!body) return;
   if (_ql.timers.contagem) { clearInterval(_ql.timers.contagem); _ql.timers.contagem = null; }
   qlPararRolagem();
-  const arc = _ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo');
-  body.className = 'ql-body' + (_ql.tela === 'jogo' && _ql.letras ? ' ql-jogo' : '') + (_ql.tela === 'inicio' ? ' ql-inicio' : '') + (arc ? ' ql-arc' : '');
+  const arc = (_ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo')) || _ql.tela === 'album';
+  body.className = 'ql-body' + (_ql.tela === 'jogo' && _ql.letras ? ' ql-jogo' : '') + (_ql.tela === 'inicio' ? ' ql-inicio' : '') + (arc ? ' ql-arc' : '') + (arc && _ql.fogoAte > Date.now() ? ' ql-fogo' : '');
   const raiz = document.documentElement;
   if (arc) raiz.setAttribute('data-qlskin', 'arcade');
   else if (raiz.getAttribute('data-qlskin') === 'arcade') qlAplicarSkin();
@@ -837,6 +898,7 @@ function qlRender() {
   else if (t === 'sobre') body.innerHTML = qlSobreHtml();
   else if (t === 'conq') body.innerHTML = qlConquistasHtml();
   else if (t === 'dados') body.innerHTML = qlDadosHtml();
+  else if (t === 'album') body.innerHTML = qlAlbumHtml();
   else if (t === 'mapa') body.innerHTML = qlMapaHtml();
   else if (t === 'modos') body.innerHTML = qlModosHtml();
   else if (t === 'resumo') body.innerHTML = qlResumoHtml();
@@ -893,6 +955,10 @@ function qlBoardHtml(fim) {
       if (!fim && _ql.modo === 'arcade' && _ql.fant && _ql.fant[d]) {
         cls += ' fant';
         est += `;--fd:${Math.round(_ql.fant[d] - Date.now() - QL_ARC_FANT_MS)}ms`;
+      }
+      if (!fim && _ql.modo === 'arcade' && _ql.bomba && _ql.bomba[d]) {
+        cls += ' bomba';
+        est += `;--fd:${Math.round(_ql.bomba[d] - Date.now() - QL_ARC_BOMBA_MS)}ms`;
       }
       const arr = fim || trv ? '' : ` data-qdrag data-tipo="tab" data-idx="${i}"`;
       const dc = qlArcDecor(d);
@@ -953,7 +1019,7 @@ function qlJogoHtml() {
     <div class="ql-head">
       <div class="ql-title"><button type="button" class="ql-icbtn" aria-label="Voltar ao início" onclick="qlInicio()">${qlIcon('esq', 17)}</button><span>Dados Cruzados</span></div>
       <div class="ql-head-b">
-        <button type="button" class="ql-icbtn" aria-label="Como jogar" onclick="qlIr('ajuda')">${qlIcon('ajuda', 17)}</button>
+        <button type="button" class="ql-icbtn" aria-label="${_ql.modo === 'arcade' ? 'Álbum de dados' : 'Como jogar'}" onclick="qlIr('${_ql.modo === 'arcade' ? 'album' : 'ajuda'}')">${qlIcon('ajuda', 17)}</button>
       </div>
     </div>
     <div class="ql-sub">
@@ -1034,6 +1100,7 @@ function qlAjudaHtml() {
     <p class="ql-p">Acentos não importam. Plurais e verbos conjugados valem, mas nomes próprios não. Quando a grade estiver completa e correta, o jogo termina sozinho e o tempo é registrado.</p>
     <p class="ql-p"><b>Modos:</b> o <b>Desafio do dia</b> é igual para todos, muda à meia-noite e traz uma <b>regra extra</b> para cumprir. Nas <b>Fases</b> são 100 grades por nível (Fácil, Médio e Difícil), da mais simples para a mais complicada. Você pode começar em qualquer nível e jogar as fases na ordem que preferir. A cada 10 fases há uma <b>fase especial</b>, marcada com estrela no mapa, com uma regra extra como no desafio do dia. Em <b>Outros modos</b> ficam o <b>Contra o relógio</b>, com 5 minutos para fechar quantas grades conseguir, e a <b>Maratona de 5</b>, com cinco grades seguidas e o tempo somado. Suas conquistas e recordes ficam guardados neste navegador.</p>
     <button class="ql-btn cheia" onclick="qlTutorialManual()">Jogar o tutorial</button>
+    <button class="ql-btn sec" onclick="qlIr('album')">Álbum de dados do Arcade</button>
     <button class="ql-btn ql-voltar" onclick="qlVoltar()">Entendi</button>
   `;
 }
@@ -1484,6 +1551,8 @@ function qlMeusHtml() {
       ${rec(r.arcade ? r.arcade + ' pts' : '-', 'Arcade · recorde')}
       ${rec(r.arcadePalTxt ? qlEsc(r.arcadePalTxt) + ' · ' + r.arcadePalavra + ' pts' : '-', 'Arcade · melhor palavra')}
       ${rec(r.arcadeJogos || '-', 'Arcade · partidas')}
+      ${rec(r.arcadeFogos || '-', 'Arcade · fogos')}
+      ${rec(r.arcadeEpicos || '-', 'Arcade · épicos usados')}
     </div>
   `;
 }
@@ -1671,7 +1740,7 @@ function qlSegredo() {
   try { localStorage.setItem(QL_SEGREDO_KEY, '1'); } catch (e) { return; }
   qlSomConquista();
   qlConfete();
-  qlToast(`${qlIcon('estrela', 15)} Dado secreto liberado: Pixel`);
+  qlToast(`${qlIcon('estrela', 15)} Dado secreto liberado: 8 bits`);
 }
 
 function qlVersaoToque() {
@@ -1936,7 +2005,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.4';
+const QL_VERSAO = '2.5';
 
 let _qlAudio = null;
 
@@ -1989,7 +2058,7 @@ function qlFamiliaSom() {
   if (_ql.modo === 'arcade') return 'vidro';
   const id = qlSkinAtual();
   if (id === 'espaco' || id === 'neon' || id === 'pixel') return 'sint';
-  if (['latao', 'prata', 'onix', 'rubi', 'oceano', 'esmeralda', 'ametista'].indexOf(id) >= 0) return 'vidro';
+  if (['latao', 'prata', 'onix', 'rubi', 'oceano', 'esmeralda', 'ametista', 'fliper'].indexOf(id) >= 0) return 'vidro';
   return 'seco';
 }
 
@@ -2359,7 +2428,7 @@ function qlSortear(dif) {
 function qlRecsVazios() {
   return {
     total: 0, tempo: 0, palavraLonga: '', maisPalavras: 0, relogio: 0, maratona: 0,
-    relogioJogos: 0, maratonas: 0, arcade: 0, arcadeJogos: 0, arcadePalavra: 0, arcadePalTxt: '', dificeis: 0, livre: { facil: 0, medio: 0, dificil: 0 },
+    relogioJogos: 0, maratonas: 0, arcade: 0, arcadeJogos: 0, arcadePalavra: 0, arcadePalTxt: '', arcadeFogos: 0, arcadeEpicos: 0, dificeis: 0, livre: { facil: 0, medio: 0, dificil: 0 },
   };
 }
 
@@ -2411,6 +2480,8 @@ const QL_CONQ = [
   { id: 'arc250', nome: 'Fora de série', desc: 'Faça 250 pontos numa partida do Arcade.', icone: 'raio', ok: c => c.recs.arcade >= 250 },
   { id: 'arc400', nome: 'Lenda do Arcade', desc: 'Faça 400 pontos numa partida do Arcade.', icone: 'trofeu', ok: c => c.recs.arcade >= 400 },
   { id: 'arcpal', nome: 'Palavra de peso', desc: 'Faça 40 pontos ou mais com uma só palavra no Arcade.', icone: 'livro', ok: c => c.recs.arcadePalavra >= 40 },
+  { id: 'arcfogo', nome: 'Pegando fogo', desc: 'Use os 12 dados numa só verificação do Arcade.', icone: 'chama', ok: c => c.recs.arcadeFogos >= 1 },
+  { id: 'arcepico', nome: 'Dado lendário', desc: 'Use um dado épico numa palavra válida do Arcade.', icone: 'estrela', ok: c => c.recs.arcadeEpicos >= 1 },
   { id: 'explorador', nome: 'Explorador', desc: 'Feche ao menos uma fase em cada nível.', icone: 'alvo', ok: c => ['facil', 'medio', 'dificil'].every(d => qlFasesFeitas(c.fases, d) >= 1) },
 ];
 
@@ -2546,7 +2617,7 @@ function qlNovaGrade(letras, opts) {
   qlPararRolagem();
   if (_ql.timers.relogio) { clearInterval(_ql.timers.relogio); _ql.timers.relogio = null; }
   if (_ql.timers.avanco) { clearTimeout(_ql.timers.avanco); _ql.timers.avanco = null; }
-  _ql.letras = letras.split('');
+  _ql.letras = Array.isArray(letras) ? letras.slice() : letras.split('');
   _ql.ordem = Array.from({ length: QL_DADOS }, (_, i) => i);
   _ql.board = new Array(QL_TAM * QL_TAM).fill(null);
   _ql.sel = null;
@@ -2586,6 +2657,8 @@ async function qlComecar(modo, opts) {
   _ql.ultimo = [modo, opts];
   _ql.trava = null;
   _ql.fant = null;
+  _ql.bomba = null;
+  _ql.fogoAte = 0;
   QL_TAM = modo === 'arcade' ? QL_TAM_ARCADE : 13;
   qlLimparTimers();
   _ql.modo = modo;
@@ -2624,13 +2697,17 @@ async function qlComecar(modo, opts) {
   if (modo === 'arcade') {
     const g = qlArcGerarInicial();
     _ql.ef = g.ef;
+    _ql.rar = g.rar;
+    _ql.bomba = {};
+    _ql.fogoAte = 0;
     _ql.trava = new Set();
     _ql.clone = { restam: 0, ids: new Set() };
     _ql.clonado = new Set();
     _ql.fant = {};
     _ql.regra = 'nenhuma';
-    _ql.sessao = { tipo: 'arcade', tempos: [], fimEm: 0, fim: false, pontos: 0, total: 0, novos: [], conq: [], palavras: [], verifs: 0, erros: 0, maior: '', melhorPts: 0, melhorTxt: '', motivo: '' };
-    qlNovaGrade(g.letras.join(''), { semRolagem: true });
+    _ql.sessao = { tipo: 'arcade', tempos: [], fimEm: 0, fim: false, pontos: 0, total: 0, novos: [], conq: [], palavras: [], verifs: 0, erros: 0, maior: '', melhorPts: 0, melhorTxt: '', motivo: '', fogos: 0, epicos: 0 };
+    qlNovaGrade(g.letras, { semRolagem: true });
+    qlArcDica();
     return;
   }
   _ql.sessao = { tipo: modo, tempos: [], fimEm: 0, fim: false, usados: [], pontos: 0, total: 0, novos: [], conq: [] };
@@ -2667,6 +2744,8 @@ function qlFimSessao(motivo) {
   s.motivo = motivo;
   if (s.tipo === 'arcade') {
     r.arcadeJogos++;
+    r.arcadeFogos += s.fogos;
+    r.arcadeEpicos += s.epicos;
     if (r.arcade && s.pontos > r.arcade) novos.push(`Novo recorde: ${s.pontos} pts`);
     if (s.pontos > r.arcade) r.arcade = s.pontos;
     if (s.melhorPts > r.arcadePalavra) {
@@ -2769,7 +2848,7 @@ function qlResumoHtml() {
       <div class="ql-fim-titulo" style="font-size:17px">${s.motivo === 'tempo' ? 'Tempo esgotado!' : 'Partida encerrada'}</div>
       <div class="ql-res-grande">${s.pontos}</div>
       <div class="ql-p" style="margin:2px 0 8px">${s.pontos === 1 ? 'ponto' : 'pontos'} em 2:00</div>
-      <div class="ql-p">${s.palavras.length} ${s.palavras.length === 1 ? 'palavra' : 'palavras'}${s.maior ? ` · maior: <b>${qlEsc(s.maior)}</b>` : ''}</div>
+      <div class="ql-p">${s.palavras.length} ${s.palavras.length === 1 ? 'palavra' : 'palavras'}${s.maior ? ` · maior: <b>${qlEsc(s.maior)}</b>` : ''}${s.fogos ? ` · ${s.fogos} ${s.fogos === 1 ? 'fogo' : 'fogos'}` : ''}</div>
       ${top ? `<div class="ql-p" style="margin-top:8px"><b>Melhores palavras</b></div><div class="ql-splits">${top}</div>` : ''}
       ${bd ? `<div class="ql-novas">${bd}</div>` : ''}
       <div class="ql-p" style="margin-top:8px">Seu recorde: <b>${rec.arcade}</b> pts</div>
@@ -2848,7 +2927,8 @@ function qlInicioHtml() {
       </div>
       <div class="ql-home-b">
         <div class="ql-modos">
-          <button type="button" class="ql-arc-card" onclick="qlJogarArcade()" aria-label="Jogar Arcade">
+          <div class="ql-arc-card" role="button" tabindex="0" onclick="qlJogarArcade()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();qlJogarArcade()}" aria-label="Jogar Arcade">
+            <button type="button" class="ql-arc-info" aria-label="Álbum de dados do Arcade" onclick="event.stopPropagation();qlIr('album')">?</button>
             <span class="ql-arc-topo">
               <span class="ql-arc-tit">ARCADE</span>
               <span class="ql-arc-sub">2 min · dados com efeitos</span>
@@ -2860,7 +2940,7 @@ function qlInicioHtml() {
               </span>
               <span class="ql-arc-cta">JOGAR</span>
             </span>
-          </button>
+          </div>
           <div class="ql-modo">
             <div class="ql-modo-topo">
               <span class="ql-modo-ico">${qlIcon('grade', 22)}</span>
@@ -2940,7 +3020,10 @@ function qlRetomar() {
   const s = _ql.sessao;
   if (_ql.pausaEm) {
     if (s && s.fimEm) s.fimEm += Date.now() - _ql.pausaEm;
-    if (_ql.fant) Object.keys(_ql.fant).forEach(k => { _ql.fant[k] += Date.now() - _ql.pausaEm; });
+    const dt = Date.now() - _ql.pausaEm;
+    if (_ql.fant) Object.keys(_ql.fant).forEach(k => { _ql.fant[k] += dt; });
+    if (_ql.bomba) Object.keys(_ql.bomba).forEach(k => { _ql.bomba[k] += dt; });
+    if (_ql.fogoAte) _ql.fogoAte += dt;
     _ql.pausaEm = 0;
   }
   if (_ql.status === 'jogando' && !_ql.tIni && _ql.board.some(v => v !== null)) _ql.tIni = Date.now();
@@ -3081,7 +3164,8 @@ const QL_SKINS = [
   { id: 'papel', tex: 'repeating-linear-gradient(-45deg,rgba(201,65,43,.10) 0 1px,rgba(0,0,0,0) 1px 4px),linear-gradient(135deg,rgba(255,255,255,.5) 0 14%,rgba(255,255,255,0) 14% 100%)', nome: 'Papel', conq: 'explorador', f1: '#fcf3d6', f2: '#f6e8bf', f3: '#ecd9a4', lado: '#1f2a44', letra: '#c9412b', brilho: 'rgba(0,0,0,0)', ts: 'rgba(255,255,255,.5)', sh: 'rgba(0,0,0,0)', bw: '1.5px', borda: '#1f2a44' },
   { id: 'espaco', tex: 'radial-gradient(circle at 14% 22%,rgba(255,255,255,1) 0 .7px,rgba(255,255,255,.28) 1.4px,rgba(0,0,0,0) 2.6px),radial-gradient(circle at 80% 16%,rgba(255,255,255,.8) 0 .6px,rgba(0,0,0,0) 1.2px),radial-gradient(circle at 64% 74%,rgba(255,255,255,1) 0 .8px,rgba(255,255,255,.22) 1.5px,rgba(0,0,0,0) 3px),radial-gradient(circle at 26% 84%,rgba(255,255,255,.85) 0 .5px,rgba(0,0,0,0) 1.1px),radial-gradient(circle at 91% 60%,rgba(255,255,255,.7) 0 .6px,rgba(0,0,0,0) 1.2px),radial-gradient(circle at 46% 38%,rgba(255,255,255,.55) 0 .5px,rgba(0,0,0,0) 1px),radial-gradient(circle at 6% 58%,rgba(255,255,255,.6) 0 .5px,rgba(0,0,0,0) 1px),radial-gradient(circle at 72% 44%,rgba(255,255,255,.5) 0 .4px,rgba(0,0,0,0) .9px),radial-gradient(circle at 36% 10%,rgba(255,255,255,.7) 0 .5px,rgba(0,0,0,0) 1.1px),radial-gradient(circle at 56% 92%,rgba(255,255,255,.6) 0 .5px,rgba(0,0,0,0) 1px)', nome: 'Espaço', conq: 'zerou_dificil', f1: '#0c0c10', f2: '#050507', f3: '#000000', lado: '#000000', letra: '#ffe81f', brilho: 'rgba(255,255,255,.16)', ts: 'rgba(255,232,31,.45)', sh: 'rgba(0,0,0,.7)', bw: '1px', borda: 'rgba(255,232,31,.75)' },
   { id: 'neon', tex: 'repeating-linear-gradient(0deg,rgba(255,61,240,.11) 0 1px,rgba(0,0,0,0) 1px 5px),linear-gradient(135deg,rgba(92,242,255,.14) 0 16%,rgba(0,0,0,0) 16% 100%)', nome: 'Neon', conq: 'maratonaveloz', f1: '#240d36', f2: '#150822', f3: '#0a0414', lado: '#4a0a52', letra: '#5cf2ff', brilho: 'rgba(255,61,240,.4)', ts: 'rgba(92,242,255,.65)', sh: 'rgba(0,0,0,.4)', bw: '1.5px', borda: '#ff3df0' },
-  { id: 'pixel', secreto: true, tex: 'repeating-conic-gradient(rgba(255,255,255,.07) 0 25%,rgba(0,0,0,0) 0 50%) 0 0/6px 6px', nome: 'Pixel', conq: null, f1: '#4a52d9', f2: '#3b3fb5', f3: '#2c2f8f', lado: '#0d0f3a', letra: '#ffe14d', brilho: 'rgba(0,0,0,0)', ts: '#0d0f3a', sh: 'rgba(0,0,0,0)', bw: '2px', borda: '#ffffff' },
+  { id: 'fliper', tex: 'none', nome: 'Arcade', conq: 'arc250', f1: '#fff3d6', f2: '#fff3d6', f3: '#ffe3a8', lado: '#1b1033', letra: '#1b1033', brilho: 'rgba(0,0,0,0)', ts: 'rgba(255,255,255,.4)', sh: 'rgba(0,0,0,0)', bw: '3px', borda: '#1b1033' },
+  { id: 'pixel', secreto: true, tex: 'repeating-conic-gradient(rgba(255,255,255,.07) 0 25%,rgba(0,0,0,0) 0 50%) 0 0/6px 6px', nome: '8 bits', conq: null, f1: '#4a52d9', f2: '#3b3fb5', f3: '#2c2f8f', lado: '#0d0f3a', letra: '#ffe14d', brilho: 'rgba(0,0,0,0)', ts: '#0d0f3a', sh: 'rgba(0,0,0,0)', bw: '2px', borda: '#ffffff' },
 ];
 const QL_SKIN_KEY = 'qlSkin';
 const QL_FONTE_PIXEL = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';
@@ -3097,6 +3181,7 @@ const QL_SKIN_EXTRA = {
   espaco: { gl: .25, inner: 'rgba(255,232,31,.28)', innerb: 'rgba(0,0,0,0)' },
   neon: { gl: 0, inner: 'rgba(255,61,240,.55)', innerb: 'rgba(0,0,0,0)' },
   papel: { gl: 0, inner: 'rgba(201,65,43,.55)', innerb: 'rgba(0,0,0,0)' },
+  fliper: { gl: 0, inner: 'rgba(27,16,51,.3)', innerb: 'rgba(0,0,0,0)' },
   pixel: { gl: 0, inner: 'rgba(255,255,255,.4)', innerb: 'rgba(0,0,0,0)' }
 };
 
@@ -3439,36 +3524,127 @@ function qlModosHtml() {
 
 
 const QL_ARCADE_MS = 120000;
-const QL_ARC_TEMPO_MS = 8000;
 const QL_ARC_VOGAIS = 'AEIOU';
 const QL_ARC_VOG_MIN = 4;
 const QL_ARC_VOG_MAX = 6;
 const QL_ARC_CLONES = 2;
 const QL_ARC_CLONE_PALAVRAS = 5;
-const QL_ARC_CLONE_BONUS = 5;
-const QL_ARC_PESADO_BONUS = 15;
 const QL_ARC_FANT_MS = 6000;
-const QL_ARC_FANT_BONUS = 12;
 const QL_ARC_VALOR = { A: 1, E: 1, I: 1, O: 1, S: 1, R: 1, U: 2, N: 2, T: 2, D: 2, M: 2, L: 3, C: 3, P: 3, B: 4, G: 4, V: 4, F: 4, H: 4, Q: 6, J: 6, X: 6, Z: 6 };
 const QL_ARC_PESOS = { A: 14, E: 12, O: 10, I: 8, S: 8, R: 6, T: 5, D: 5, M: 5, N: 5, U: 4, C: 4, L: 4, P: 4, V: 2, G: 2, B: 2, F: 2, H: 2, Q: 1, X: 1, Z: 1, J: 1 };
 const QL_ARC_BONUS = [0, 0, 0, 0, 3, 7, 12, 18];
 const QL_ARC_EF = {
-  ouro: { rot: '★+10', peso: 4 },
-  x2: { rot: '×2', peso: 5 },
-  p2: { rot: 'P×2', peso: 3 },
-  tempo: { rot: '+8s', peso: 3 },
-  coringa: { rot: '', peso: 2 },
-  clone: { rot: 'CLONE', peso: 2, ruim: true },
-  pesado: { rot: 'FIXO', peso: 2, ruim: true },
-  fantasma: { rot: 'SOME', peso: 2, ruim: true },
+  ouro: { peso: 4 },
+  x2: { peso: 5 },
+  p2: { peso: 3 },
+  tempo: { peso: 3 },
+  coringa: { peso: 2 },
+  eco: { peso: 3 },
+  silaba: { peso: 4 },
+  clone: { peso: 2, ruim: true },
+  pesado: { peso: 2, ruim: true },
+  fantasma: { peso: 2, ruim: true },
+  bomba: { peso: 2, ruim: true },
 };
+const QL_ARC_ROT = { clone: 'CLONE', pesado: 'FIXO', fantasma: 'SOME', bomba: 'BOMBA' };
 const QL_ARC_LEG = {
-  ouro: ['★+10', 'bônus'], x2: ['×2', 'letra'], p2: ['P×2', 'palavra'], tempo: ['+8s', 'tempo'], coringa: ['?', 'coringa'],
-  clone: ['CLONE', 'prende cópias'], pesado: ['FIXO', '+15'], fantasma: ['SOME', '6 s · +12'], preso: ['PRESO', 'some em 5 palavras'],
+  ouro: ['★', 'bônus'], x2: ['×', 'letra'], p2: ['P×', 'palavra'], tempo: ['+s', 'tempo'], coringa: ['?', 'coringa'],
+  eco: ['ECO', 'repete a melhor'], silaba: ['AR', '2 letras'],
+  clone: ['CLONE', 'prende cópias'], pesado: ['FIXO', 'não sai'], fantasma: ['SOME', '6 s'], bomba: ['BOMBA', '15 s'], preso: ['PRESO', '5 palavras'],
 };
+const QL_ARC_SILABAS = ['AR', 'ER', 'IR', 'RR', 'SS', 'QU'];
+const QL_ARC_VERBOS = ['AR', 'ER', 'IR'];
+const QL_ARC_BOMBA_MS = 15000;
+const QL_ARC_BOMBA_PENAL = 5000;
+const QL_ARC_FOGO_BONUS = 50;
+const QL_ARC_FOGO_MS = 10000;
+const QL_ARC_FOGO_MULT = 2;
+const QL_ARC_RAR_PESOS = [78, 18, 4];
+const QL_ARC_RAR_NOMES = ['comum', 'raro', 'épico'];
+const QL_ARC_VAL = {
+  ouro: [10, 20, 40], x2: [2, 3, 4], p2: [2, 3, 4], tempo: [8, 12, 20], eco: [1, 1.5, 2],
+  silaba: [10, 15, 25], pesado: [15, 25, 40], fantasma: [12, 20, 35], bomba: [25, 40, 70], preso: [5, 8, 12],
+};
+const QL_ARC_ALBUM = [
+  { id: 'ouro', tipo: 'bom', nome: 'Ouro', letra: 'A', desc: 'Soma pontos extras à palavra em que entra.', vals: r => `+${QL_ARC_VAL.ouro[r]} pts` },
+  { id: 'x2', tipo: 'bom', nome: 'Letra multiplicada', letra: 'R', desc: 'Multiplica o valor desta letra dentro da palavra.', vals: r => `×${QL_ARC_VAL.x2[r]} na letra` },
+  { id: 'p2', tipo: 'bom', nome: 'Palavra multiplicada', letra: 'C', desc: 'Multiplica a pontuação da palavra inteira.', vals: r => `×${QL_ARC_VAL.p2[r]} na palavra` },
+  { id: 'tempo', tipo: 'bom', nome: 'Tempo', letra: 'D', desc: 'Acrescenta segundos ao relógio quando a palavra é validada.', vals: r => `+${QL_ARC_VAL.tempo[r]} s` },
+  { id: 'coringa', tipo: 'bom', nome: 'Coringa', letra: '?', desc: 'Vira sozinho a letra que forma as palavras, inclusive as cruzadas. Vale 0 pontos. Não tem raridade.', vals: null },
+  { id: 'eco', tipo: 'bom', nome: 'Eco', letra: 'E', desc: 'Repete a sua melhor palavra da partida até aquele momento: soma essa pontuação de novo.', vals: r => `+${['100%', '150%', '200%'][r]} da melhor` },
+  { id: 'silaba', tipo: 'bom', nome: 'Sílaba', letra: 'AR', desc: 'Dado de duas letras numa casa só: AR, ER, IR, RR, SS ou QU. Se AR, ER ou IR terminar a palavra, vale o bônus de verbo.', vals: r => `+${QL_ARC_VAL.silaba[r]} se terminar a palavra` },
+  { id: 'clone', tipo: 'risco', nome: 'Clone', letra: 'A', desc: 'Ao ser colocado na grade, cria 2 cópias da letra, presas e longe das outras peças. Cada cópia usada numa palavra some e dá bônus. Depois de 5 palavras válidas, as que sobrarem somem.', vals: r => `+${QL_ARC_VAL.preso[r]} por cópia usada` },
+  { id: 'pesado', tipo: 'risco', nome: 'Pesado', letra: 'S', desc: 'Depois de colocado, não sai mais do lugar. A palavra que o usa ganha o bônus.', vals: r => `+${QL_ARC_VAL.pesado[r]} pts` },
+  { id: 'fantasma', tipo: 'risco', nome: 'Fantasma', letra: 'O', desc: 'Evapora 6 segundos depois de colocado na grade e é reposto. Use antes disso e ganhe o bônus.', vals: r => `+${QL_ARC_VAL.fantasma[r]} pts` },
+  { id: 'bomba', tipo: 'risco', nome: 'Bomba-relógio', letra: 'T', desc: 'Depois de colocada, tem 15 segundos para entrar numa palavra válida. Se estourar, tira 5 segundos do relógio.', vals: r => `+${QL_ARC_VAL.bomba[r]} pts se usada` },
+];
+
+function qlAlbumDado(d, r) {
+  const rot = qlArcRot(d.id, r, d.letra);
+  return `<i class="arc-mini${d.letra.length > 1 ? ' dois' : ''}" data-ef="${d.id}"${r ? ` data-rar="${r}"` : ''}>${d.letra}${rot ? `<u>${rot}</u>` : ''}</i>`;
+}
+
+function qlAlbumCard(d) {
+  const vals = d.vals ? `<div class="al-vals">${[0, 1, 2].map(r => `<em class="r${r}"><b>${QL_ARC_RAR_NOMES[r]}</b> ${d.vals(r)}</em>`).join('')}</div>` : '';
+  return `<div class="al-c ${d.tipo}">
+    <div class="al-die">${qlAlbumDado(d, 0)}</div>
+    <div class="al-txt"><b>${d.nome}</b><span>${d.desc}</span>${vals}</div>
+  </div>`;
+}
+
+function qlAlbumHtml() {
+  const bons = QL_ARC_ALBUM.filter(d => d.tipo === 'bom').map(qlAlbumCard).join('');
+  const riscos = QL_ARC_ALBUM.filter(d => d.tipo === 'risco').map(qlAlbumCard).join('');
+  return `
+    <div class="ql-head">
+      <div class="ql-title"><button type="button" class="ql-icbtn" aria-label="Voltar" onclick="qlVoltar()">${qlIcon('esq', 17)}</button><span>Álbum de dados</span></div>
+    </div>
+    <div class="al-wrap">
+      <div class="al-c intro"><div class="al-txt"><b>Como funciona o Arcade</b><span>Você tem 2 minutos. Monte palavras de ${QL_MIN_LETRAS} letras ou mais e toque em Verificar. As palavras válidas somem e pontuam: quanto maior a palavra, mais ela vale, e mais de uma palavra na mesma verificação dá combo. As inválidas ficam na grade, sem punição. Os dados que somem são repostos. Alguns dados têm efeitos, e é isso que está explicado aqui.</span></div></div>
+      <div class="al-h">Raridade</div>
+      <div class="al-c rar"><div class="al-die">${qlAlbumDado(QL_ARC_ALBUM[0], 0)}${qlAlbumDado(QL_ARC_ALBUM[0], 1)}${qlAlbumDado(QL_ARC_ALBUM[0], 2)}</div>
+        <div class="al-txt"><b>Comum, raro e épico</b><span>Todo dado com efeito pode ser comum, raro (contorno azul) ou épico (contorno que brilha). Quanto mais raro, mais forte o efeito e maior o prêmio. Raros são cerca de 1 em 5 e épicos cerca de 1 em 25 entre os dados com efeito.</span></div></div>
+      <div class="al-h">Dados que ajudam</div>${bons}
+      <div class="al-h">Dados com risco e prêmio</div>
+      <p class="al-p">Só um deles aparece por vez. Cada um tem um prêmio para quem vence o desafio.</p>${riscos}
+      <div class="al-h">Pegando fogo</div>
+      <div class="al-c fogo"><div class="al-die"><i class="arc-mini dois" data-ef="fogo">12</i></div>
+        <div class="al-txt"><b>Use os 12 dados de uma vez</b><span>Se uma única verificação usar todos os dados em palavras válidas, você ganha <b>+${QL_ARC_FOGO_BONUS} pontos</b> e a próxima verificação em até ${QL_ARC_FOGO_MS / 1000} segundos vale <b>×${QL_ARC_FOGO_MULT}</b>. Pegar fogo de novo renova o prazo. As palavras não precisam se conectar.</span></div></div>
+      <button class="ql-btn ql-voltar" onclick="qlVoltar()">Voltar</button>
+    </div>
+  `;
+}
 const QL_ANEIS = ['#1b1033', '#2b1b6e', '#6a4cff', '#ff4f8b', '#ff8a1f', '#ffd23f', '#fff3d6'];
 let _qlArcLista = null;
 let _qlTransBusy = false;
+
+function qlArcRar(d) {
+  return (_ql.rar && _ql.rar[d]) || 0;
+}
+
+function qlArcSortRar(e) {
+  if (!e || e === 'coringa') return 0;
+  const r = Math.random() * 100;
+  return r < QL_ARC_RAR_PESOS[0] ? 0 : (r < QL_ARC_RAR_PESOS[0] + QL_ARC_RAR_PESOS[1] ? 1 : 2);
+}
+
+function qlArcValor(d) {
+  if (_ql.ef[d] === 'coringa') return 0;
+  let v = 0;
+  String(_ql.letras[d]).split('').forEach(c => { v += QL_ARC_VALOR[c] || 1; });
+  return v;
+}
+
+function qlArcRot(e, r, l) {
+  const v = QL_ARC_VAL[e] ? QL_ARC_VAL[e][r] : 0;
+  if (e === 'ouro') return `★+${v}`;
+  if (e === 'x2') return `×${v}`;
+  if (e === 'p2') return `P×${v}`;
+  if (e === 'tempo') return `+${v}s`;
+  if (e === 'eco') return ['ECO', 'ECO+', 'ECO++'][r];
+  if (e === 'silaba') return QL_ARC_VERBOS.indexOf(l) >= 0 ? 'VERBO' : '';
+  return QL_ARC_ROT[e] || '';
+}
 
 function qlTrava(d) {
   return !!(_ql.trava && _ql.trava.has(d));
@@ -3482,7 +3658,7 @@ function qlArcLista() {
   const dic = window._dicionarioSet;
   if (!dic) return null;
   if (!_qlArcLista || _qlArcLista.n !== dic.size) {
-    _qlArcLista = { n: dic.size, w: Array.from(dic).filter(w => w.length >= 5 && w.length <= QL_DADOS) };
+    _qlArcLista = { n: dic.size, w: Array.from(dic).filter(w => w.length >= 5 && w.length <= QL_TAM_ARCADE) };
   }
   return _qlArcLista.w;
 }
@@ -3493,6 +3669,7 @@ function qlArcJogavel(letras) {
   const cont = {};
   let cor = 0;
   letras.forEach(l => {
+    if (l.length > 1) return;
     if (l === '?') cor++;
     else { const k = l.toLowerCase(); cont[k] = (cont[k] || 0) + 1; }
   });
@@ -3512,6 +3689,7 @@ function qlArcJogavel(letras) {
 }
 
 function qlArcSortLetra(ctx, restantes) {
+  ctx = ctx.filter(l => l.length === 1 && l !== '?');
   const cont = {};
   ctx.forEach(l => { cont[l] = (cont[l] || 0) + 1; });
   const vog = ctx.filter(l => QL_ARC_VOGAIS.indexOf(l) >= 0).length;
@@ -3551,23 +3729,33 @@ function qlArcSortEf(forcar, temCoringa, temRuim) {
   return ks[0];
 }
 
+function qlArcFace(e, ctx, restantes) {
+  if (e === 'coringa') return '?';
+  if (e === 'silaba') return QL_ARC_SILABAS[Math.floor(Math.random() * QL_ARC_SILABAS.length)];
+  return qlArcSortLetra(ctx, restantes);
+}
+
 function qlArcGerarInicial() {
   let g = null;
   for (let t = 0; t < 40; t++) {
     const letras = [];
     const ef = [];
+    const rar = [];
     for (let i = 0; i < QL_DADOS; i++) {
       const e = qlArcSortEf(false, ef.indexOf('coringa') >= 0, qlArcRuimEm(ef));
-      letras.push(e === 'coringa' ? '?' : qlArcSortLetra(letras.filter(l => l !== '?'), QL_DADOS - i));
+      letras.push(qlArcFace(e, letras, QL_DADOS - i));
       ef.push(e);
+      rar.push(qlArcSortRar(e));
     }
     let guard = 0;
     while (ef.filter(Boolean).length < 2 && guard++ < 40) {
       const i = Math.floor(Math.random() * QL_DADOS);
-      if (ef[i] || letras[i] === '?') continue;
+      if (ef[i] || letras[i] === '?' || letras[i].length > 1) continue;
       ef[i] = qlArcSortEf(true, true, qlArcRuimEm(ef));
+      rar[i] = qlArcSortRar(ef[i]);
+      if (ef[i] === 'silaba') letras[i] = qlArcFace('silaba');
     }
-    g = { letras, ef };
+    g = { letras, ef, rar };
     if (qlArcJogavel(letras)) return g;
   }
   return g;
@@ -3576,9 +3764,9 @@ function qlArcGerarInicial() {
 function qlArcAdicionar(restantes) {
   const tem = _ql.ordem.some(d => _ql.ef[d] === 'coringa');
   const e = qlArcSortEf(false, tem, qlArcRuimEm(_ql.ordem.map(d => _ql.ef[d])));
-  const ctx = _ql.ordem.map(d => _ql.letras[d]).filter(l => l !== '?');
-  _ql.letras.push(e === 'coringa' ? '?' : qlArcSortLetra(ctx, restantes));
+  _ql.letras.push(qlArcFace(e, _ql.ordem.map(d => _ql.letras[d]), restantes));
   _ql.ef.push(e);
+  _ql.rar.push(qlArcSortRar(e));
   return _ql.letras.length - 1;
 }
 
@@ -3588,7 +3776,7 @@ function qlArcGarantir(novos) {
     const alvos = novos.filter(d => !_ql.ef[d]);
     if (!alvos.length) break;
     const d = alvos[Math.floor(Math.random() * alvos.length)];
-    const ctx = _ql.ordem.filter(x => x !== d).map(x => _ql.letras[x]).filter(l => l !== '?');
+    const ctx = _ql.ordem.filter(x => x !== d).map(x => _ql.letras[x]);
     _ql.letras[d] = qlArcSortLetra(ctx, 1);
   }
 }
@@ -3596,18 +3784,25 @@ function qlArcGarantir(novos) {
 function qlArcDecor(d) {
   if (_ql.modo !== 'arcade' || !_ql.ef) return { attr: '', extra: '' };
   const e = _ql.ef[d];
+  const r = qlArcRar(d);
   const l = _ql.letras[d];
-  const v = l && l !== '?' && e !== 'coringa' ? (QL_ARC_VALOR[l] || 1) : 0;
+  const v = qlArcValor(d);
   let rot = '';
   if (e === 'preso') rot = `${qlIcon('cadeado', 7)}${_ql.clone ? _ql.clone.restam : ''}`;
-  else if (e) rot = QL_ARC_EF[e].rot;
+  else if (e) rot = qlArcRot(e, r, l);
+  if ((e === 'bomba' && _ql.bomba && _ql.bomba[d]) || (e === 'fantasma' && _ql.fant && _ql.fant[d])) {
+    rot = Math.max(0, Math.ceil(((e === 'bomba' ? _ql.bomba[d] : _ql.fant[d]) - Date.now()) / 1000)) + 's';
+  }
   return {
-    attr: e ? ` data-ef="${e}"` : '',
+    attr: e ? ` data-ef="${e}"${r ? ` data-rar="${r}"` : ''}` : '',
     extra: (rot ? `<i class="ql-ef">${rot}</i>` : '') + (v ? `<b class="ql-pv">${v}</b>` : ''),
   };
 }
 
 function qlArcLegInner() {
+  if (_ql.fogoAte && _ql.fogoAte > Date.now()) {
+    return `<span class="arc-fogo"><b>FOGO</b> próxima verificação ×${QL_ARC_FOGO_MULT} · ${Math.ceil((_ql.fogoAte - Date.now()) / 1000)} s</span>`;
+  }
   const ids = new Set();
   _ql.ordem.forEach(d => { if (_ql.ef[d]) ids.add(_ql.ef[d]); });
   _ql.board.forEach(d => { if (d !== null && _ql.ef[d] === 'preso') ids.add('preso'); });
@@ -3617,7 +3812,7 @@ function qlArcLegInner() {
 
 function qlArcLegendaHtml() {
   if (_ql.modo !== 'arcade') return '';
-  return `<div class="arc-leg" id="qlLeg">${qlArcLegInner()}</div>`;
+  return `<div class="arc-leg" id="qlLeg" role="button" aria-label="Ver o álbum de dados" onclick="qlIr('album')">${qlArcLegInner()}</div>`;
 }
 
 function qlArcResolver() {
@@ -3643,12 +3838,15 @@ function qlArcResolver() {
   return out;
 }
 
-function qlArcPontuar(a) {
+function qlArcPontuar(a, melhor, fm) {
+  melhor = melhor || 0;
+  fm = fm || 1;
   const itens = [];
   const vanish = new Set();
   const mal = new Set();
   const tempoVisto = new Set();
   const bonusVisto = new Set();
+  const epicos = new Set();
   let tempo = 0;
   a.invalidas.forEach(c => { if (_ql.board[c] !== null) mal.add(_ql.board[c]); });
   a.palavras.forEach(p => {
@@ -3657,35 +3855,41 @@ function qlArcPontuar(a) {
     p.cells.forEach(c => {
       const d = _ql.board[c];
       const e = _ql.ef[d];
-      let v = e === 'coringa' ? 0 : (QL_ARC_VALOR[_ql.letras[d]] || 1);
-      if (e === 'x2') v *= 2;
+      const rr = qlArcRar(d);
+      let v = qlArcValor(d);
+      if (e === 'x2') v *= QL_ARC_VAL.x2[rr];
       soma += v;
-      if (e === 'p2') mult *= 2;
-      if (e === 'ouro') extra += 10;
-      if (e === 'tempo' && !tempoVisto.has(d)) { tempoVisto.add(d); tempo += QL_ARC_TEMPO_MS; }
+      if (e === 'p2') mult *= QL_ARC_VAL.p2[rr];
+      if (e === 'ouro') extra += QL_ARC_VAL.ouro[rr];
+      if (e === 'tempo' && !tempoVisto.has(d)) { tempoVisto.add(d); tempo += QL_ARC_VAL.tempo[rr] * 1000; }
       if (!mal.has(d)) {
         vanish.add(d);
+        if (e && rr === 2) epicos.add(d);
         if (!bonusVisto.has(d)) {
           bonusVisto.add(d);
-          if (e === 'pesado') extra += QL_ARC_PESADO_BONUS;
-          else if (e === 'fantasma') extra += QL_ARC_FANT_BONUS;
-          else if (e === 'preso') extra += QL_ARC_CLONE_BONUS;
+          if (e === 'pesado' || e === 'fantasma' || e === 'preso' || e === 'bomba') extra += QL_ARC_VAL[e][rr];
+          else if (e === 'eco') extra += Math.round(melhor * QL_ARC_VAL.eco[rr]);
         }
       }
     });
+    const ult = _ql.board[p.cells[p.cells.length - 1]];
+    if (_ql.ef[ult] === 'silaba' && QL_ARC_VERBOS.indexOf(_ql.letras[ult]) >= 0 && !mal.has(ult) && !bonusVisto.has('v' + ult)) {
+      bonusVisto.add('v' + ult);
+      extra += QL_ARC_VAL.silaba[qlArcRar(ult)];
+    }
     const len = p.texto.length;
     const bonus = len >= 8 ? 18 + (len - 7) * 6 : (QL_ARC_BONUS[len] || 0);
-    itens.push({ texto: p.texto, pts: Math.round(soma * mult) + bonus + extra, cells: p.cells, mult });
+    itens.push({ texto: p.texto, pts: Math.round((Math.round(soma * mult) + bonus + extra) * fm), cells: p.cells, mult });
   });
-  const combo = itens.length > 1 ? 5 * (itens.length - 1) : 0;
-  return { itens, vanish, tempo, combo, total: itens.reduce((x, i) => x + i.pts, 0) + combo };
+  const combo = itens.length > 1 ? Math.round(5 * (itens.length - 1) * fm) : 0;
+  return { itens, vanish, tempo, combo, epicos: epicos.size, total: itens.reduce((x, i) => x + i.pts, 0) + combo };
 }
 
-function qlArcPopup(el, txt) {
+function qlArcPopup(el, txt, cls) {
   if (!el) return;
   const r = el.getBoundingClientRect();
   const p = document.createElement('div');
-  p.className = 'arc-pop';
+  p.className = 'arc-pop' + (cls ? ' ' + cls : '');
   p.textContent = txt;
   p.style.left = Math.round(r.left + r.width / 2) + 'px';
   p.style.top = Math.round(r.top) + 'px';
@@ -3719,6 +3923,7 @@ function qlArcClonar(d) {
     const cel = c[Math.floor(Math.random() * c.length)];
     _ql.letras.push(letra);
     _ql.ef.push('preso');
+    _ql.rar.push(qlArcRar(d));
     const idx = _ql.letras.length - 1;
     b[cel] = idx;
     _ql.trava.add(idx);
@@ -3736,39 +3941,91 @@ function qlArcDisparos() {
     const e = _ql.ef[d];
     if (e === 'pesado' && !_ql.trava.has(d)) { _ql.trava.add(d); msg = 'Dado pesado: agora ele fica fixo na grade'; }
     if (e === 'fantasma' && !_ql.fant[d]) _ql.fant[d] = Date.now() + QL_ARC_FANT_MS;
+    if (e === 'bomba' && !_ql.bomba[d]) { _ql.bomba[d] = Date.now() + QL_ARC_BOMBA_MS; msg = `Bomba-relógio! ${QL_ARC_BOMBA_MS / 1000} s para usar`; }
     if (e === 'clone' && !_ql.clonado.has(d)) {
       _ql.clonado.add(d);
       if (qlArcClonar(d)) msg = `Clones presos! Use-os ou espere ${QL_ARC_CLONE_PALAVRAS} palavras`;
     }
   });
   Object.keys(_ql.fant).forEach(k => { if (_ql.board.indexOf(+k) < 0) delete _ql.fant[k]; });
+  Object.keys(_ql.bomba).forEach(k => { if (_ql.board.indexOf(+k) < 0) delete _ql.bomba[k]; });
   return msg;
 }
 
-function qlArcTick() {
-  if (_ql.modo !== 'arcade' || _ql.arcBusy || !_ql.fant) return;
+function qlArcContadores() {
   const agora = Date.now();
-  const venc = Object.keys(_ql.fant).filter(k => _ql.fant[k] <= agora).map(Number);
-  if (!venc.length) return;
-  const novos = [];
-  venc.forEach(d => {
-    delete _ql.fant[d];
-    const c = _ql.board.indexOf(d);
-    if (c < 0) return;
-    _ql.board[c] = null;
-    _ql.ordem = _ql.ordem.filter(x => x !== d);
-    if (_ql.sel && _ql.sel.tipo === 'tab' && _ql.sel.idx === c) _ql.sel = null;
-    const idx = qlArcAdicionar(1);
-    _ql.ordem.push(idx);
-    novos.push(idx);
+  ['fant', 'bomba'].forEach(t => {
+    Object.keys(_ql[t]).forEach(k => {
+      const c = _ql.board.indexOf(+k);
+      if (c < 0) return;
+      const el = document.querySelector('#qlBoard [data-cel="' + c + '"] .ql-ef');
+      if (el) el.textContent = Math.max(0, Math.ceil((_ql[t][k] - agora) / 1000)) + 's';
+    });
   });
-  if (!novos.length) return;
-  qlArcGarantir(novos);
-  _ql.novos = new Set(novos);
-  _ql.erros = [];
-  qlRenderArea();
-  qlAviso('O dado fantasma evaporou', 2400);
-  qlTom(220, 0.1, 0.2, 0);
+}
+
+function qlArcFogoUi() {
+  const on = !!_ql.fogoAte && _ql.fogoAte > Date.now();
+  const body = document.getElementById('qlBody');
+  if (body) body.classList.toggle('ql-fogo', on);
+  const lg = document.getElementById('qlLeg');
+  if (lg) lg.innerHTML = qlArcLegInner();
+}
+
+function qlArcExplosao() {
+  const box = document.querySelector('#qlOverlay .ql-box');
+  if (!box) return;
+  const c = qlArcCentro('.ql-board');
+  const el = document.createElement('div');
+  el.className = 'arc-fogo-fx';
+  ['#ff8a1f', '#ffd23f', '#ff4f8b', '#fff3d6'].forEach((cor, i) => {
+    const a = document.createElement('i');
+    a.style.cssText = `left:${Math.round(c.x)}px;top:${Math.round(c.y)}px;background:${cor};--d:${i}`;
+    el.appendChild(a);
+  });
+  box.appendChild(el);
+  setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 1200);
+}
+
+function qlArcTick() {
+  if (_ql.modo !== 'arcade' || _ql.arcBusy || !_ql.fant || !_ql.bomba) return;
+  const agora = Date.now();
+  const lista = [];
+  Object.keys(_ql.fant).forEach(k => { if (_ql.fant[k] <= agora) lista.push({ d: +k, t: 'fant' }); });
+  Object.keys(_ql.bomba).forEach(k => { if (_ql.bomba[k] <= agora) lista.push({ d: +k, t: 'bomba' }); });
+  if (lista.length) {
+    const novos = [];
+    let msg = '';
+    lista.forEach(it => {
+      delete _ql[it.t][it.d];
+      const c = _ql.board.indexOf(it.d);
+      if (c < 0) return;
+      _ql.board[c] = null;
+      _ql.ordem = _ql.ordem.filter(x => x !== it.d);
+      if (_ql.sel && _ql.sel.tipo === 'tab' && _ql.sel.idx === c) _ql.sel = null;
+      const idx = qlArcAdicionar(1);
+      _ql.ordem.push(idx);
+      novos.push(idx);
+      if (it.t === 'bomba') {
+        _ql.sessao.fimEm -= QL_ARC_BOMBA_PENAL;
+        msg = `A bomba estourou! −${QL_ARC_BOMBA_PENAL / 1000} s`;
+      } else if (!msg) msg = 'O dado fantasma evaporou';
+    });
+    if (novos.length) {
+      qlArcGarantir(novos);
+      _ql.novos = new Set(novos);
+      _ql.erros = [];
+      qlRenderArea();
+      qlAviso(msg, 2600);
+      qlTom(220, 0.1, 0.2, 0);
+      qlVibrar(18);
+    }
+  }
+  qlArcContadores();
+  if (_ql.fogoAte) {
+    if (_ql.fogoAte <= agora) _ql.fogoAte = 0;
+    qlArcFogoUi();
+  }
 }
 
 function qlArcVerificar() {
@@ -3793,8 +4050,12 @@ function qlArcVerificar() {
     qlAviso(`${nomes} não vale`, 3000);
     return;
   }
-  const r = qlArcPontuar(a);
+  const fogoOn = !!_ql.fogoAte && Date.now() <= _ql.fogoAte;
+  const r = qlArcPontuar(a, s.melhorPts, fogoOn ? QL_ARC_FOGO_MULT : 1);
+  const todos = _ql.ordem.length > 0 && _ql.ordem.every(d => r.vanish.has(d));
+  if (todos) r.total += QL_ARC_FOGO_BONUS;
   s.pontos += r.total;
+  s.epicos += r.epicos;
   r.itens.forEach(i => {
     s.palavras.push({ texto: i.texto, pts: i.pts });
     if (i.texto.length > s.maior.length) s.maior = i.texto;
@@ -3803,6 +4064,15 @@ function qlArcVerificar() {
   if (r.tempo) s.fimEm += r.tempo;
   const cor = Object.keys(resol).filter(k => r.vanish.has(+k)).map(k => resol[k]);
   let msg = `+${r.total} pts${r.combo ? ` (combo +${r.combo})` : ''}${r.tempo ? ` · +${r.tempo / 1000} s` : ''}${cor.length ? ` · coringa = ${cor.join(', ')}` : ''}`;
+  if (fogoOn) msg = `Fogo ×${QL_ARC_FOGO_MULT}! ${msg}`;
+  if (todos) {
+    s.fogos++;
+    msg = `PEGANDO FOGO! +${QL_ARC_FOGO_BONUS} · ${msg}`;
+    _ql.fogoAte = Date.now() + QL_ARC_FOGO_MS;
+    qlArcExplosao();
+    qlArcPopup(document.getElementById('qlBoard'), `FOGO! +${QL_ARC_FOGO_BONUS}`, 'fogo');
+    qlVibrar([30, 40, 30, 40, 60]);
+  } else if (fogoOn) _ql.fogoAte = 0;
   if (ruins.length) { s.erros++; msg += ` · ${nomes} não vale`; }
   const clonesUsados = [...r.vanish].filter(d => _ql.clone.ids.has(d));
   const sair = new Set(r.vanish);
@@ -3829,6 +4099,7 @@ function qlArcVerificar() {
     _ql.trava.delete(d);
     _ql.clone.ids.delete(d);
     delete _ql.fant[d];
+    delete _ql.bomba[d];
   });
   Object.keys(resol).forEach(k => { if (!sair.has(+k)) _ql.letras[+k] = '?'; });
   const repor = [...r.vanish].filter(d => clonesUsados.indexOf(d) < 0);
@@ -3916,6 +4187,13 @@ function qlArcTransicao(origem, acao, destino) {
 
 function qlJogarArcade() {
   qlArcTransicao(qlArcCentro('.ql-arc-card'), () => qlComecar('arcade'), () => qlArcCentro('.ql-board'));
+}
+
+function qlArcDica() {
+  let visto = false;
+  try { visto = !!localStorage.getItem('qlAlbumDica'); localStorage.setItem('qlAlbumDica', '1'); } catch (e) {}
+  if (visto) return;
+  setTimeout(() => { if (_ql.modo === 'arcade' && _ql.tela === 'jogo') qlAviso('Toque na legenda ou no ? para ver o que cada dado faz', 5200); }, 900);
 }
 
 window.abrirQLess = qlAbrir;
