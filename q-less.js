@@ -763,17 +763,17 @@ html[data-qlskin="fliper"] .ql-slot.cheio::before,.ql-sk[data-skin="fliper"] .ql
 @keyframes dzZz{0%{transform:translate(-10px,16px);opacity:0}30%{opacity:1}100%{transform:translate(10px,-20px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.daz *{animation:none!important}.daz .conf,.daz .zz,.daz .gota{opacity:1!important}}
 .ql-mesa{position:relative;isolation:isolate}
-.ql-body.ql-arc.ql-jogo .ql-mesa{--dh:clamp(84px,13vh,118px);padding-top:calc(var(--dh) * .55);align-items:flex-end}
-.daz-w{position:absolute;z-index:-1;height:var(--dh);width:calc(var(--dh) * .7579);top:calc(100cqh - min(100cqw,100cqh) - var(--dh) * .108);pointer-events:none}
+.ql-body.ql-arc.ql-jogo .ql-mesa{--dh:clamp(84px,13vh,118px);--pt:calc(var(--dh) * .3);padding-top:var(--pt);align-items:center}
+.daz-w{position:absolute;z-index:-1;height:var(--dh);width:calc(var(--dh) * .7579);top:calc(var(--pt) + (100cqh - min(100cqw,100cqh)) / 2 - var(--dh) * .66);pointer-events:none}
 .daz-w.e{left:calc(50cqw - min(100cqw,100cqh) / 2 + 8px - var(--dh) * .024)}
 .daz-w.d{left:calc(50cqw + min(100cqw,100cqh) / 2 - 8px - var(--dh) * .534)}
 .daz-w svg{display:block;width:100%;height:100%;overflow:visible}
 .daz-w.entra{animation:dzEntra .32s ease-out}
 @keyframes dzEntra{from{opacity:0;transform:translateY(22%)}to{opacity:1;transform:none}}
-@media (max-height:560px){.daz-w{display:none}.ql-body.ql-arc.ql-jogo .ql-mesa{padding-top:0;align-items:center}}
-.arc-res-topo{display:flex;align-items:center;justify-content:center;gap:6px}
-.daz-res{flex:none;width:clamp(60px,21vw,92px)}
-.daz-res svg{display:block;width:100%;height:auto;overflow:visible}
+@media (max-height:560px){.daz-w{display:none}.ql-body.ql-arc.ql-jogo .ql-mesa{padding-top:0}}
+.daz-fim{flex:1 1 0;min-height:0;position:relative}
+.daz-res{position:absolute;left:0;right:0;top:10px;bottom:10px;display:flex;justify-content:center;align-items:center}
+.daz-res svg{display:block;height:100%;max-height:340px;width:auto;max-width:100%;overflow:visible}
 .arc-res-txt{min-width:0}
 .ql-body.ql-arc .al-wrap{display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
 .al-h{font:900 15px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;color:#ffd23f;text-shadow:2px 2px 0 #1b1033,-1px -1px 0 #1b1033,1px -1px 0 #1b1033,-1px 1px 0 #1b1033;letter-spacing:.04em;margin-top:6px}
@@ -2909,7 +2909,6 @@ function qlResumoHtml() {
     return `
     <div class="ql-res">
       <div class="arc-res-topo">
-        <div class="daz-res" aria-hidden="true">${window.qlDazSvg ? window.qlDazSvg(qlDazPoseResumo(s)) : ''}</div>
         <div class="arc-res-txt">
           <div class="ql-fim-titulo" style="font-size:17px">${s.motivo === 'tempo' ? 'Tempo esgotado!' : 'Partida encerrada'}</div>
           <div class="ql-res-grande">${s.pontos}</div>
@@ -2921,6 +2920,7 @@ function qlResumoHtml() {
       ${bd ? `<div class="ql-novas">${bd}</div>` : ''}
       <div class="ql-p" style="margin-top:8px">Seu recorde: <b>${rec.arcade}</b> pts</div>
     </div>
+    <div class="daz-fim"><div class="daz-res" aria-hidden="true">${window.qlDazSvg ? window.qlDazSvg(qlDazPoseResumo(s)) : ''}</div></div>
     <div class="ql-acoes ql-res-acoes">
       <button class="ql-btn cheia" onclick="qlRepetir()">${qlIcon('girar', 14)} Jogar de novo</button>
       <button class="ql-btn sec" onclick="qlCompartilharTexto()">${qlIcon('camera', 14)} Compartilhar</button>
