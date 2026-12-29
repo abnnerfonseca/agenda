@@ -764,16 +764,30 @@ html[data-qlskin="fliper"] .ql-slot.cheio::before,.ql-sk[data-skin="fliper"] .ql
 @media (prefers-reduced-motion:reduce){.daz *{animation:none!important}.daz .conf,.daz .zz,.daz .gota{opacity:1!important}}
 .ql-mesa{position:relative;isolation:isolate}
 .ql-body.ql-arc.ql-jogo .ql-mesa{--dh:clamp(84px,13vh,118px);--pt:calc(var(--dh) * .3);padding-top:var(--pt);align-items:center}
-.daz-w{position:absolute;z-index:-1;height:var(--dh);width:calc(var(--dh) * .7579);top:calc(var(--pt) + (100cqh - min(100cqw,100cqh)) / 2 - var(--dh) * .66);pointer-events:none}
-.daz-w.e{left:calc(50cqw - min(100cqw,100cqh) / 2 + 8px - var(--dh) * .024)}
-.daz-w.d{left:calc(50cqw + min(100cqw,100cqh) / 2 - 8px - var(--dh) * .534)}
-.daz-w svg{display:block;width:100%;height:100%;overflow:visible}
-.daz-w.entra{animation:dzEntra .32s ease-out}
-@keyframes dzEntra{from{opacity:0;transform:translateY(22%)}to{opacity:1;transform:none}}
+.daz-w{position:absolute;z-index:-1;height:var(--dh);width:calc(var(--dh) * .7579);top:calc(var(--pt) + (100cqh - min(100cqw,100cqh)) / 2 - var(--dh) * .66);left:-999px;pointer-events:none}
+.daz-w svg,.daz-pal svg{display:block;width:100%;height:100%;overflow:visible}
+.daz-pal{position:absolute;top:10px;left:-999px;pointer-events:none}
+.daz-w.vira svg,.daz-pal.vira svg{animation:dzVira .42s ease-in-out}
+@keyframes dzVira{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.06)}}
+.daz-w.sobe svg,.daz-pal.sobe svg{animation:dzSobe .5s cubic-bezier(.3,1.4,.5,1)}
+@keyframes dzSobe{from{transform:translateY(75%)}to{transform:none}}
+.daz.anda .tudo{animation:dzAnda .46s ease-in-out infinite;transform-origin:392px 925px}
+@keyframes dzAnda{0%,100%{transform:rotate(-3.5deg) translateY(0)}25%{transform:rotate(0) translateY(-16px)}50%{transform:rotate(3.5deg) translateY(0)}75%{transform:rotate(0) translateY(-16px)}}
+.daz.anda .dado{animation:dzBal .46s ease-in-out infinite alternate}
+@media (prefers-reduced-motion:reduce){.daz-w,.daz-pal{transition:none!important}}
+.arc-esg{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(27,16,51,.38);animation:esgFundo .25s ease-out;-webkit-tap-highlight-color:transparent}
+@keyframes esgFundo{from{opacity:0}to{opacity:1}}
+.arc-esg-t{display:flex;flex-direction:column;align-items:center;gap:2px;transform:rotate(-6deg);font-family:'Arial Rounded MT Bold','Trebuchet MS',var(--sans),sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;text-align:center;-webkit-text-stroke:9px #1b1033;paint-order:stroke fill;animation:esgPop .6s cubic-bezier(.3,1.5,.5,1) both}
+.arc-esg-t span{display:block;text-shadow:5px 6px 0 #1b1033;white-space:nowrap}
+.arc-esg-t .l1{font-size:min(19vw,92px);color:#ffd23f}
+.arc-esg-t .l2{font-size:min(12.6vw,62px);color:#ff4f8b}
+.arc-esg-t .l3{font-size:13px;letter-spacing:.06em;color:#fff3d6;-webkit-text-stroke:4px #1b1033;text-shadow:none;margin-top:12px;animation:esgPisca 1s ease-in-out infinite alternate}
+@keyframes esgPop{0%{transform:rotate(-6deg) scale(3.2);opacity:0}60%{opacity:1}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+@keyframes esgPisca{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.arc-esg-t,.arc-esg-t .l3{animation:none}}
+.ql-body.ql-arc .arc-pre-t{font-size:clamp(36px,12vw,56px);font-weight:900;line-height:1;text-transform:uppercase;color:var(--a-pink);text-shadow:3px 3px 0 var(--a-ink)}
 @media (max-height:560px){.daz-w{display:none}.ql-body.ql-arc.ql-jogo .ql-mesa{padding-top:0}}
-.daz-fim{flex:1 1 0;min-height:0;position:relative}
-.daz-res{position:absolute;left:0;right:0;top:10px;bottom:10px;display:flex;justify-content:center;align-items:center}
-.daz-res svg{display:block;height:100%;max-height:340px;width:auto;max-width:100%;overflow:visible}
+.daz-fim{flex:1 1 0;min-height:0;position:relative;overflow-x:clip;overflow-y:visible}
 .arc-res-txt{min-width:0}
 .ql-body.ql-arc .al-wrap{display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
 .al-h{font:900 15px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;color:#ffd23f;text-shadow:2px 2px 0 #1b1033,-1px -1px 0 #1b1033,1px -1px 0 #1b1033,-1px 1px 0 #1b1033;letter-spacing:.04em;margin-top:6px}
@@ -934,7 +948,7 @@ function qlRender() {
   if (!body) return;
   if (_ql.timers.contagem) { clearInterval(_ql.timers.contagem); _ql.timers.contagem = null; }
   qlPararRolagem();
-  const arc = (_ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo')) || _ql.tela === 'album';
+  const arc = (_ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo' || _ql.tela === 'arcpre')) || _ql.tela === 'album';
   body.className = 'ql-body' + (_ql.tela === 'jogo' && _ql.letras ? ' ql-jogo' : '') + (_ql.tela === 'inicio' ? ' ql-inicio' : '') + (arc ? ' ql-arc' : '') + (arc && _ql.fogoAte > Date.now() ? ' ql-fogo' : '');
   const raiz = document.documentElement;
   if (arc) raiz.setAttribute('data-qlskin', 'arcade');
@@ -950,11 +964,15 @@ function qlRender() {
   else if (t === 'mapa') body.innerHTML = qlMapaHtml();
   else if (t === 'modos') body.innerHTML = qlModosHtml();
   else if (t === 'resumo') body.innerHTML = qlResumoHtml();
+  else if (t === 'arcpre') body.innerHTML = qlArcPreHtml();
   else {
     body.innerHTML = qlJogoHtml();
     if ((_ql.status === 'venceu' || _ql.status === 'desistiu') && _ql.modo === 'dia') qlIniciarContagem();
   }
   body.scrollTop = 0;
+  qlPalcoParar();
+  if (_ql.modo === 'arcade' && (t === 'resumo' || t === 'arcpre')) qlPalcoIniciar(t);
+  if (_ql.modo === 'arcade' && t === 'jogo') qlDazAtualizar();
   qlAjustarRelogio();
 }
 
@@ -1048,6 +1066,7 @@ function qlRenderArea() {
   const el = document.getElementById('qlArea');
   if (el) {
     el.innerHTML = qlAreaHtml();
+    if (_ql.modo === 'arcade') qlDazAtualizar();
     const lg = document.getElementById('qlLeg');
     if (lg) lg.innerHTML = qlArcLegInner();
   } else qlRender();
@@ -1868,7 +1887,7 @@ function qlChecarVitoria() {
 
 function qlIr(tela) {
   if (_ql.tela === 'jogo' && tela !== 'jogo') qlPausar();
-  if (['inicio', 'jogo', 'resumo'].includes(_ql.tela)) _ql.anterior = _ql.tela;
+  if (['inicio', 'jogo', 'resumo', 'arcpre'].includes(_ql.tela)) _ql.anterior = _ql.tela;
   _ql.tela = tela;
   if (tela === 'jogo') qlRetomar();
   qlRender();
@@ -2060,7 +2079,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.7';
+const QL_VERSAO = '2.8';
 
 let _qlAudio = null;
 
@@ -2694,7 +2713,7 @@ function qlNovaGrade(letras, opts) {
   _ql.palVistas = new Set();
   _ql.novos = null;
   _ql.arcBusy = false;
-  _ql.tela = 'jogo';
+  _ql.tela = opts.pre ? 'arcpre' : 'jogo';
   const salvo = opts.salvo;
   if (salvo) {
     _ql.board = salvo.board;
@@ -2706,7 +2725,7 @@ function qlNovaGrade(letras, opts) {
   }
   if (opts.tutorial) { _ql.board = opts.tutorial.board.slice(); _ql.tut.snap = _ql.board.slice(); }
   qlRender();
-  qlTentarRolar();
+  if (!opts.pre) qlTentarRolar();
 }
 
 async function qlComecar(modo, opts) {
@@ -2765,8 +2784,8 @@ async function qlComecar(modo, opts) {
     _ql.regra = 'nenhuma';
     _ql.sessao = { tipo: 'arcade', tempos: [], fimEm: 0, fim: false, pontos: 0, total: 0, novos: [], conq: [], palavras: [], verifs: 0, erros: 0, maior: '', melhorPts: 0, melhorTxt: '', motivo: '', fogos: 0, epicos: 0 };
     qlDazIniciar();
-    qlNovaGrade(g.letras, { semRolagem: true });
-    qlArcDica();
+    qlNovaGrade(g.letras, { semRolagem: true, pre: !opts.semPre });
+    if (opts.semPre) qlArcDica();
     return;
   }
   _ql.sessao = { tipo: modo, tempos: [], fimEm: 0, fim: false, usados: [], pontos: 0, total: 0, novos: [], conq: [] };
@@ -2778,7 +2797,7 @@ function qlJogarRelogio() { qlComecar('relogio'); }
 function qlJogarMaratona() { qlComecar('maratona'); }
 function qlRepetir() {
   const u = _ql.ultimo;
-  if (u) qlComecar(u[0], u[1]); else qlInicio();
+  if (u) qlComecar(u[0], u[0] === 'arcade' ? Object.assign({}, u[1], { semPre: true }) : u[1]); else qlInicio();
 }
 
 function qlProximaGrade() {
@@ -2794,6 +2813,7 @@ function qlProximaGrade() {
 function qlFimSessao(motivo) {
   const s = _ql.sessao;
   if (!s || s.fim) return;
+  if (motivo === 'tempo' && s.tipo === 'arcade' && !s.esg && _ql.tela === 'jogo' && document.getElementById('qlBody')) { qlArcTempoEsgotado(); return; }
   s.fim = true;
   if (_ql.timers.relogio) { clearInterval(_ql.timers.relogio); _ql.timers.relogio = null; }
   if (_ql.timers.avanco) { clearTimeout(_ql.timers.avanco); _ql.timers.avanco = null; }
@@ -2856,8 +2876,8 @@ function qlInicio() {
   if (s && !s.fim && _ql.tela === 'jogo' && !(s.tipo === 'arcade' && !s.fimEm)) {
     if (!window.confirm('Sair agora? O progresso desta rodada será perdido.')) return;
   }
-  if (_ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo')) {
-    qlArcTransicao(qlArcCentro('.ql-board'), () => qlInicioAgora(), () => qlArcCentro('.ql-arc-card'));
+  if (_ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo' || _ql.tela === 'arcpre')) {
+    qlArcTransicao(qlArcCentro('.ql-board,.daz-fim'), () => qlInicioAgora(), () => qlArcCentro('.ql-arc-card'));
     return;
   }
   qlInicioAgora();
@@ -2920,7 +2940,7 @@ function qlResumoHtml() {
       ${bd ? `<div class="ql-novas">${bd}</div>` : ''}
       <div class="ql-p" style="margin-top:8px">Seu recorde: <b>${rec.arcade}</b> pts</div>
     </div>
-    <div class="daz-fim"><div class="daz-res" aria-hidden="true">${window.qlDazSvg ? window.qlDazSvg(qlDazPoseResumo(s)) : ''}</div></div>
+    <div class="daz-fim"><div class="daz-pal" id="qlPal" aria-hidden="true"></div></div>
     <div class="ql-acoes ql-res-acoes">
       <button class="ql-btn cheia" onclick="qlRepetir()">${qlIcon('girar', 14)} Jogar de novo</button>
       <button class="ql-btn sec" onclick="qlCompartilharTexto()">${qlIcon('camera', 14)} Compartilhar</button>
@@ -3817,7 +3837,9 @@ function qlAlbumHtml() {
       '<g transform="translate(164 -411) translate(0 777) scale(1 -1) translate(0 -777)">' + esc(SOCK_D, id) + '</g></g>';
     return '<g>' + PERNA_E + '</g>' + esc(SOCK_E, id) + raised;
   }
-  window.qlDazSvg = function (pose) {
+  var DGLIFO = '<g fill="none" stroke="' + INK + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(540 277) matrix(1 -0.3 0 1 0 0) scale(-1 1)"><path d="M-15 -47 C-16 -16 -14 20 -15 48"/><path d="M-13 -48 C26 -52 40 -22 39 2 C38 30 24 50 -13 47"/></g>';
+  window.qlDazSvg = function (pose, opt) {
+    var esq = !!(opt && opt.dir === 'e');
     var p = POSES[pose] || POSES.parado, id = ++N;
     var mouth = boca(p.m).replace('@@BOCA@@', '<g clip-path="url(#c' + id + '-boca)"><rect x="280" y="310" width="140" height="75" fill="#4A2A35"/><ellipse cx="362" cy="368" rx="34" ry="15" fill="#FF8599"/></g>');
     var fx = '';
@@ -3831,14 +3853,14 @@ function qlAlbumHtml() {
     var b = p.b;
     var rosto = olho(0, p.o) + olho(1, p.o) + sobr(0, b[0] + b[1] * 0, b[1]) + sobr(1, b[0], -(b[2] ? b[2] : 0) * (p.b[1] ? -1 : 1));
     rosto = olho(0, p.o) + olho(1, p.o) + sobr(0, b[0], b[1]) + sobr(1, b[0], b[2]);
-    return '<svg viewBox="110 0 720 950" role="img" aria-label="Daz" class="daz ' + p.cls + '"><defs>' + esc(DEFS, id) + '</defs>' +
+    return '<svg viewBox="110 0 720 950" role="img" aria-label="Daz" class="daz ' + p.cls + (opt && opt.anda ? ' anda' : '') + '"><defs>' + esc(DEFS, id) + '</defs>' + (esq ? '<g transform="translate(784 0) scale(-1 1)">' : '') +
       '<ellipse cx="392" cy="924" rx="250" ry="14" fill="#9B9588" opacity=".25"/>' +
       '<g class="tudo">' + pernas(p, id) +
       '<g transform="rotate(' + (p.tilt || 0) + ' 392 432)"><g class="dado" style="transform-origin:392px 432px">' +
       '<g clip-path="url(#c' + id + '-dado)"><rect x="215" y="112" width="390" height="330" fill="#F7F1E2"/><polygon points="222,176 355,116 584,126 492,184" fill="#FCF9F2"/><polygon points="488,180 598,146 598,386 488,434" fill="#EDE4CE"/></g>' +
       mouth + rosto +
-      '<g clip-path="url(#c' + id + '-corte)" fill="' + INK + '">' + FRAME.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g>' +
-      fx + '</g></g>' + top + '</g></svg>';
+      '<g clip-path="url(#c' + id + '-corte)" fill="' + INK + '">' + FRAME.map(function (d, i) { return esq && i === 1 ? '' : '<path d="' + d + '"/>'; }).join('') + (esq ? DGLIFO : '') + '</g>' +
+      fx + '</g></g>' + top + '</g>' + (esq ? '</g>' : '') + '</svg>';
   };
 })();
 const QL_ANEIS = ['#1b1033', '#2b1b6e', '#6a4cff', '#ff4f8b', '#ff8a1f', '#ffd23f', '#fff3d6'];
@@ -4186,13 +4208,109 @@ function qlArcUrgencia() {
   }
 }
 
+function qlAtorNovo(poseAnda) {
+  return { el: null, vis: false, pose: 'parado', poseAnda: poseAnda || 'parado', dir: 'd', anda: false, oc: false, virando: false, x: -999, x1: -999, t0: 0, dur: 0, tm: null };
+}
+
+function qlAtorPos(a) {
+  const f = a.dur > 0 ? Math.min(1, (Date.now() - a.t0) / a.dur) : 1;
+  return a.x + (a.x1 - a.x) * f;
+}
+
+function qlAtorLivre(a) {
+  return !a.oc && !a.virando;
+}
+
+function qlAtorDesenhar(a) {
+  if (a.el) a.el.innerHTML = a.vis && window.qlDazSvg ? window.qlDazSvg(a.pose, { dir: a.dir, anda: a.anda }) : '';
+}
+
+function qlAtorAnexar(a, el) {
+  a.el = el;
+  if (!el) return;
+  qlAtorDesenhar(a);
+  const f = a.dur > 0 ? Math.min(1, (Date.now() - a.t0) / a.dur) : 1;
+  el.style.transition = 'none';
+  el.style.left = (a.x + (a.x1 - a.x) * f) + 'px';
+  if (f < 1) {
+    void el.offsetWidth;
+    el.style.transition = 'left ' + ((a.dur * (1 - f)) / 1000) + 's linear';
+    el.style.left = a.x1 + 'px';
+  }
+}
+
+function qlAtorPosicionar(a, x) {
+  clearTimeout(a.tm);
+  a.x = x; a.x1 = x; a.dur = 0; a.anda = false; a.oc = false;
+  if (a.el) { a.el.style.transition = 'none'; a.el.style.left = x + 'px'; }
+}
+
+function qlAtorParar(a) {
+  const x = qlAtorPos(a);
+  qlAtorPosicionar(a, x);
+  qlAtorDesenhar(a);
+}
+
+function qlAtorIr(a, x1, vel, cb) {
+  const x = qlAtorPos(a);
+  const dur = Math.max(250, Math.abs(x1 - x) / vel * 1000);
+  clearTimeout(a.tm);
+  a.x = x; a.x1 = x1; a.t0 = Date.now(); a.dur = dur; a.anda = true; a.oc = true;
+  a.pose = a.poseAnda;
+  qlAtorDesenhar(a);
+  if (a.el) {
+    a.el.style.transition = 'none';
+    a.el.style.left = x + 'px';
+    void a.el.offsetWidth;
+    a.el.style.transition = 'left ' + (dur / 1000) + 's linear';
+    a.el.style.left = x1 + 'px';
+  }
+  a.tm = setTimeout(() => {
+    a.x = x1; a.dur = 0; a.anda = false; a.oc = false;
+    a.pose = 'parado';
+    qlAtorDesenhar(a);
+    if (cb) cb();
+  }, dur);
+}
+
+function qlAtorVirar(a, nd, cb) {
+  if (!a.el || !a.vis) { a.dir = nd; if (cb) cb(); return; }
+  a.virando = true;
+  a.el.classList.remove('vira');
+  void a.el.offsetWidth;
+  a.el.classList.add('vira');
+  setTimeout(() => { a.dir = nd; qlAtorDesenhar(a); }, 210);
+  setTimeout(() => {
+    a.virando = false;
+    if (a.el) a.el.classList.remove('vira');
+    if (cb) cb();
+  }, 430);
+}
+
+function qlAtorAnda(a, x1, vel, cb) {
+  const x = qlAtorPos(a);
+  const nd = x1 >= x ? 'd' : 'e';
+  a.oc = true;
+  const ir = () => qlAtorIr(a, x1, vel, cb);
+  if (nd !== a.dir && Math.abs(x1 - x) > 4) qlAtorVirar(a, nd, ir); else ir();
+}
+
+function qlAtorSobe(a) {
+  if (!a.el) return;
+  a.el.classList.remove('sobe');
+  void a.el.offsetWidth;
+  a.el.classList.add('sobe');
+  setTimeout(() => { if (a.el) a.el.classList.remove('sobe'); }, 560);
+}
+
 function qlDazIniciar() {
   if (_ql.daz && _ql.daz.int) clearInterval(_ql.daz.int);
-  _ql.daz = { lado: 'e', pose: 'acenando', ate: Date.now() + 2600, atual: '', ladoAtual: 'e', ult: Date.now(), int: null };
+  const agora = Date.now();
+  _ql.daz = { a: qlAtorNovo(), pose: '', ate: 0, ult: agora, visAte: 0, prox: agora + 14000 + Math.random() * 8000, passeio: 0, pensou: false, saindo: false, int: null };
   _ql.daz.int = setInterval(() => {
     if (_ql.modo !== 'arcade' || !_ql.sessao) { clearInterval(_ql.daz && _ql.daz.int); return; }
     qlDazAtualizar();
-  }, 700);
+  }, 400);
 }
 
 function qlDazBase() {
@@ -4211,33 +4329,252 @@ function qlDazPoseAtual() {
 
 function qlDazHtml() {
   if (_ql.modo !== 'arcade' || _ql.tela !== 'jogo' || !_ql.daz || !window.qlDazSvg) return '';
-  const p = qlDazPoseAtual();
-  _ql.daz.atual = p;
-  _ql.daz.ladoAtual = _ql.daz.lado;
-  return `<div class="daz-w ${_ql.daz.lado}" id="qlDaz" aria-hidden="true">${window.qlDazSvg(p)}</div>`;
+  return '<div class="daz-w" id="qlDaz" aria-hidden="true"></div>';
+}
+
+function qlDazGeom() {
+  const el = document.getElementById('qlDaz');
+  const bd = document.getElementById('qlBoard');
+  if (!el || !bd || !el.parentNode) return null;
+  const mr = el.parentNode.getBoundingClientRect();
+  const br = bd.getBoundingClientRect();
+  const h = el.offsetHeight;
+  const w = h * 0.7579;
+  if (!h) return null;
+  return { el, W: mr.width, w, h, min: br.left - mr.left - w * 0.12, max: br.right - mr.left - w * 0.88, out0: -w - 6, out1: mr.width + 6 };
+}
+
+function qlDazSpot(g, longe) {
+  const a = _ql.daz.a;
+  const cur = a.vis ? qlAtorPos(a) : (g.min + g.max) / 2;
+  let x = g.min;
+  for (let i = 0; i < 8; i++) {
+    x = g.min + Math.random() * Math.max(0, g.max - g.min);
+    if (!longe || Math.abs(x - cur) > (g.max - g.min) * 0.3) break;
+  }
+  return x;
+}
+
+function qlDazMostrar(ms, g) {
+  const d = _ql.daz, a = d.a;
+  d.visAte = Math.max(d.visAte, Date.now() + ms);
+  if (a.vis) return;
+  g = g || qlDazGeom();
+  if (!g) return;
+  if (a.el !== g.el) qlAtorAnexar(a, g.el);
+  a.vis = true;
+  d.saindo = false;
+  a.dir = Math.random() < 0.5 ? 'd' : 'e';
+  a.pose = 'parado';
+  qlAtorPosicionar(a, qlDazSpot(g, false));
+  qlAtorDesenhar(a);
+  qlAtorSobe(a);
+  d.passeio = Date.now() + ms + 2500;
+}
+
+function qlDazCameo(g) {
+  const d = _ql.daz, a = d.a;
+  if (a.el !== g.el) qlAtorAnexar(a, g.el);
+  const e = Math.random() < 0.5;
+  a.vis = true;
+  d.saindo = false;
+  d.visAte = Date.now() + 11000;
+  a.dir = e ? 'd' : 'e';
+  a.pose = 'parado';
+  qlAtorPosicionar(a, e ? g.out0 : g.out1);
+  qlAtorDesenhar(a);
+  qlAtorAnda(a, qlDazSpot(g, true), g.w * 1.1, () => {
+    d.pose = 'acenando';
+    d.ate = Date.now() + 2200;
+    d.passeio = Date.now() + 3600;
+    qlDazAtualizar();
+  });
+}
+
+function qlDazSair(g) {
+  const d = _ql.daz, a = d.a;
+  d.saindo = true;
+  const dest = qlAtorPos(a) < g.W / 2 ? g.out0 : g.out1;
+  qlAtorAnda(a, dest, g.w * 1.2, () => {
+    a.vis = false;
+    d.saindo = false;
+    qlAtorDesenhar(a);
+    d.prox = Math.max(d.prox, Date.now() + 18000);
+  });
+}
+
+function qlDazPasseio(g) {
+  const d = _ql.daz, a = d.a;
+  qlAtorAnda(a, qlDazSpot(g, true), g.w * 0.9, () => {
+    d.passeio = Date.now() + 2500 + Math.random() * 3000;
+    qlDazAtualizar();
+  });
+}
+
+function qlDazFreia(g) {
+  const d = _ql.daz, a = d.a;
+  qlAtorParar(a);
+  d.saindo = false;
+  const x = a.x;
+  if (x < g.min - 1 || x > g.max + 1) {
+    qlAtorAnda(a, Math.min(Math.max(x, g.min), g.max), g.w * 1.8, () => { qlDazAtualizar(); });
+  }
 }
 
 function qlDazAtualizar() {
-  const el = document.getElementById('qlDaz');
   const d = _ql.daz;
-  if (!el || !d) return;
-  const p = qlDazPoseAtual();
-  const mudouLado = d.lado !== d.ladoAtual;
-  if (p === d.atual && !mudouLado) return;
-  d.atual = p;
-  d.ladoAtual = d.lado;
-  el.className = 'daz-w ' + d.lado + (mudouLado ? ' entra' : '');
-  el.innerHTML = window.qlDazSvg(p);
+  if (!d || _ql.tela !== 'jogo') return;
+  const g = qlDazGeom();
+  if (!g) return;
+  const a = d.a;
+  if (a.el !== g.el) qlAtorAnexar(a, g.el);
+  const s = _ql.sessao;
+  if (!s || s.esg || s.fim || _ql.status !== 'jogando') return;
+  const agora = Date.now();
+  const rel = qlRestanteMs();
+  const fogo = _ql.fogoAte > agora;
+  const susto = rel !== null && s.fimEm && rel > 0 && rel <= 10000;
+  if (!d.pensou && agora - d.ult > 15000) { d.pensou = true; qlDazMostrar(6500, g); }
+  if (!a.vis && s.fimEm && rel > 14000 && agora > d.prox) {
+    d.prox = agora + 28000 + Math.random() * 17000;
+    qlDazCameo(g);
+  }
+  if (!a.vis && (fogo || susto)) qlDazMostrar(1500, g);
+  const precisa = agora < d.visAte || fogo || susto;
+  if (a.vis && qlAtorLivre(a) && !d.saindo && !precisa) { qlDazSair(g); return; }
+  if (a.vis && qlAtorLivre(a) && !d.saindo && !fogo && !susto && d.ate <= agora && agora > d.passeio) { qlDazPasseio(g); return; }
+  if (!a.vis) return;
+  let p = d.ate > agora ? d.pose : qlDazBase();
+  if (a.anda) p = a.poseAnda;
+  if (p !== a.pose) { a.pose = p; qlAtorDesenhar(a); }
 }
 
 function qlDazReagir(pose, ms, trocar) {
   const d = _ql.daz;
   if (!d) return;
+  const agora = Date.now();
   d.pose = pose;
-  d.ate = Date.now() + ms;
-  d.ult = Date.now();
-  if (trocar) d.lado = d.lado === 'e' ? 'd' : 'e';
-  qlDazAtualizar();
+  d.ate = agora + ms;
+  d.ult = agora;
+  d.pensou = false;
+  d.passeio = agora + ms + 2500;
+  const g = qlDazGeom();
+  if (!g) return;
+  const a = d.a;
+  if (a.el !== g.el) qlAtorAnexar(a, g.el);
+  qlDazMostrar(ms + 5500, g);
+  if (a.vis && (a.anda || d.saindo || a.oc)) qlDazFreia(g);
+  if (trocar && a.vis && !a.virando) qlAtorVirar(a, a.dir === 'd' ? 'e' : 'd', null);
+  a.pose = qlDazPoseAtual();
+  qlAtorDesenhar(a);
+}
+
+function qlPalcoParar() {
+  const p = _ql.pal;
+  if (!p) return;
+  p.vivo = false;
+  clearTimeout(p.tm);
+  clearTimeout(p.a.tm);
+  _ql.pal = null;
+}
+
+function qlPalcoIniciar(tipo) {
+  qlPalcoParar();
+  const el = document.getElementById('qlPal');
+  const st = el && el.parentNode;
+  if (!el || !st || !window.qlDazSvg) return;
+  const h = Math.max(120, Math.min(st.clientHeight - 20, 340));
+  const w = h * 0.7579;
+  el.style.height = h + 'px';
+  el.style.width = w + 'px';
+  const W = st.clientWidth;
+  const g = { W, w, min: 4, max: Math.max(4, W - w - 4), out0: -w - 8, out1: W + 8 };
+  const a = qlAtorNovo('sorrindo');
+  const pal = { a, vivo: true, tm: null, lado: true };
+  _ql.pal = pal;
+  a.el = el;
+  a.vis = true;
+  const vivo = () => pal.vivo && a.el && a.el.isConnected;
+  const espera = (ms, fn) => { clearTimeout(pal.tm); pal.tm = setTimeout(() => { if (vivo()) fn(); }, ms); };
+  if (tipo === 'arcpre') {
+    a.pose = 'acenando';
+    qlAtorPosicionar(a, (W - w) / 2);
+    qlAtorDesenhar(a);
+    qlAtorSobe(a);
+    const ciclo = () => {
+      const alvo = pal.lado ? g.max : g.min;
+      pal.lado = !pal.lado;
+      qlAtorAnda(a, alvo, w * 0.95, () => {
+        if (!vivo()) return;
+        a.pose = Math.random() < 0.5 ? 'acenando' : 'sorrindo';
+        qlAtorDesenhar(a);
+        espera(1700, () => { a.pose = 'parado'; qlAtorDesenhar(a); ciclo(); });
+      });
+    };
+    espera(1900, ciclo);
+    return;
+  }
+  const pose = qlDazPoseResumo(_ql.sessao || {});
+  const centro = (W - w) / 2;
+  const entrar = () => {
+    const e = Math.random() < 0.5;
+    a.vis = true;
+    a.dir = e ? 'd' : 'e';
+    a.pose = 'parado';
+    qlAtorPosicionar(a, e ? g.out0 : g.out1);
+    qlAtorDesenhar(a);
+    qlAtorAnda(a, centro + (Math.random() - 0.5) * w * 0.8, w * 1.1, () => {
+      if (!vivo()) return;
+      a.pose = pose;
+      qlAtorDesenhar(a);
+      espera(4500, sair);
+    });
+  };
+  const sair = () => {
+    a.pose = 'parado';
+    qlAtorDesenhar(a);
+    const dest = qlAtorPos(a) < W / 2 ? g.out0 : g.out1;
+    qlAtorAnda(a, dest, w * 1.1, () => {
+      if (!vivo()) return;
+      a.vis = false;
+      qlAtorDesenhar(a);
+      espera(3500 + Math.random() * 2500, entrar);
+    });
+  };
+  a.pose = pose;
+  qlAtorPosicionar(a, centro);
+  qlAtorDesenhar(a);
+  qlAtorSobe(a);
+  espera(4800, sair);
+}
+
+function qlArcTempoEsgotado() {
+  const s = _ql.sessao;
+  if (!s || s.esg) return;
+  s.esg = true;
+  s.esgEm = Date.now();
+  if (_ql.timers.relogio) { clearInterval(_ql.timers.relogio); _ql.timers.relogio = null; }
+  qlPararRolagem();
+  const body = document.getElementById('qlBody');
+  if (!body) { qlFimSessao('tempo'); return; }
+  const o = document.createElement('div');
+  o.className = 'arc-esg';
+  o.id = 'qlEsg';
+  o.setAttribute('onclick', 'qlArcEsgPular()');
+  o.innerHTML = '<div class="arc-esg-t"><span class="l1">Tempo</span><span class="l2">esgotado!</span><span class="l3">toque para ver o resultado</span></div>';
+  body.appendChild(o);
+  qlTom(330, 0.18, 0.14, 0, 'square');
+  qlTom(247, 0.18, 0.14, 0.2, 'square');
+  qlTom(165, 0.4, 0.16, 0.4, 'square');
+  qlVibrar(220);
+  s.esgTm = setTimeout(() => qlFimSessao('tempo'), 2800);
+}
+
+function qlArcEsgPular() {
+  const s = _ql.sessao;
+  if (!s || !s.esg || s.fim || Date.now() - s.esgEm < 900) return;
+  clearTimeout(s.esgTm);
+  qlFimSessao('tempo');
 }
 
 function qlDazPoseResumo(s) {
@@ -4495,7 +4832,27 @@ function qlArcTransicao(origem, acao, destino) {
 }
 
 function qlJogarArcade() {
-  qlArcTransicao(qlArcCentro('.ql-arc-card'), () => qlComecar('arcade'), () => qlArcCentro('.ql-board'));
+  qlArcTransicao(qlArcCentro('.ql-arc-card'), () => qlComecar('arcade'), () => qlArcCentro('.daz-fim'));
+}
+
+function qlArcPreHtml() {
+  const rec = qlLerRecs();
+  return `
+    <div class="ql-res">
+      <div class="arc-pre-t">Arcade</div>
+      <div class="ql-p" style="margin-top:8px">2 minutos para montar o máximo de palavras. Cruze palavras e use os dados especiais para somar mais pontos.</div>
+      <div class="ql-p" style="margin-top:6px">O relógio começa na sua primeira jogada.${rec.arcade ? ` Seu recorde: <b>${rec.arcade}</b> pts` : ''}</div>
+    </div>
+    <div class="daz-fim"><div class="daz-pal" id="qlPal" aria-hidden="true"></div></div>
+    <div class="ql-acoes ql-res-acoes">
+      <button class="ql-btn cheia" onclick="qlArcJogarAgora()">Jogar</button>
+      <button class="ql-btn sec" onclick="qlIr('album')">Regras</button>
+      <button class="ql-btn sec" onclick="qlInicio()">Início</button>
+    </div>`;
+}
+
+function qlArcJogarAgora() {
+  qlArcTransicao(qlArcCentro('.ql-btn.cheia'), () => { qlDazIniciar(); _ql.tela = 'jogo'; qlRender(); qlArcDica(); }, () => qlArcCentro('.ql-board'));
 }
 
 function qlArcDica() {
