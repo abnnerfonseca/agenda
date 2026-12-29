@@ -327,7 +327,8 @@ const QL_CSS = `
 .ql-icbtn:hover{background:rgba(255,255,255,.16)}
 .ql-sub{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;font-size:11px;color:#c9c4b8;margin-bottom:4px;text-align:center}
 .ql-chip{display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(217,180,95,.4);background:rgba(217,180,95,.08);color:var(--ouro);border-radius:999px;padding:2px 10px;font-weight:700;letter-spacing:.06em;font-size:11px;font-variant-numeric:tabular-nums}
-.ql-msg{min-height:16px;line-height:16px;text-align:center;font-size:12px;font-weight:700;color:#fff;margin-bottom:4px;opacity:0;transition:opacity .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ql-msg{position:relative;z-index:6;height:16px;min-height:16px;line-height:16px;text-align:center;font-size:12px;font-weight:700;color:#fff;margin-bottom:4px;opacity:0;transition:opacity .15s}
+.ql-msg .m{position:absolute;left:50%;top:0;transform:translateX(-50%);width:max-content;max-width:100%;box-sizing:border-box;line-height:15px;white-space:normal;text-align:center}
 .ql-msg.on{opacity:1}
 .ql-area{display:flex;flex-direction:column;min-height:0}
 .ql-mesa{flex:1 1 0;min-height:0;width:100%;max-width:480px;margin:0 auto 10px;container-type:size;display:flex;align-items:center;justify-content:center}
@@ -521,7 +522,8 @@ div.ql-modo{gap:10px;flex:0 0 auto}
 .ql-slot.embaralhou{animation:qlEmb .38s cubic-bezier(.2,1.2,.4,1) var(--delay,0ms) both}
 @keyframes qlEmb{0%{transform:translateY(-14px) rotate(-16deg) scale(.86);opacity:.35}100%{transform:rotate(var(--r,0deg));opacity:1}}
 .ql-mini{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;font-size:16px;line-height:1;transform:rotate(var(--r,0deg));flex:none}
-.ql-sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.ql-sk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:350px){.ql-sk-grid{gap:6px}.ql-sk .ql-mini{width:26px;height:26px;font-size:14px}.ql-sk small{font-size:9px}}
 .ql-sk{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 9px;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;font-family:var(--sans,sans-serif);cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
 .ql-sk:hover{transform:translateY(-2px);border-color:rgba(217,180,95,.5)}
 .ql-sk.on{border-color:var(--ouro);background:rgba(217,180,95,.14)}
@@ -605,7 +607,7 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 .ql-body.ql-arc .ql-chip{background:var(--a-yel);color:var(--a-ink);border:3px solid var(--a-ink);box-shadow:3px 3px 0 var(--a-ink);font-weight:900}
 .ql-body.ql-arc .ql-chip.urg{background:var(--a-pink)}
 .ql-body.ql-arc .ql-sub>span:last-child{background:var(--a-cream);color:var(--a-ink);border:3px solid var(--a-ink);border-radius:999px;padding:2px 12px;font-weight:900;box-shadow:3px 3px 0 var(--a-ink)}
-.ql-body.ql-arc .ql-msg.on{background:var(--a-cream);color:var(--a-ink);border:3px solid var(--a-ink);border-radius:999px;font-weight:800}
+.ql-body.ql-arc .ql-msg .m{background:var(--a-cream);color:var(--a-ink);border:3px solid var(--a-ink);border-radius:16px;font-weight:800;padding:0 10px;font-size:11px}
 .ql-body.ql-arc .ql-board{background:var(--a-cream);border:4px solid var(--a-ink);box-shadow:6px 6px 0 var(--a-ink);border-radius:18px}
 .ql-body.ql-arc .ql-cell.vazia{background:radial-gradient(circle,rgba(27,16,51,.2) 1.5px,transparent 2.2px);border:none;box-shadow:none}
 .ql-body.ql-arc .ql-cell.vazia.alvo{background:rgba(255,79,139,.28)}
@@ -629,7 +631,7 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 .ql-body.ql-arc .ql-link{color:var(--a-cream);font-weight:800;text-shadow:1px 1px 0 var(--a-ink)}
 .ql-body.ql-arc .ql-res{background:var(--a-cream);color:var(--a-ink);border:4px solid var(--a-ink);box-shadow:6px 6px 0 var(--a-ink);border-radius:22px;padding:16px;margin-top:8px}
 .ql-body.ql-arc .ql-res .ql-p,.ql-body.ql-arc .ql-res .ql-fim-titulo{color:var(--a-ink)}
-.ql-body.ql-arc .ql-res-grande{color:var(--a-pink);font-size:72px;font-weight:900;line-height:1;text-shadow:3px 3px 0 var(--a-ink)}
+.ql-body.ql-arc .ql-res-grande{color:var(--a-pink);font-size:clamp(44px,15vw,72px);font-weight:900;line-height:1;text-shadow:3px 3px 0 var(--a-ink)}
 .ql-body.ql-arc .ql-split{background:var(--a-yel);color:var(--a-ink);border:2px solid var(--a-ink);border-radius:999px}
 .ql-body.ql-arc .ql-badge{background:var(--a-teal);color:var(--a-ink);border:2px solid var(--a-ink)}
 .ql-cell.tile.some{animation:arcSome .35s ease-in .25s forwards}
@@ -699,11 +701,15 @@ html[data-qlskin="pixel"] .ql-slot.cheio:not(.sel){transform:none}
 .arc-fogo b{background:#ffd23f;margin-right:4px;padding:0 5px;height:auto;min-width:0}
 @keyframes arcFogoPulso{to{transform:scale(1.05)}}
 .ql-body.ql-arc.ql-fogo .ql-board{border-color:#ff8a1f;animation:arcFogoBorda .6s ease-in-out infinite alternate}
+.ql-body.ql-arc.ql-urg10 .ql-board,.ql-body.ql-arc.ql-fogo.ql-urg10 .ql-board{animation:arcUrg 1s ease-in-out infinite}
+@keyframes arcUrg{0%,100%{border-color:#1b1033;box-shadow:6px 6px 0 #1b1033,0 0 0 0 rgba(255,45,85,0)}50%{border-color:#ff2d55;box-shadow:6px 6px 0 #1b1033,0 0 18px 7px rgba(255,45,85,.85)}}
+@media (prefers-reduced-motion:reduce){.ql-body.ql-arc.ql-urg10 .ql-board{animation:none;border-color:#ff2d55}}
 @keyframes arcFogoBorda{0%{box-shadow:6px 6px 0 #1b1033,0 0 12px 3px #ff8a1f}100%{box-shadow:6px 6px 0 #1b1033,0 0 26px 8px #ffd23f}}
 .arc-fogo-fx{position:absolute;inset:0;z-index:55;pointer-events:none;overflow:hidden;border-radius:inherit}
 .arc-fogo-fx i{position:absolute;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;opacity:.9;transform:scale(0);animation:arcFogoAnel .8s ease-out calc(var(--d)*90ms) forwards}
 @keyframes arcFogoAnel{0%{transform:scale(0);opacity:.95}100%{transform:scale(22);opacity:0}}
 .arc-pop.fogo{font-size:34px;color:#ff8a1f;top:auto}
+.arc-pop.cruz{font-size:17px;color:#2ec4a6}
 .ql-body.ql-arc .ql-cell.tile[data-ef="eco"],.ql-body.ql-arc .ql-slot.cheio[data-ef="eco"]{background:#d9b8ff}
 .ql-body.ql-arc .ql-cell.tile[data-ef="silaba"],.ql-body.ql-arc .ql-slot.cheio[data-ef="silaba"]{background:#8fd3ff}
 .ql-body.ql-arc .ql-cell.tile[data-ef="bomba"],.ql-body.ql-arc .ql-slot.cheio[data-ef="bomba"]{background:#ff6a5c}
@@ -725,8 +731,50 @@ html[data-qlskin="fliper"] .ql-slot.cheio:not(.sel){box-shadow:0 0 0 3px #1b1033
 html[data-qlskin="fliper"] .ql-slot.cheio::before,.ql-sk[data-skin="fliper"] .ql-mini::before,html[data-qlskin="fliper"] .ql-slot.cheio::after,.ql-sk[data-skin="fliper"] .ql-mini::after{display:none}
 .arc-mini.dois{font-size:14px;letter-spacing:-.04em}
 .arc-mini[data-ef="eco"]{background:#d9b8ff}.arc-mini[data-ef="silaba"]{background:#8fd3ff}.arc-mini[data-ef="clone"]{background:#9be564}.arc-mini[data-ef="pesado"]{background:linear-gradient(135deg,#b9bfd6,#7d83a3)}.arc-mini[data-ef="fantasma"]{background:#e9e6ff}.arc-mini[data-ef="bomba"]{background:#ff6a5c}.arc-mini[data-ef="fogo"]{background:linear-gradient(135deg,#ffd23f,#ff4f8b)}
+.arc-mini[data-ef="cruz"]{background:#2ec4a6}
 .arc-mini[data-rar="1"]{box-shadow:0 0 0 3px #35c7ff,2px 3px 0 3px #1b1033}
 .arc-mini[data-rar="2"]{animation:arcEpico 1.4s linear infinite}
+.daz *{transform-box:view-box}
+.daz.resp .dado{animation:dzResp 3.2s ease-in-out infinite}
+@keyframes dzResp{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.02)}}
+.daz .pisca{animation:dzPisca 4.2s infinite}
+@keyframes dzPisca{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.daz .acena{animation:dzAcena .55s ease-in-out infinite alternate}
+@keyframes dzAcena{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+.daz.pula .dado{animation:dzBal .7s ease-in-out infinite alternate}
+@keyframes dzBal{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.daz.pula .tudo{animation:dzPula .7s ease-in-out infinite;transform-origin:392px 925px}
+@keyframes dzPula{0%,100%{transform:translateY(0) scale(1.03,.96)}45%{transform:translateY(-34px) scale(.98,1.03)}}
+.daz.treme .tudo{animation:dzTreme .16s linear infinite}
+@keyframes dzTreme{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.daz.dorme .dado{animation:dzDorme 3.8s ease-in-out infinite}
+@keyframes dzDorme{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.03)}}
+.daz .chama{animation:dzChama .35s ease-in-out infinite alternate}
+@keyframes dzChama{from{transform:scale(.94,1.05) rotate(-2deg)}to{transform:scale(1.06,.94) rotate(2deg)}}
+.daz .conf{animation:dzConf 1.6s ease-in infinite}
+@keyframes dzConf{0%{transform:translateY(-10px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(80px) rotate(200deg);opacity:0}}
+.daz .brilho{animation:dzBrilho 1.5s ease-in-out infinite}
+@keyframes dzBrilho{0%,100%{transform:scale(.6) rotate(0)}50%{transform:scale(1.1) rotate(20deg)}}
+.daz .flutua{animation:dzFlutua 2s ease-in-out infinite}
+@keyframes dzFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.daz .gota{animation:dzGota 1.4s ease-in infinite}
+@keyframes dzGota{0%{transform:translateY(-8px);opacity:0}25%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.daz .zz{animation:dzZz 2.4s ease-out infinite;opacity:0}
+@keyframes dzZz{0%{transform:translate(-10px,16px);opacity:0}30%{opacity:1}100%{transform:translate(10px,-20px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.daz *{animation:none!important}.daz .conf,.daz .zz,.daz .gota{opacity:1!important}}
+.ql-mesa{position:relative;isolation:isolate}
+.ql-body.ql-arc.ql-jogo .ql-mesa{--dh:clamp(84px,13vh,118px);padding-top:calc(var(--dh) * .55);align-items:flex-end}
+.daz-w{position:absolute;z-index:-1;height:var(--dh);width:calc(var(--dh) * .7579);top:calc(100cqh - min(100cqw,100cqh) - var(--dh) * .108);pointer-events:none}
+.daz-w.e{left:calc(50cqw - min(100cqw,100cqh) / 2 + 8px - var(--dh) * .024)}
+.daz-w.d{left:calc(50cqw + min(100cqw,100cqh) / 2 - 8px - var(--dh) * .534)}
+.daz-w svg{display:block;width:100%;height:100%;overflow:visible}
+.daz-w.entra{animation:dzEntra .32s ease-out}
+@keyframes dzEntra{from{opacity:0;transform:translateY(22%)}to{opacity:1;transform:none}}
+@media (max-height:560px){.daz-w{display:none}.ql-body.ql-arc.ql-jogo .ql-mesa{padding-top:0;align-items:center}}
+.arc-res-topo{display:flex;align-items:center;justify-content:center;gap:6px}
+.daz-res{flex:none;width:clamp(60px,21vw,92px)}
+.daz-res svg{display:block;width:100%;height:auto;overflow:visible}
+.arc-res-txt{min-width:0}
 .ql-body.ql-arc .al-wrap{display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
 .al-h{font:900 15px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;color:#ffd23f;text-shadow:2px 2px 0 #1b1033,-1px -1px 0 #1b1033,1px -1px 0 #1b1033,-1px 1px 0 #1b1033;letter-spacing:.04em;margin-top:6px}
 .al-p{font-size:12px;font-weight:800;color:#fff3d6;text-shadow:1px 1px 0 #1b1033;margin:-4px 0 0}
@@ -925,7 +973,7 @@ function qlAjustarRelogio() {
         if (el.parentNode) el.parentNode.classList.toggle('urg', rel < 30000);
       }
     } else if (el) el.textContent = qlFormatarTempo(qlTempoMs());
-    if (_ql.modo === 'arcade') qlArcTick();
+    if (_ql.modo === 'arcade') { qlArcTick(); qlArcUrgencia(); qlDazAtualizar(); }
   };
   tick();
   if (_ql.status === 'jogando' && _ql.tela === 'jogo') _ql.timers.relogio = setInterval(tick, 250);
@@ -966,7 +1014,7 @@ function qlBoardHtml(fim) {
     }
   }
   if (!fim) _ql.prev = _ql.board.slice();
-  return `<div class="ql-mesa"><div class="ql-board" id="qlBoard" style="--n:${T}">${h}</div></div>`;
+  return `<div class="ql-mesa">${qlDazHtml()}<div class="ql-board" id="qlBoard" style="--n:${T}">${h}</div></div>`;
 }
 
 function qlBandejaHtml() {
@@ -1046,7 +1094,7 @@ function qlJogoHtml() {
         <button type="button" class="ql-btn sec seta" onclick="qlMover(0,1)" aria-label="Mover tudo para baixo">${qlIcon('baixo', 17)}</button>
         <button type="button" class="ql-btn sec seta" onclick="qlMover(1,0)" aria-label="Mover tudo para a direita">${qlIcon('dir', 17)}</button>
       </span>
-    </div>${rodape}`;
+    </div>${_ql.modo === 'arcade' ? '' : rodape}`;
 }
 
 function qlFimHtml() {
@@ -1559,7 +1607,14 @@ function qlMeusHtml() {
 function qlAviso(msg, ms) {
   _ql.aviso = msg;
   const el = document.getElementById('qlMsg');
-  if (el) { el.textContent = msg; el.classList.add('on'); }
+  if (el) {
+    el.textContent = '';
+    const m = document.createElement('span');
+    m.className = 'm';
+    m.textContent = msg;
+    el.appendChild(m);
+    el.classList.add('on');
+  }
   if (_ql.timers.aviso) clearTimeout(_ql.timers.aviso);
   _ql.timers.aviso = setTimeout(() => {
     _ql.timers.aviso = null;
@@ -1575,6 +1630,7 @@ function qlPodeJogar() {
 function qlAposMudanca() {
   if (_ql.modo === 'arcade') {
     _ql.erros = [];
+    if (_ql.daz) _ql.daz.ult = Date.now();
     const aviso = qlArcDisparos();
     qlRenderArea();
     if (aviso) qlAviso(aviso, 3200);
@@ -2004,7 +2060,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.6';
+const QL_VERSAO = '2.7';
 
 let _qlAudio = null;
 
@@ -2708,6 +2764,7 @@ async function qlComecar(modo, opts) {
     _ql.fant = {};
     _ql.regra = 'nenhuma';
     _ql.sessao = { tipo: 'arcade', tempos: [], fimEm: 0, fim: false, pontos: 0, total: 0, novos: [], conq: [], palavras: [], verifs: 0, erros: 0, maior: '', melhorPts: 0, melhorTxt: '', motivo: '', fogos: 0, epicos: 0 };
+    qlDazIniciar();
     qlNovaGrade(g.letras, { semRolagem: true });
     qlArcDica();
     return;
@@ -2748,7 +2805,7 @@ function qlFimSessao(motivo) {
     r.arcadeJogos++;
     r.arcadeFogos += s.fogos;
     r.arcadeEpicos += s.epicos;
-    if (r.arcade && s.pontos > r.arcade) novos.push(`Novo recorde: ${s.pontos} pts`);
+    if (r.arcade && s.pontos > r.arcade) { novos.push(`Novo recorde: ${s.pontos} pts`); s.novoRec = true; }
     if (s.pontos > r.arcade) r.arcade = s.pontos;
     if (s.melhorPts > r.arcadePalavra) {
       if (r.arcadePalavra) novos.push(`Melhor palavra: ${s.melhorTxt} (${s.melhorPts} pts)`);
@@ -2792,7 +2849,11 @@ function qlGuardarProgresso() {
 
 function qlInicio() {
   const s = _ql.sessao;
-  if (s && !s.fim && _ql.tela === 'jogo') {
+  if (s && s.tipo === 'arcade' && !s.fim && _ql.tela === 'jogo' && s.fimEm) {
+    if (window.confirm('Encerrar o Arcade agora? Seus pontos contam para o recorde.')) qlFimSessao('encerrou');
+    return;
+  }
+  if (s && !s.fim && _ql.tela === 'jogo' && !(s.tipo === 'arcade' && !s.fimEm)) {
     if (!window.confirm('Sair agora? O progresso desta rodada será perdido.')) return;
   }
   if (_ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo')) {
@@ -2847,9 +2908,14 @@ function qlResumoHtml() {
     const rec = qlLerRecs();
     return `
     <div class="ql-res">
-      <div class="ql-fim-titulo" style="font-size:17px">${s.motivo === 'tempo' ? 'Tempo esgotado!' : 'Partida encerrada'}</div>
-      <div class="ql-res-grande">${s.pontos}</div>
-      <div class="ql-p" style="margin:2px 0 8px">${s.pontos === 1 ? 'ponto' : 'pontos'} em 2:00</div>
+      <div class="arc-res-topo">
+        <div class="daz-res" aria-hidden="true">${window.qlDazSvg ? window.qlDazSvg(qlDazPoseResumo(s)) : ''}</div>
+        <div class="arc-res-txt">
+          <div class="ql-fim-titulo" style="font-size:17px">${s.motivo === 'tempo' ? 'Tempo esgotado!' : 'Partida encerrada'}</div>
+          <div class="ql-res-grande">${s.pontos}</div>
+          <div class="ql-p" style="margin:2px 0 8px">${s.pontos === 1 ? 'ponto' : 'pontos'} em 2:00</div>
+        </div>
+      </div>
       <div class="ql-p">${s.palavras.length} ${s.palavras.length === 1 ? 'palavra' : 'palavras'}${s.maior ? ` · maior: <b>${qlEsc(s.maior)}</b>` : ''}${s.fogos ? ` · ${s.fogos} ${s.fogos === 1 ? 'fogo' : 'fogos'}` : ''}</div>
       ${top ? `<div class="ql-p" style="margin-top:8px"><b>Melhores palavras</b></div><div class="ql-splits">${top}</div>` : ''}
       ${bd ? `<div class="ql-novas">${bd}</div>` : ''}
@@ -3582,6 +3648,7 @@ const QL_ARC_LEG = {
 const QL_ARC_SILABAS = ['AR', 'ER', 'IR', 'RR', 'SS', 'QU'];
 const QL_ARC_BOMBA_MS = 15000;
 const QL_ARC_BOMBA_PENAL = 5000;
+const QL_ARC_CRUZ = 5;
 const QL_ARC_FOGO_BONUS = 50;
 const QL_ARC_FOGO_MS = 10000;
 const QL_ARC_FOGO_MULT = 2;
@@ -3626,20 +3693,154 @@ function qlAlbumHtml() {
       <div class="ql-title"><button type="button" class="ql-icbtn" aria-label="Voltar" onclick="qlVoltar()">${qlIcon('esq', 17)}</button><span>Álbum de dados</span></div>
     </div>
     <div class="al-wrap">
-      <div class="al-c intro"><div class="al-txt"><b>Como funciona o Arcade</b><span>Você tem 2 minutos. Monte palavras de ${QL_MIN_LETRAS} letras ou mais e toque em Verificar. As palavras válidas somem e pontuam: quanto maior a palavra, mais ela vale, e mais de uma palavra na mesma verificação dá combo. As inválidas ficam na grade, sem punição. Os dados que somem são repostos. Alguns dados têm efeitos, e é isso que está explicado aqui.</span></div></div>
+      <div class="al-c intro"><div class="al-txt"><b>Como funciona o Arcade</b><span>Você tem 2 minutos. Monte palavras de ${QL_MIN_LETRAS} letras ou mais e toque em Verificar. As palavras válidas somem e pontuam: quanto maior a palavra, mais ela vale, e mais de uma palavra na mesma verificação dá combo, e cada casa onde duas palavras válidas se cruzam vale +${QL_ARC_CRUZ}. As inválidas ficam na grade, sem punição. Os dados que somem são repostos. Alguns dados têm efeitos, e é isso que está explicado aqui.</span></div></div>
       <div class="al-h">Raridade</div>
       <div class="al-c rar"><div class="al-die">${qlAlbumDado(QL_ARC_ALBUM[0], 0)}${qlAlbumDado(QL_ARC_ALBUM[0], 1)}${qlAlbumDado(QL_ARC_ALBUM[0], 2)}</div>
         <div class="al-txt"><b>Comum, raro e épico</b><span>Todo dado com efeito pode ser comum, raro (contorno azul) ou épico (contorno que brilha). Quanto mais raro, mais forte o efeito e maior o prêmio. Raros são cerca de 1 em 5 e épicos cerca de 1 em 25 entre os dados com efeito.</span></div></div>
       <div class="al-h">Dados que ajudam</div>${bons}
       <div class="al-h">Dados com risco e prêmio</div>
       <p class="al-p">Só um deles aparece por vez. Cada um tem um prêmio para quem vence o desafio.</p>${riscos}
-      <div class="al-h">Pegando fogo</div>
+      <div class="al-h">Pontos extras</div>
+      <div class="al-c cruz"><div class="al-die"><i class="arc-mini dois" data-ef="cruz">+${QL_ARC_CRUZ}</i></div>
+        <div class="al-txt"><b>Cruzamento</b><span>Cada casa onde uma palavra horizontal e uma vertical válidas se cruzam rende <b>+${QL_ARC_CRUZ} pontos</b>. As palavras não precisam estar conectadas para verificar, mas quem conecta ganha mais.</span></div></div>
       <div class="al-c fogo"><div class="al-die"><i class="arc-mini dois" data-ef="fogo">12</i></div>
-        <div class="al-txt"><b>Use os 12 dados de uma vez</b><span>Se uma única verificação usar todos os dados em palavras válidas, você ganha <b>+${QL_ARC_FOGO_BONUS} pontos</b> e a próxima verificação em até ${QL_ARC_FOGO_MS / 1000} segundos vale <b>×${QL_ARC_FOGO_MULT}</b>. Pegar fogo de novo renova o prazo. As palavras não precisam se conectar.</span></div></div>
+        <div class="al-txt"><b>Pegando fogo: use os 12 dados</b><span>Se uma única verificação usar todos os dados em palavras válidas, você ganha <b>+${QL_ARC_FOGO_BONUS} pontos</b> e a próxima verificação em até ${QL_ARC_FOGO_MS / 1000} segundos vale <b>×${QL_ARC_FOGO_MULT}</b>. Pegar fogo de novo renova o prazo. As palavras não precisam se conectar.</span></div></div>
       <button class="ql-btn ql-voltar" onclick="qlVoltar()">Voltar</button>
     </div>
   `;
 }
+(function () {
+  var INK = '#2D2E35', CREME = '#F7F1E2';
+  var N = 0;
+  var DEFS = "\n    <clipPath id=\"clip-dado\">\n      <path d=\"M225,183 Q245,159 348,119 Q372,116 474,117 L544,119 Q585,128 591,157 L595,344 Q588,375 569,388 L495,429 Q474,435 341,435 L250,429 Q222,415 220,393 Z\" />\n    </clipPath>\n    <clipPath id=\"clip-boca\">\n      <path d=\"M289,336 C288,322 299,317 314,320 C333,324 353,328 374,319 C393,312 411,318 411,336 C411,355 392,372 360,376 C327,380 295,363 289,336 Z\" />\n    </clipPath>\n    <clipPath id=\"clip-meia-esq\"><path d=\"M266,782 C280,781 300,781 314,782 C316,796 312,804 314,812 C311,834 316,858 317,882 C318,898 306,906 284,908 C240,913 200,918 158,916 C142,913 137,900 146,886 C160,871 198,862 266,854 C272,844 271,828 267,813 C265,805 267,792 266,782 Z\"/></clipPath>\n    <clipPath id=\"clip-meia-dir\"><path d=\"M444,784 C458,785 476,785 488,785 C489,798 486,806 488,814 C482,830 480,845 482,857 C523,863 567,868 598,882 C612,891 612,908 596,916 C554,921 504,913 458,908 C441,904 437,891 443,873 C448,856 452,839 446,815 C444,805 445,794 444,784 Z\"/></clipPath>\n    <clipPath id=\"clip-corte\"><rect x=\"0\" y=\"0\" width=\"768\" height=\"435.5\"/></clipPath>\n  ";
+  var PERNAS = "<g id=\"pernas\">\n    <path d=\"M305,414 C292,500 259,560 259,610 C259,660 280,730 286,784\" fill=\"none\" stroke=\"#2D2E35\" stroke-width=\"42\" stroke-linejoin=\"round\"/>\n    <path d=\"M305,414 C292,500 259,560 259,610 C259,660 280,730 286,784\" fill=\"none\" stroke=\"#F7F1E2\" stroke-width=\"31\" stroke-linejoin=\"round\"/>\n    <path d=\"M305,414 C292,500 259,560 259,610 C259,660 280,730 286,784\" transform=\"translate(9,0)\" fill=\"none\" stroke=\"#EAE0C8\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n    <path d=\"M482,414 C492,490 510,550 508,600 C507,660 494,720 490,776\" fill=\"none\" stroke=\"#2D2E35\" stroke-width=\"42\" stroke-linejoin=\"round\"/>\n    <path d=\"M482,414 C492,490 510,550 508,600 C507,660 494,720 490,776\" fill=\"none\" stroke=\"#F7F1E2\" stroke-width=\"31\" stroke-linejoin=\"round\"/>\n    <path d=\"M482,414 C492,490 510,550 508,600 C507,660 494,720 490,776\" transform=\"translate(9,0)\" fill=\"none\" stroke=\"#EAE0C8\" stroke-width=\"8\" stroke-linejoin=\"round\"/>\n  </g>";
+  var PERNA_E = "<path d=\"M305,414 C292,500 259,560 259,610 C259,660 280,730 286,784\" fill=\"none\" stroke=\"#2D2E35\" stroke-width=\"42\" stroke-linejoin=\"round\"/><path d=\"M305,414 C292,500 259,560 259,610 C259,660 280,730 286,784\" fill=\"none\" stroke=\"#F7F1E2\" stroke-width=\"31\" stroke-linejoin=\"round\"/><path d=\"M305,414 C292,500 259,560 259,610 C259,660 280,730 286,784\" transform=\"translate(9,0)\" fill=\"none\" stroke=\"#EAE0C8\" stroke-width=\"8\" stroke-linejoin=\"round\"/>";
+  var PERNA_D = "<path d=\"M482,414 C492,490 510,550 508,600 C507,660 494,720 490,776\" fill=\"none\" stroke=\"#2D2E35\" stroke-width=\"42\" stroke-linejoin=\"round\"/><path d=\"M482,414 C492,490 510,550 508,600 C507,660 494,720 490,776\" fill=\"none\" stroke=\"#F7F1E2\" stroke-width=\"31\" stroke-linejoin=\"round\"/><path d=\"M482,414 C492,490 510,550 508,600 C507,660 494,720 490,776\" transform=\"translate(9,0)\" fill=\"none\" stroke=\"#EAE0C8\" stroke-width=\"8\" stroke-linejoin=\"round\"/>";
+  var SOCK_E = "<g>\n      <g clip-path=\"url(#clip-meia-esq)\">\n        <rect x=\"120\" y=\"770\" width=\"520\" height=\"160\" fill=\"#6C4BFF\"/>\n        <ellipse cx=\"314\" cy=\"903\" rx=\"44\" ry=\"30\" fill=\"#FFD23F\"/>\n        <ellipse cx=\"150\" cy=\"903\" rx=\"40\" ry=\"27\" fill=\"#FFD23F\"/>\n      </g>\n      <path d=\"M266,782 C280,781 300,781 314,782 C316,796 312,804 314,812 C311,834 316,858 317,882 C318,898 306,906 284,908 C240,913 200,918 158,916 C142,913 137,900 146,886 C160,871 198,862 266,854 C272,844 271,828 267,813 C265,805 267,792 266,782 Z\" fill=\"none\" stroke=\"#2D2E35\" stroke-width=\"5.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n      <rect x=\"259\" y=\"776\" width=\"60\" height=\"24\" rx=\"9\" fill=\"#FFD23F\" stroke=\"#2D2E35\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n    </g>";
+  var SOCK_D = "<g transform=\"translate(24,-12)\">\n      <g clip-path=\"url(#clip-meia-dir)\">\n        <rect x=\"120\" y=\"770\" width=\"520\" height=\"160\" fill=\"#6C4BFF\"/>\n        <ellipse cx=\"440\" cy=\"903\" rx=\"44\" ry=\"30\" fill=\"#FFD23F\"/>\n        <ellipse cx=\"602\" cy=\"903\" rx=\"40\" ry=\"27\" fill=\"#FFD23F\"/>\n      </g>\n      <path d=\"M444,784 C458,785 476,785 488,785 C489,798 486,806 488,814 C482,830 480,845 482,857 C523,863 567,868 598,882 C612,891 612,908 596,916 C554,921 504,913 458,908 C441,904 437,891 443,873 C448,856 452,839 446,815 C444,805 445,794 444,784 Z\" fill=\"none\" stroke=\"#2D2E35\" stroke-width=\"5.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n      <rect x=\"432\" y=\"777\" width=\"60\" height=\"24\" rx=\"9\" fill=\"#FFD23F\" stroke=\"#2D2E35\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n    </g>";
+  var MEIAS = "<g id=\"meias\">\n    <g>\n      <g clip-path=\"url(#clip-meia-esq)\">\n        <rect x=\"120\" y=\"770\" width=\"520\" height=\"160\" fill=\"#6C4BFF\"/>\n        <ellipse cx=\"314\" cy=\"903\" rx=\"44\" ry=\"30\" fill=\"#FFD23F\"/>\n        <ellipse cx=\"150\" cy=\"903\" rx=\"40\" ry=\"27\" fill=\"#FFD23F\"/>\n      </g>\n      <path d=\"M266,782 C280,781 300,781 314,782 C316,796 312,804 314,812 C311,834 316,858 317,882 C318,898 306,906 284,908 C240,913 200,918 158,916 C142,913 137,900 146,886 C160,871 198,862 266,854 C272,844 271,828 267,813 C265,805 267,792 266,782 Z\" fill=\"none\" stroke=\"#2D2E35\" stroke-width=\"5.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n      <rect x=\"259\" y=\"776\" width=\"60\" height=\"24\" rx=\"9\" fill=\"#FFD23F\" stroke=\"#2D2E35\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n    </g>\n    <g transform=\"translate(24,-12)\">\n      <g clip-path=\"url(#clip-meia-dir)\">\n        <rect x=\"120\" y=\"770\" width=\"520\" height=\"160\" fill=\"#6C4BFF\"/>\n        <ellipse cx=\"440\" cy=\"903\" rx=\"44\" ry=\"30\" fill=\"#FFD23F\"/>\n        <ellipse cx=\"602\" cy=\"903\" rx=\"40\" ry=\"27\" fill=\"#FFD23F\"/>\n      </g>\n      <path d=\"M444,784 C458,785 476,785 488,785 C489,798 486,806 488,814 C482,830 480,845 482,857 C523,863 567,868 598,882 C612,891 612,908 596,916 C554,921 504,913 458,908 C441,904 437,891 443,873 C448,856 452,839 446,815 C444,805 445,794 444,784 Z\" fill=\"none\" stroke=\"#2D2E35\" stroke-width=\"5.5\" stroke-linejoin=\"round\" stroke-linecap=\"round\"/>\n      <rect x=\"432\" y=\"777\" width=\"60\" height=\"24\" rx=\"9\" fill=\"#FFD23F\" stroke=\"#2D2E35\" stroke-width=\"5\" stroke-linejoin=\"round\"/>\n    </g>\n  </g>";
+  var FRAME = ["M442.074524,904.119263 C433.607391,898.722656 431.861298,890.763672 433.164581,882.067627 C434.715851,871.716736 437.126587,861.497803 438.949463,851.183594 C440.634918,841.646790 440.925018,831.993958 440.750153,822.323059 C440.718414,820.566162 440.320221,819.062073 438.967468,817.852417 C435.568726,814.813354 434.829010,810.836060 434.839264,806.504944 C434.846313,803.515442 434.611420,800.513306 434.290497,797.537720 C433.564148,790.802368 436.161224,785.985229 442.596741,783.985962 C446.616852,782.737244 448.302948,780.891418 448.949341,776.510437 C454.604218,738.182617 460.991364,699.959412 466.319794,661.588318 C469.035370,642.032715 473.455200,622.503845 471.655701,602.549622 C470.052429,584.771118 465.905151,567.417175 461.537720,550.157593 C452.392456,514.016846 442.922974,477.958038 433.824738,441.805664 C432.726074,437.439941 430.978821,436.026520 426.470093,435.891663 C397.979614,435.039581 369.479980,435.448639 340.989044,434.973022 C339.489594,434.947998 337.986969,434.945374 336.492126,434.841675 C326.373901,434.139587 326.166107,434.063904 323.032196,443.697479 C308.301208,488.979980 292.939240,534.065186 279.940674,579.894287 C277.395752,588.867004 275.147766,597.976929 274.622437,607.306885 C274.039642,617.657837 276.096466,627.862366 277.714966,638.028809 C283.832184,676.453186 290.131409,714.848694 296.427673,753.244324 C297.664154,760.784424 299.194305,768.276367 300.581177,775.791931 C301.091614,778.558044 302.084930,780.367859 305.344940,781.257080 C313.385925,783.450256 315.450653,786.728027 315.313080,795.028442 C315.257812,798.360352 315.219116,801.693054 315.224243,805.025269 C315.227051,806.872253 315.442291,808.900879 314.353851,810.381714 C306.906769,820.514221 310.738861,831.801208 311.005737,842.669250 C311.273804,853.585938 315.483978,863.780579 317.485809,874.392761 C318.141876,877.870728 318.345764,881.335510 318.240631,884.832153 C317.946930,894.601746 312.503296,901.485046 303.131348,904.205261 C295.861206,906.315491 288.343964,906.782898 280.892822,907.049744 C258.863617,907.838440 237.241882,911.780334 215.494095,914.810913 C195.665985,917.573914 175.789825,919.430054 155.888443,915.351562 C153.776932,914.918762 151.683136,914.301025 149.658783,913.557617 C136.000122,908.541870 132.502579,896.486572 141.462082,884.904053 C148.462296,875.854370 158.259338,870.838501 168.748413,867.185669 C186.894913,860.866150 205.901733,859.913574 224.854538,858.741272 C236.315399,858.032349 247.784622,857.335876 259.015472,854.702942 C261.440552,854.134399 263.815308,853.338379 266.192993,852.583496 C270.021790,851.367920 271.710968,848.767883 271.729614,844.701477 C271.763977,837.196106 271.516418,829.717224 270.835968,822.241882 C270.653442,820.236755 269.970612,818.793762 268.277710,817.701416 C265.289398,815.773132 263.658417,812.890564 263.236084,809.436523 C262.709869,805.132812 261.693054,800.952881 260.729401,796.738281 C259.487762,791.308044 261.799042,786.168274 267.130859,784.036133 C271.230835,782.396484 271.012573,780.081726 270.366425,776.704712 C261.455078,730.132080 253.138290,683.438110 243.563110,637.003296 C238.510468,612.500549 241.519943,589.253601 248.397202,565.713135 C260.866211,523.032654 274.174927,480.614960 287.201782,438.108337 C287.582123,436.867279 287.828766,435.585205 288.316895,433.589905 C281.063293,433.097534 274.113007,433.320282 267.257446,432.368225 C261.483154,431.566315 255.690125,430.965851 250.072876,429.306885 C233.213272,424.327606 221.908493,410.831543 220.788422,393.322937 C218.201370,352.882935 218.354797,312.404236 219.457626,271.910736 C219.943008,254.088089 219.538254,236.241455 220.005280,218.417953 C220.314407,206.620804 221.009674,194.797531 225.126221,183.490021 C228.919037,173.071747 235.005295,164.596954 245.060959,159.487991 C278.114990,142.694290 312.276093,128.684860 348.218719,119.347137 C355.950867,117.338356 364.016724,116.865555 372.015503,116.864449 C406.181274,116.859726 440.348846,116.793541 474.512238,117.119476 C497.664337,117.340355 520.813904,118.068176 543.957947,118.784576 C554.831116,119.121140 564.946655,122.493271 574.116455,128.279007 C584.648560,134.924271 588.788086,145.574173 591.150085,157.123688 C593.769287,169.931686 593.442017,183.000946 593.953247,195.949524 C595.030762,223.241516 596.114258,250.571762 595.778503,277.868866 C595.508301,299.836334 595.931091,321.841858 594.316772,343.803986 C592.933167,362.628174 586.623901,378.384674 569.797974,388.764343 C545.677185,403.644135 521.235046,417.905884 495.412506,429.684326 C488.493683,432.840210 481.152710,434.340790 473.700623,435.094116 C469.770844,435.491364 469.015472,436.697662 469.951813,440.437714 C477.388092,470.139496 484.827423,499.842682 491.910400,529.629944 C497.143372,551.637146 503.101227,573.531860 505.972443,596.010315 C507.821655,610.487732 505.496155,624.871033 502.984344,639.185120 C495.395050,682.434265 487.986877,725.715210 480.520660,768.985901 C480.124878,771.279663 479.898560,773.602783 479.499207,775.895813 C478.683014,780.581848 477.985992,784.636353 484.345032,786.689575 C488.789459,788.124451 490.367950,793.696411 488.987030,799.176880 C488.005188,803.073486 487.284729,806.942688 487.058960,810.961182 C486.866028,814.395203 485.513306,817.501648 482.544434,819.511475 C480.069763,821.186768 479.200073,823.362732 479.248383,826.294312 C479.363647,833.291443 479.362427,840.294617 479.202087,847.290588 C479.102936,851.618530 481.142609,854.084595 485.040619,855.519897 C494.061920,858.841858 503.549164,859.643372 512.970215,860.655762 C530.499268,862.539490 548.137512,863.497498 565.498108,866.779175 C577.392029,869.027527 588.611755,873.122925 598.827087,879.726990 C602.776489,882.280212 606.222473,885.375122 608.955383,889.260254 C616.992920,900.686829 613.416992,912.414551 600.232300,917.280151 C592.332336,920.195435 584.030884,921.078796 575.681946,921.239502 C552.743835,921.681152 530.208923,918.060364 507.753967,913.999939 C492.967102,911.326111 478.003876,910.649902 463.097504,909.299377 C455.937408,908.650635 448.834045,907.894287 442.074524,904.119263 M335.450623,129.028793 C307.146332,138.456665 279.456116,149.368378 252.496552,162.210587 C237.546860,169.331879 230.718063,181.436432 228.179291,196.980530 C225.830566,211.360992 226.192963,225.862411 225.940781,240.330460 C225.052643,291.281677 223.633148,342.241241 227.301285,393.153076 C228.395126,408.334900 237.813644,419.785217 252.512436,423.678345 C259.454712,425.517120 266.554016,426.508484 273.719025,426.737823 C295.022888,427.419647 316.328186,428.344086 337.637817,428.497955 C379.114685,428.797424 420.584320,430.450500 462.061462,429.560608 C471.973999,429.347931 482.185608,428.912323 491.459320,424.684845 C517.865234,412.647400 543.151550,398.501831 567.588074,382.884735 C580.982178,374.324738 586.717834,361.174896 587.825745,345.753540 C589.485779,322.647125 588.998230,299.478577 589.570679,276.341827 C590.299988,246.864807 588.372131,217.409470 587.498047,187.949951 C587.237427,179.165329 587.288940,170.289200 585.683228,161.564468 C583.697449,150.774216 581.254089,140.179047 571.176819,133.655914 C563.207703,128.497498 554.486267,125.318413 544.919739,125.051361 C522.614075,124.428696 500.307373,123.631821 477.996674,123.452049 C442.346924,123.164795 406.693176,123.404060 371.041931,123.243645 C359.087341,123.189857 347.527771,125.084633 335.450623,129.028793 M301.551666,490.189575 C306.965454,473.393738 312.284637,456.566376 317.857147,439.823364 C319.315552,435.441498 318.125824,434.073486 313.708893,434.235626 C308.886444,434.412720 304.040192,434.313782 299.220032,434.048767 C296.013855,433.872467 294.416138,435.054016 293.502472,438.159698 C290.449371,448.537537 287.182922,458.853058 283.951263,469.177795 C272.714600,505.077911 261.543152,540.998413 251.617279,577.288940 C247.692993,591.636780 244.523392,606.098633 247.292877,621.131592 C248.980042,630.289795 250.575394,639.465027 252.284210,648.619141 C260.341827,691.783691 268.430511,734.942383 276.494446,778.105774 C278.975464,791.385803 278.949310,791.338501 291.793182,789.758850 C295.433350,789.311218 296.953979,788.237183 296.147705,783.985718 C292.739349,766.013611 289.627777,747.982605 286.618530,729.937988 C281.310730,698.110168 276.180847,666.252686 270.928436,634.415588 C268.248322,618.170349 267.779236,602.143982 272.137085,585.933411 C280.744507,553.914978 291.123291,522.463318 301.551666,490.189575 M485.670990,702.322571 C489.269653,682.026733 492.550690,661.668091 496.550598,641.451660 C501.142670,618.242004 501.258362,595.310974 495.509888,572.238342 C488.393616,543.675842 481.942871,514.948120 475.085388,486.320343 C471.441925,471.109955 467.559631,455.956573 463.747864,440.786865 C463.275696,438.907898 463.133148,436.357544 460.570892,436.288513 C453.496338,436.097992 446.413300,436.222626 439.314056,436.222626 C439.009216,438.988434 439.468475,440.893127 439.979187,442.838287 C451.674164,487.382477 464.114075,531.738586 473.677582,576.820679 C476.690125,591.021912 479.516907,605.295105 477.826385,619.846619 C475.544189,639.491577 472.817902,659.091431 469.916229,678.656372 C464.721527,713.682312 459.262848,748.669128 453.892761,783.669006 C452.737457,791.198792 453.029724,791.602600 460.633881,791.924805 C471.148895,792.370300 471.041016,792.352966 472.718689,781.939026 C476.949463,755.677307 481.286926,729.432800 485.670990,702.322571 Z", "M521.760498,248.693146 C534.806213,241.941605 547.505066,235.317200 560.265076,228.812607 C562.364014,227.742661 564.732483,225.736603 567.106628,228.089661 C569.476746,230.438705 568.202332,233.146820 566.965332,235.488907 C557.242493,253.897720 547.389526,272.237854 537.677429,290.652283 C533.734680,298.127899 530.042542,305.735657 526.175537,313.403656 C529.003479,314.625946 530.505737,312.931305 532.107300,311.993927 C540.876953,306.861298 549.632935,301.709015 558.762329,297.227234 C559.808289,296.713745 560.831299,296.144165 561.906433,295.701233 C563.943298,294.862000 566.350647,293.820770 567.610901,296.420349 C568.974365,299.232849 566.269043,300.159393 564.417419,301.069794 C550.649780,307.838654 537.677673,316.024048 524.315308,323.512787 C522.287048,324.649506 520.389465,326.023682 518.458313,327.327850 C517.302979,328.108124 516.156128,328.817902 514.863586,327.684204 C513.720276,326.681427 513.543884,325.349701 514.088989,324.026245 C515.229248,321.257568 516.351990,318.468567 517.712646,315.805817 C530.521240,290.739929 543.226501,265.618530 557.199097,241.167770 C557.756409,240.192490 558.523804,239.219513 558.056335,237.873123 C556.430847,236.906677 555.212769,238.194687 553.996216,238.819214 C542.291809,244.827972 530.638306,250.935898 518.938049,256.952759 C516.890137,258.005859 514.329102,260.680359 512.552979,257.340759 C510.952026,254.330597 514.290588,253.192490 516.242310,251.858505 C517.887451,250.734085 519.697144,249.850479 521.760498,248.693146 z", "M374.683289,147.581207 C392.977722,140.761932 411.203644,134.978149 429.534241,129.518539 C432.067871,128.763916 434.681122,128.170731 437.300049,127.846130 C438.999573,127.635490 440.572021,128.467087 441.441040,130.103088 C442.447510,131.997910 441.229523,133.254944 440.021301,134.437820 C429.799072,144.445526 419.589325,154.466232 409.308411,164.413406 C407.658020,166.010269 405.496399,167.997635 403.265717,165.804977 C400.941528,163.520370 403.278168,161.621017 404.715576,159.849823 C406.044342,158.212494 408.026367,157.088593 408.708923,154.886597 C407.526520,153.587738 405.893097,153.632889 404.522888,153.606720 C390.768677,153.343918 376.938141,151.941376 363.708038,157.678467 C357.929474,160.184265 351.804199,161.919510 345.770630,163.792923 C343.603271,164.465927 340.467834,166.489273 339.351807,163.022263 C338.417206,160.118866 341.752197,159.496277 343.817993,158.734344 C353.959503,154.993835 364.144165,151.370361 374.683289,147.581207 M412.219879,147.867249 C420.549713,148.523453 422.900024,141.157623 427.789795,137.198715 C427.581757,136.816345 427.373718,136.433975 427.165680,136.051605 C416.246368,139.561493 405.327057,143.071381 394.407745,146.581268 C394.463684,147.006866 394.519623,147.432465 394.575562,147.858063 C400.149445,147.858063 405.723328,147.858063 412.219879,147.867249 z", "M411.596802,177.908905 C367.255127,178.081696 323.370880,178.010666 279.527893,175.631683 C279.107635,175.608887 278.730835,174.785004 278.275635,174.269272 C282.350555,172.423752 419.103302,174.546188 422.293854,176.610214 C418.883331,178.489563 415.313080,177.208557 411.596802,177.908905 z", "M488.250244,247.847992 C488.017303,250.553299 488.740326,252.946594 486.529266,256.003296 C482.579681,233.084686 488.273712,209.938721 478.243927,188.282547 C481.760101,188.146423 482.794403,190.180389 483.809265,192.182983 C487.202911,198.879654 487.955780,206.180847 488.131714,213.478470 C488.404022,224.771561 488.226807,236.075485 488.250244,247.847992 z", "M487.987946,362.995941 C489.636169,376.861298 490.855469,390.729187 488.236176,404.620026 C487.073547,410.785522 485.687958,416.833954 480.498169,420.930298 C478.626465,419.859619 479.096252,418.854889 479.594971,418.027130 C484.515717,409.860321 484.413208,400.561768 485.756226,391.557800 C487.133545,382.323792 486.223785,372.963043 487.835266,363.382629 C488.019318,363.013824 487.987946,362.995941 487.987946,362.995941 z", "M488.035095,363.023987 C486.549744,360.417694 487.016632,357.530609 486.987122,354.737885 C486.876556,344.271606 486.807587,333.804413 486.824524,323.337738 C486.827301,321.621918 486.224792,319.669739 488.171661,317.882599 C489.950439,319.520355 489.861145,321.784119 489.898865,323.675262 C490.130920,335.301147 490.171570,346.930939 490.252380,358.559601 C490.262909,360.077362 490.078918,361.571442 488.308044,362.755981 C487.987946,362.995941 488.019318,363.013824 488.035095,363.023987 z", "M467.809143,177.812531 C470.845520,179.107101 473.583954,180.175812 475.327820,183.221069 C462.113647,178.187744 448.235016,178.194427 433.399872,177.793472 C437.849091,173.533600 454.548462,174.067795 467.809143,177.812531 z", "M239.258606,179.226074 C247.003723,173.123947 257.345764,171.261414 262.797455,175.564407 C253.996902,176.669556 245.328186,176.284042 239.391510,182.953369 C237.410828,181.304092 238.341431,180.407852 239.258606,179.226074 z", "M489.320374,276.964233 C489.274109,285.977509 489.274109,285.977509 487.074921,288.798187 C487.358307,280.556122 485.281372,272.214142 489.318756,264.089447 C489.318756,268.218231 489.318756,272.347015 489.320374,276.964233 z"];
+  var RING = ["M292.149963,256.252075 C298.040283,249.273193 305.185760,245.869934 313.963654,247.209915 C328.588623,249.442459 335.082520,259.012817 332.236389,273.573792 C329.260681,288.797729 318.372528,296.739471 303.519714,294.519470 C292.090759,292.811249 285.307312,283.988647 286.301056,272.301361 C286.792297,266.524231 288.615967,261.280792 292.149963,256.252075 M317.180603,253.113190 C303.090240,249.521698 291.696289,258.166229 291.298920,272.749451 C291.005096,283.532013 296.366241,289.309875 307.055542,289.730957 C318.668060,290.188385 327.508820,281.058716 327.684967,268.427368 C327.795685,260.490723 325.193817,256.458344 317.180603,253.113190 z", "M369.024200,290.126404 C359.221649,282.035461 356.363922,270.869965 361.319092,261.022461 C366.566406,250.594376 377.640717,245.042892 388.185394,247.389801 C397.876495,249.546738 402.960510,256.132751 404.836578,265.255127 C406.829102,274.943939 404.239990,283.569458 396.357635,289.891266 C388.987000,295.802643 380.765625,295.854218 372.367218,292.059814 C371.310211,291.582214 370.341370,290.909424 369.024200,290.126404 M377.033081,253.279434 C369.929413,256.260803 365.185303,261.303131 364.306610,269.115906 C363.375214,277.397339 368.180817,284.902679 375.921326,288.117676 C382.769318,290.961975 390.803558,289.154083 395.478912,283.716858 C401.194519,277.069794 402.025940,266.844360 397.440125,259.595520 C393.268799,253.001816 386.748199,250.822845 377.033081,253.279434 z"];
+  var PUPILA = ["M322.315735,271.934937 C321.352173,278.840240 318.765198,282.114410 313.649323,283.077545 C309.216339,283.912170 305.861542,282.026917 303.366730,278.501862 C300.753052,274.808899 300.986023,269.005157 304.007874,264.935883 C306.516663,261.557587 309.752686,259.312378 314.246460,260.289246 C318.935425,261.308533 321.769196,265.367676 322.315735,271.934937 z", "M379.214966,260.091675 C385.501282,259.294220 388.864868,260.941162 391.050476,265.583801 C393.283112,270.326294 392.725037,276.371735 389.462646,279.659485 C386.056213,283.092316 381.937286,283.730835 377.516052,281.812012 C371.442627,279.176147 369.467316,271.201813 373.365143,265.169067 C374.743256,263.036163 376.531494,261.311279 379.214966,260.091675 z"];
+  var SOBRA = ["M315.488892,221.455780 C313.997894,223.221420 312.353333,223.252472 310.666107,223.005890 C302.186127,221.766510 295.438110,224.914810 289.832031,231.101410 C288.131287,232.978287 286.465820,236.112549 283.444641,233.479050 C280.925293,231.282974 282.232391,228.451584 283.969727,226.327606 C290.373596,218.498749 298.494568,213.732834 308.820892,213.821533 C314.069397,213.866623 316.032715,216.298904 315.488892,221.455780 z", "M391.683441,223.029327 C388.056366,221.801407 384.733246,221.962524 381.431580,222.478943 C379.066345,222.848877 376.959900,222.698700 376.156250,220.084061 C375.380493,217.560074 377.012115,216.011978 378.954651,214.833466 C379.794189,214.324142 380.761780,213.986404 381.710663,213.702820 C390.243195,211.152740 406.719910,219.350342 409.848267,227.694641 C410.540527,229.541016 410.634735,231.445190 408.796082,232.610260 C406.416077,234.118347 404.205841,233.220474 402.634125,231.211670 C399.793304,227.580734 396.396454,224.781952 391.683441,223.029327 z"];
+  var CX = [309, 383], CY = 271;
+  function esc(s, id) { return s.replace(/(id=\"|#)clip-/g, '$1c' + id + '-'); }
+  function tx(x, y, sx, sy) { return 'translate(' + x + ' ' + y + ') scale(' + sx + ' ' + (sy || sx) + ') translate(' + (-x) + ' ' + (-y) + ')'; }
+  function olho(i, t) {
+    var c = CX[i], r = '';
+    var sc = t === 'grandes' ? 1.2 : 1;
+    var ps = t === 'grandes' ? .62 : (t === 'braba' ? .85 : 1);
+    var dx = 0, dy = 0;
+    if (t === 'cima') { dx = 3; dy = -10; }
+    if (t === 'lado') { dx = -11; dy = 2; }
+    if (t === 'felizes') return '<path d="M' + (c - 23) + ' 282 Q' + c + ' 254 ' + (c + 23) + ' 282" fill="none" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>';
+    if (t === 'fechados') return '<path d="M' + (c - 23) + ' 266 Q' + c + ' 290 ' + (c + 23) + ' 266" fill="none" stroke="' + INK + '" stroke-width="8" stroke-linecap="round"/>';
+    r += '<g class="pisca" style="transform-origin:' + c + 'px ' + CY + 'px"><g transform="' + tx(c, CY, sc) + '">';
+    r += '<ellipse cx="' + c + '" cy="' + CY + '" rx="22" ry="22" fill="#FFFFFF"/>';
+    r += '<g fill="' + INK + '"><path d="' + RING[i] + '"/><g transform="translate(' + dx + ' ' + dy + ') ' + tx(c + 2, CY + 1, ps) + '"><path d="' + PUPILA[i] + '"/></g></g>';
+    r += '</g></g>';
+    return r;
+  }
+  function sobr(i, dy, rot) {
+    var cx = [299, 393][i], cy = 224;
+    return '<path d="' + SOBRA[i] + '" fill="' + INK + '" transform="translate(0 ' + dy + ') rotate(' + rot + ' ' + cx + ' ' + cy + ')"/>';
+  }
+  function boca(t) {
+    var s = function (d, w) { return '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="' + (w || 8) + '" stroke-linecap="round" stroke-linejoin="round"/>'; };
+    if (t === 'grande') return '@@BOCA@@';
+    if (t === 'sorriso') return s('M298 338 Q360 384 422 338');
+    if (t === 'leve') return s('M318 346 Q360 368 402 346');
+    if (t === 'o') return '<ellipse cx="360" cy="354" rx="17" ry="23" fill="#4A2A35" stroke="' + INK + '" stroke-width="6"/><ellipse cx="360" cy="365" rx="9" ry="8" fill="#FF8599"/>';
+    if (t === 'torta') return s('M312 358 Q350 338 410 360');
+    if (t === 'onda') return s('M298 356 q16 -16 32 0 t32 0 t32 0');
+    if (t === 'dorme') return '<ellipse cx="360" cy="352" rx="11" ry="13" fill="#4A2A35" stroke="' + INK + '" stroke-width="5"/>';
+    return '';
+  }
+  function tubo(d, cls, org) {
+    return '<g' + (cls ? ' class="' + cls + '" style="transform-origin:' + org + '"' : '') + '><path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="32" stroke-linecap="round"/><path d="' + d + '" fill="none" stroke="' + CREME + '" stroke-width="22" stroke-linecap="round"/></g>';
+  }
+  function braco(a) {
+    if (!a) return '';
+    var cls = a[3] ? ' class="' + a[3] + '" style="transform-origin:' + a[4] + '"' : '';
+    return '<g' + cls + '><path d="' + a[0] + '" fill="none" stroke="' + INK + '" stroke-width="32" stroke-linecap="round"/><path d="' + a[0] + '" fill="none" stroke="' + CREME + '" stroke-width="22" stroke-linecap="round"/><circle cx="' + a[1] + '" cy="' + a[2] + '" r="21" fill="' + CREME + '" stroke="' + INK + '" stroke-width="6"/></g>';
+  }
+    var POSES = {
+    parado: { o: 'abertos', b: [0, 0, 0], m: 'leve', cls: 'resp' },
+    acenando: { o: 'abertos', b: [-6, 0, 0], m: 'grande', leg: 1, tilt: -3, cls: 'resp' },
+    sorrindo: { o: 'felizes', b: [-8, 0, 0], m: 'grande', cls: 'resp', ex: 'brilhos' },
+    pensando: { o: 'cima', b: [-4, 0, -12], m: 'torta', tilt: 4, cls: 'resp', ex: 'duvida' },
+    comemorando: { o: 'felizes', b: [-10, 0, 0], m: 'grande', cls: 'pula', ex: 'confete' },
+    assustado: { o: 'grandes', b: [-14, 0, 0], m: 'o', cls: 'treme', ex: 'suor' },
+    fogo: { o: 'abertos', b: [4, 16, -16], m: 'grande', cls: 'pula', ex: 'chamas' },
+    ops: { o: 'lado', b: [-2, -14, 14], m: 'onda', tilt: -3, cls: 'resp', ex: 'suor' },
+    dormindo: { o: 'fechados', b: [4, 0, 0], m: 'dorme', tilt: -7, cls: 'dorme', ex: 'zzz' }
+  };
+  function chamas() {
+    return '<g class="chama" style="transform-origin:400px 130px"><g transform="translate(400 138) scale(1.35) translate(-400 -138)"><path d="M400 138 C322 128 330 54 372 18 C378 56 404 56 412 28 C458 56 486 112 444 138 Z" fill="#FF4F8B" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/><path d="M400 138 C350 130 354 84 380 62 C388 84 408 84 414 66 C440 88 452 120 424 138 Z" fill="#FF8A1F"/><path d="M400 138 C374 132 376 108 394 96 C400 110 414 114 416 128 Z" fill="#FFD23F"/></g></g>';
+  }
+  function confete() {
+    var c = ['#FF4F8B', '#2EC4A6', '#6C4BFF', '#FF8A1F', '#35C7FF', '#FFD23F'];
+    var pos = [[170, 90], [250, 40], [330, 70], [460, 30], [540, 80], [620, 60], [210, 170], [590, 150], [150, 240], [650, 240]];
+    var s = '';
+    pos.forEach(function (p, i) {
+      s += '<g class="conf" style="animation-delay:' + (-i * .17) + 's;transform-origin:' + p[0] + 'px ' + p[1] + 'px">';
+      s += i % 2 ? '<rect x="' + p[0] + '" y="' + p[1] + '" width="20" height="20" rx="4" fill="' + c[i % 6] + '" stroke="' + INK + '" stroke-width="4" transform="rotate(' + (i * 25) + ' ' + p[0] + ' ' + p[1] + ')"/>' : '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="11" fill="' + c[i % 6] + '" stroke="' + INK + '" stroke-width="4"/>';
+      s += '</g>';
+    });
+    return s;
+  }
+  function brilhos() {
+    var f = function (x, y, k, z) {
+      var a = 22 * z, b = 7 * z;
+      return '<path class="brilho" style="transform-origin:' + x + 'px ' + y + 'px;animation-delay:' + k + 's" d="M' + x + ' ' + (y - a) + ' L' + (x + b) + ' ' + (y - b) + ' L' + (x + a) + ' ' + y + ' L' + (x + b) + ' ' + (y + b) + ' L' + x + ' ' + (y + a) + ' L' + (x - b) + ' ' + (y + b) + ' L' + (x - a) + ' ' + y + ' L' + (x - b) + ' ' + (y - b) + ' Z" fill="#FFD23F" stroke="' + INK + '" stroke-width="5" stroke-linejoin="round"/>';
+    };
+    return f(190, 190, 0, 1.2) + f(640, 150, -.5, 1.4) + f(620, 330, -1, 1);
+  }
+  function duvida() {
+    return '<g class="flutua"><circle cx="636" cy="120" r="44" fill="#FFFFFF" stroke="' + INK + '" stroke-width="7"/><text x="636" y="140" text-anchor="middle" font-family="Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="900" font-size="58" fill="' + INK + '">?</text><circle cx="590" cy="178" r="10" fill="#FFFFFF" stroke="' + INK + '" stroke-width="5"/></g>';
+  }
+  function suor() {
+    return '<g class="gota" style="animation-delay:-.6s"><path d="M572 190 C548 228 552 256 572 256 C592 256 596 228 572 190 Z" fill="#35C7FF" stroke="' + INK + '" stroke-width="6" stroke-linejoin="round"/></g>';
+  }
+  function zzz() {
+    var z = function (x, y, s, d) {
+      return '<text class="zz" style="animation-delay:' + d + 's" x="' + x + '" y="' + y + '" font-family="Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="900" font-size="' + s + '" fill="#FFD23F" stroke="' + INK + '" stroke-width="7" paint-order="stroke">Z</text>';
+    };
+    return z(600, 150, 60, -1.2) + z(640, 90, 46, -.5) + z(668, 40, 34, .2);
+  }
+  function pernas(p, id) {
+    if (!p.leg) return esc(PERNAS, id) + esc(MEIAS, id);
+    var d = 'M482 414 C514 468 584 498 628 462 C664 432 666 396 650 366';
+    var raised = '<g class="acena" style="transform-origin:482px 414px">' +
+      '<path d="' + d + '" fill="none" stroke="#2D2E35" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="#F7F1E2" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<g transform="translate(164 -411) translate(0 777) scale(1 -1) translate(0 -777)">' + esc(SOCK_D, id) + '</g></g>';
+    return '<g>' + PERNA_E + '</g>' + esc(SOCK_E, id) + raised;
+  }
+  window.qlDazSvg = function (pose) {
+    var p = POSES[pose] || POSES.parado, id = ++N;
+    var mouth = boca(p.m).replace('@@BOCA@@', '<g clip-path="url(#c' + id + '-boca)"><rect x="280" y="310" width="140" height="75" fill="#4A2A35"/><ellipse cx="362" cy="368" rx="34" ry="15" fill="#FF8599"/></g>');
+    var fx = '';
+    if (p.ex === 'chamas') fx = chamas();
+    var top = '';
+    if (p.ex === 'confete') top = confete();
+    if (p.ex === 'brilhos') top = brilhos();
+    if (p.ex === 'duvida') top = duvida();
+    if (p.ex === 'suor') top = suor();
+    if (p.ex === 'zzz') top = zzz();
+    var b = p.b;
+    var rosto = olho(0, p.o) + olho(1, p.o) + sobr(0, b[0] + b[1] * 0, b[1]) + sobr(1, b[0], -(b[2] ? b[2] : 0) * (p.b[1] ? -1 : 1));
+    rosto = olho(0, p.o) + olho(1, p.o) + sobr(0, b[0], b[1]) + sobr(1, b[0], b[2]);
+    return '<svg viewBox="110 0 720 950" role="img" aria-label="Daz" class="daz ' + p.cls + '"><defs>' + esc(DEFS, id) + '</defs>' +
+      '<ellipse cx="392" cy="924" rx="250" ry="14" fill="#9B9588" opacity=".25"/>' +
+      '<g class="tudo">' + pernas(p, id) +
+      '<g transform="rotate(' + (p.tilt || 0) + ' 392 432)"><g class="dado" style="transform-origin:392px 432px">' +
+      '<g clip-path="url(#c' + id + '-dado)"><rect x="215" y="112" width="390" height="330" fill="#F7F1E2"/><polygon points="222,176 355,116 584,126 492,184" fill="#FCF9F2"/><polygon points="488,180 598,146 598,386 488,434" fill="#EDE4CE"/></g>' +
+      mouth + rosto +
+      '<g clip-path="url(#c' + id + '-corte)" fill="' + INK + '">' + FRAME.map(function (d) { return '<path d="' + d + '"/>'; }).join('') + '</g>' +
+      fx + '</g></g>' + top + '</g></svg>';
+  };
+})();
 const QL_ANEIS = ['#1b1033', '#2b1b6e', '#6a4cff', '#ff4f8b', '#ff8a1f', '#ffd23f', '#fff3d6'];
 let _qlArcLista = null;
 let _qlTransBusy = false;
@@ -3822,7 +4023,8 @@ function qlArcLegInner() {
   _ql.ordem.forEach(d => { if (_ql.ef[d]) ids.add(_ql.ef[d]); });
   _ql.board.forEach(d => { if (d !== null && _ql.ef[d] === 'preso') ids.add('preso'); });
   if (!ids.size) return '<span>Dados coloridos têm efeitos</span>';
-  const itens = [...ids].filter(k => QL_ARC_LEG[k]).map(k => `<span><b>${qlArcIco(k, 0)}</b> ${QL_ARC_LEG[k]}</span>`);
+  const lista = [...ids].filter(k => QL_ARC_LEG[k]);
+  const itens = lista.map(k => lista.length > 4 ? `<span><b>${qlArcIco(k, 0)}</b></span>` : `<span><b>${qlArcIco(k, 0)}</b> ${QL_ARC_LEG[k]}</span>`);
   return itens.length ? itens.join('') : '<span>Dados coloridos têm efeitos</span>';
 }
 
@@ -3893,7 +4095,14 @@ function qlArcPontuar(a, melhor, fm) {
     itens.push({ texto: p.texto, pts: Math.round((Math.round(soma * mult) + bonus + extra) * fm), cells: p.cells, mult });
   });
   const combo = itens.length > 1 ? Math.round(5 * (itens.length - 1) * fm) : 0;
-  return { itens, vanish, tempo, combo, epicos: epicos.size, total: itens.reduce((x, i) => x + i.pts, 0) + combo };
+  const cont = {};
+  a.palavras.forEach(p => {
+    if (!p.ok) return;
+    p.cells.forEach(c => { cont[c] = (cont[c] || 0) + 1; });
+  });
+  const cruzCells = Object.keys(cont).map(Number).filter(c => cont[c] > 1 && !mal.has(_ql.board[c]));
+  const cruz = Math.round(QL_ARC_CRUZ * cruzCells.length * fm);
+  return { itens, vanish, tempo, combo, cruz, cruzCells, epicos: epicos.size, total: itens.reduce((x, i) => x + i.pts, 0) + combo + cruz };
 }
 
 function qlArcPopup(el, txt, cls) {
@@ -3963,6 +4172,83 @@ function qlArcDisparos() {
   return msg;
 }
 
+function qlArcUrgencia() {
+  const rel = qlRestanteMs();
+  const body = document.getElementById('qlBody');
+  const urg = rel !== null && rel > 0 && rel <= 10000 && _ql.tela === 'jogo';
+  if (body) body.classList.toggle('ql-urg10', urg);
+  if (!urg) { _ql.urgSeg = 0; return; }
+  const seg = Math.ceil(rel / 1000);
+  if (_ql.urgSeg !== seg) {
+    _ql.urgSeg = seg;
+    qlTom(seg <= 3 ? 1320 : 990, 0.06, 0.05, 0, 'sine');
+    qlVibrar(seg <= 3 ? 16 : 8);
+  }
+}
+
+function qlDazIniciar() {
+  if (_ql.daz && _ql.daz.int) clearInterval(_ql.daz.int);
+  _ql.daz = { lado: 'e', pose: 'acenando', ate: Date.now() + 2600, atual: '', ladoAtual: 'e', ult: Date.now(), int: null };
+  _ql.daz.int = setInterval(() => {
+    if (_ql.modo !== 'arcade' || !_ql.sessao) { clearInterval(_ql.daz && _ql.daz.int); return; }
+    qlDazAtualizar();
+  }, 700);
+}
+
+function qlDazBase() {
+  const rel = qlRestanteMs();
+  if (_ql.fogoAte && _ql.fogoAte > Date.now()) return 'fogo';
+  if (rel !== null && rel > 0 && rel <= 10000) return 'assustado';
+  if (Date.now() - _ql.daz.ult > 15000) return 'pensando';
+  return 'parado';
+}
+
+function qlDazPoseAtual() {
+  const d = _ql.daz;
+  if (!d) return 'parado';
+  return d.ate > Date.now() ? d.pose : qlDazBase();
+}
+
+function qlDazHtml() {
+  if (_ql.modo !== 'arcade' || _ql.tela !== 'jogo' || !_ql.daz || !window.qlDazSvg) return '';
+  const p = qlDazPoseAtual();
+  _ql.daz.atual = p;
+  _ql.daz.ladoAtual = _ql.daz.lado;
+  return `<div class="daz-w ${_ql.daz.lado}" id="qlDaz" aria-hidden="true">${window.qlDazSvg(p)}</div>`;
+}
+
+function qlDazAtualizar() {
+  const el = document.getElementById('qlDaz');
+  const d = _ql.daz;
+  if (!el || !d) return;
+  const p = qlDazPoseAtual();
+  const mudouLado = d.lado !== d.ladoAtual;
+  if (p === d.atual && !mudouLado) return;
+  d.atual = p;
+  d.ladoAtual = d.lado;
+  el.className = 'daz-w ' + d.lado + (mudouLado ? ' entra' : '');
+  el.innerHTML = window.qlDazSvg(p);
+}
+
+function qlDazReagir(pose, ms, trocar) {
+  const d = _ql.daz;
+  if (!d) return;
+  d.pose = pose;
+  d.ate = Date.now() + ms;
+  d.ult = Date.now();
+  if (trocar) d.lado = d.lado === 'e' ? 'd' : 'e';
+  qlDazAtualizar();
+}
+
+function qlDazPoseResumo(s) {
+  if (s.novoRec) return 'comemorando';
+  if (s.fogos) return 'fogo';
+  if (s.pontos >= 400) return 'comemorando';
+  if (s.pontos >= 250) return 'sorrindo';
+  if (s.pontos >= 100) return 'acenando';
+  return 'ops';
+}
+
 function qlArcContadores() {
   const agora = Date.now();
   ['fant', 'bomba'].forEach(t => {
@@ -4029,6 +4315,7 @@ function qlArcTick() {
       _ql.erros = [];
       qlRenderArea();
       qlAviso(msg, 2600);
+      qlDazReagir('assustado', 1800, false);
       qlTom(220, 0.1, 0.2, 0);
       qlVibrar(18);
     }
@@ -4059,6 +4346,7 @@ function qlArcVerificar() {
     qlRenderArea();
     qlTremer();
     s.erros++;
+    qlDazReagir('ops', 1700, false);
     qlAviso(`${nomes} não vale`, 3000);
     return;
   }
@@ -4066,6 +4354,9 @@ function qlArcVerificar() {
   const r = qlArcPontuar(a, s.melhorPts, fogoOn ? QL_ARC_FOGO_MULT : 1);
   const todos = _ql.ordem.length > 0 && _ql.ordem.every(d => r.vanish.has(d));
   if (todos) r.total += QL_ARC_FOGO_BONUS;
+  if (todos) qlDazReagir('fogo', 2600, false);
+  else if (r.itens.length >= 2 || r.itens.some(i => i.pts >= 30)) qlDazReagir('comemorando', 2000, true);
+  else qlDazReagir('sorrindo', 1500, false);
   s.pontos += r.total;
   s.epicos += r.epicos;
   r.itens.forEach(i => {
@@ -4075,7 +4366,12 @@ function qlArcVerificar() {
   });
   if (r.tempo) s.fimEm += r.tempo;
   const cor = Object.keys(resol).filter(k => r.vanish.has(+k)).map(k => resol[k]);
-  let msg = `+${r.total} pts${r.combo ? ` (combo +${r.combo})` : ''}${r.tempo ? ` · +${r.tempo / 1000} s` : ''}${cor.length ? ` · coringa = ${cor.join(', ')}` : ''}`;
+  const partes = [`+${r.total} pts`];
+  if (r.combo) partes.push(`combo +${r.combo}`);
+  if (r.cruz) partes.push(`cruzamento +${r.cruz}`);
+  if (r.tempo) partes.push(`+${r.tempo / 1000} s`);
+  if (cor.length) partes.push(`coringa = ${cor.join(', ')}`);
+  let msg = partes.join(' · ');
   if (fogoOn) msg = `Fogo ×${QL_ARC_FOGO_MULT}! ${msg}`;
   if (todos) {
     s.fogos++;
@@ -4097,6 +4393,7 @@ function qlArcVerificar() {
   }
   qlBrilhar(bons, 0.5);
   r.itens.forEach(i => qlArcPopup(document.querySelector('#qlBoard [data-cel="' + i.cells[0] + '"]'), '+' + i.pts));
+  r.cruzCells.slice(0, 4).forEach(c => qlArcPopup(document.querySelector('#qlBoard [data-cel="' + c + '"]'), '+' + Math.round(QL_ARC_CRUZ * (fogoOn ? QL_ARC_FOGO_MULT : 1)), 'cruz'));
   sair.forEach(d => {
     const c = _ql.board.indexOf(d);
     const el = c >= 0 ? document.querySelector('#qlBoard .ql-cell.tile[data-cel="' + c + '"]') : null;
