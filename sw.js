@@ -1,4 +1,4 @@
-const VERSION='v25';
+const VERSION='v26';
 const APP='igreja-app-'+VERSION;
 const FONTS='igreja-fonts';
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
