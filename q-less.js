@@ -769,17 +769,19 @@ html[data-qlskin="fliper"] .ql-slot.cheio::before,.ql-sk[data-skin="fliper"] .ql
 .daz-pal{position:absolute;top:10px;left:-999px;pointer-events:none}
 .daz-w.sobe svg,.daz-pal.sobe svg{animation:dzSobe .5s cubic-bezier(.3,1.4,.5,1)}
 @keyframes dzSobe{from{transform:translateY(75%)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){.daz-w,.daz-pal{transition:none!important}}
+@keyframes dzLevanta{from{transform:rotate(85deg)}to{transform:rotate(0)}}
+.daz .levanta{animation:dzLevanta .7s cubic-bezier(.3,1.25,.5,1) both}
+.ql-body.ql-arc.ql-jogo{overflow:visible}
+.ql-body.ql-arc.ql-jogo .ql-mesa{z-index:7}
+@media (prefers-reduced-motion:reduce){.daz-w,.daz-pal{transition:none!important}.daz .levanta{animation:none}}
 .arc-esg{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(27,16,51,.38);animation:esgFundo .25s ease-out;-webkit-tap-highlight-color:transparent}
 @keyframes esgFundo{from{opacity:0}to{opacity:1}}
 .arc-esg-t{display:flex;flex-direction:column;align-items:center;gap:2px;transform:rotate(-6deg);font-family:'Arial Rounded MT Bold','Trebuchet MS',var(--sans),sans-serif;font-weight:900;text-transform:uppercase;line-height:.95;text-align:center;-webkit-text-stroke:9px #1b1033;paint-order:stroke fill;animation:esgPop .6s cubic-bezier(.3,1.5,.5,1) both}
 .arc-esg-t span{display:block;text-shadow:5px 6px 0 #1b1033;white-space:nowrap}
 .arc-esg-t .l1{font-size:min(19vw,92px);color:#ffd23f}
 .arc-esg-t .l2{font-size:min(12.6vw,62px);color:#ff4f8b}
-.arc-esg-t .l3{font-size:13px;letter-spacing:.06em;color:#fff3d6;-webkit-text-stroke:4px #1b1033;text-shadow:none;margin-top:12px;animation:esgPisca 1s ease-in-out infinite alternate}
 @keyframes esgPop{0%{transform:rotate(-6deg) scale(3.2);opacity:0}60%{opacity:1}100%{transform:rotate(-6deg) scale(1);opacity:1}}
-@keyframes esgPisca{from{opacity:.35}to{opacity:1}}
-@media (prefers-reduced-motion:reduce){.arc-esg-t,.arc-esg-t .l3{animation:none}}
+@media (prefers-reduced-motion:reduce){.arc-esg-t{animation:none}}
 .arc-pre-acoes{display:flex;gap:10px;width:100%}
 .ql-body .arc-pre-acoes .ql-btn.sec{flex:1 1 0;min-width:0;min-height:46px}
 .arc-play-w{flex:none;display:flex;justify-content:center;margin-top:2px}
@@ -792,7 +794,7 @@ html[data-qlskin="fliper"] .ql-slot.cheio::before,.ql-sk[data-skin="fliper"] .ql
 @media (prefers-reduced-motion:reduce){.arc-play svg{animation:none}}
 .ql-body.ql-arc .arc-pre-t{font-size:clamp(36px,12vw,56px);font-weight:900;line-height:1;text-transform:uppercase;color:var(--a-pink);text-shadow:3px 3px 0 var(--a-ink)}
 @media (max-height:560px){.daz-w{display:none}.ql-body.ql-arc.ql-jogo .ql-mesa{padding-top:0}}
-.daz-fim{flex:1 1 0;min-height:0;position:relative;overflow-x:clip;overflow-y:visible}
+.daz-fim{flex:1 1 0;min-height:0;position:relative;overflow-x:clip;overflow-y:visible;margin-left:-14px;margin-right:-14px}
 .arc-res-txt{min-width:0}
 .ql-body.ql-arc .al-wrap{display:flex;flex-direction:column;gap:10px;padding:4px 2px 10px}
 .al-h{font:900 15px 'Arial Rounded MT Bold','Trebuchet MS',sans-serif;color:#ffd23f;text-shadow:2px 2px 0 #1b1033,-1px -1px 0 #1b1033,1px -1px 0 #1b1033,-1px 1px 0 #1b1033;letter-spacing:.04em;margin-top:6px}
@@ -2084,7 +2086,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '3.0';
+const QL_VERSAO = '3.1';
 
 let _qlAudio = null;
 
@@ -3856,24 +3858,29 @@ function qlAlbumHtml() {
       '<path d="' + d + '" fill="none" stroke="#F7F1E2" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<path d="' + d + '" transform="translate(8,0)" fill="none" stroke="#EAE0C8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
   }
-  function meia(A, f, id) {
-    var T = 'translate(' + A.x + ' ' + A.y + ') rotate(' + (-A.pitch) + ') scale(-1 1) translate(-289 -784)';
+  function meia(A, f, id, esq) {
+    var T = 'translate(' + A.x + ' ' + A.y + ') rotate(' + (-A.pitch) + ') scale(' + (esq ? 1 : -1) + ' 1) translate(-289 -784)';
     var S = esc(SOCK_E, id);
     return '<g transform="' + T + '"><g clip-path="url(#c' + id + '-st)">' + S + '</g>' +
       '<g transform="translate(266 0) scale(' + f + ' 1) translate(-266 0)"><g clip-path="url(#c' + id + '-sf)">' + S + '</g></g></g>';
   }
   function pernaLevantada(id) {
-    var d = 'M440 414 C472 468 542 498 586 462 C622 432 624 396 608 366';
-    return '<g class="acena" style="transform-origin:440px 414px">' +
+    var d = 'M482 414 C514 468 584 498 628 462 C664 432 666 396 650 366';
+    return '<g>' + PERNA_E + '</g>' + esc(SOCK_E, id) +
+      '<g class="levanta" style="transform-origin:482px 414px"><g class="acena" style="transform-origin:482px 414px">' +
       '<path d="' + d + '" fill="none" stroke="#2D2E35" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<path d="' + d + '" fill="none" stroke="#F7F1E2" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<g transform="translate(122 -411) translate(0 777) scale(1 -1) translate(0 -777)">' + esc(SOCK_D, id) + '</g></g>';
+      '<g transform="translate(164 -411) translate(0 777) scale(1 -1) translate(0 -777)">' + esc(SOCK_D, id) + '</g></g></g>';
   }
-  function pernasHtml(id, fase, fl, levanta) {
+  function pernasHtml(id, fase, fl, levanta, u) {
     var legs, bob = 0, sway = 0;
     if (fase == null) {
-      var A0 = { x: HXL, y: GY, lift: 0, pitch: 0 }, A1 = { x: HXR, y: GY, lift: 0, pitch: 0 };
-      legs = perna(HXL, HY, A0) + meia(A0, fl, id) + (levanta ? pernaLevantada(id) : perna(HXR, HY, A1) + meia(A1, fl, id));
+      if (levanta) legs = pernaLevantada(id);
+      else if (u === 1) legs = esc(PERNAS, id) + esc(MEIAS, id);
+      else {
+        var E0 = { x: 288, y: GY, lift: 0, pitch: 0 }, E1 = { x: 492, y: GY - 4, lift: 0, pitch: 0 };
+        legs = perna(305, HY, E0) + meia(E0, fl, id, true) + perna(482, HY, E1) + meia(E1, fl, id, false);
+      }
     } else {
       var c0 = fase - Math.floor(fase), cB = (c0 + .5) % 1;
       var B0 = ankle(HXL, c0), B1 = ankle(HXR, cB);
@@ -3884,7 +3891,7 @@ function qlAlbumHtml() {
     return { legs: legs, cubo: 'translate(0 ' + (-bob) + ') rotate(' + sway + ' 392 440)' };
   }
   window.qlDazAnimar = function (svg, fase) {
-    var id = svg.getAttribute('data-did'), pr = pernasHtml(id, fase, 1, false);
+    var id = svg.getAttribute('data-did'), pr = pernasHtml(id, fase, 1, false, 1);
     var lg = svg.querySelector('.legs'), cb = svg.querySelector('.cubo');
     if (lg) lg.innerHTML = lg.getAttribute('data-l') === '1' ? '<g transform="translate(784 0) scale(-1 1)">' + pr.legs + '</g>' : pr.legs;
     if (cb) cb.setAttribute('data-bob', pr.cubo);
@@ -3900,14 +3907,16 @@ function qlAlbumHtml() {
     var kf = Math.cos(kt) / Math.cos(k0), ks = Math.sin(kt) / Math.sin(k0);
     var Wn = 273 * kf + 110 * ks, cc = 392 + 14.5 * u, L0 = cc - Wn / 2;
     var mouth = boca(p.m).replace('@@BOCA@@', '<g clip-path="url(#c' + id + '-boca)"><rect x="280" y="310" width="140" height="75" fill="#4A2A35"/><ellipse cx="362" cy="368" rx="34" ry="15" fill="#FF8599"/></g>');
-    var fx = '';
-    if (p.ex === 'chamas') fx = chamas();
+    var fx = '', sem = o.fx === false;
+    if (p.ex === 'chamas' && !sem) fx = chamas();
     var top = '';
-    if (p.ex === 'confete') top = confete();
-    if (p.ex === 'brilhos') top = brilhos();
-    if (p.ex === 'duvida') top = duvida();
-    if (p.ex === 'suor') top = suor();
-    if (p.ex === 'zzz') top = zzz();
+    if (!sem) {
+      if (p.ex === 'confete') top = confete();
+      if (p.ex === 'brilhos') top = brilhos();
+      if (p.ex === 'duvida') top = duvida();
+      if (p.ex === 'suor') top = suor();
+      if (p.ex === 'zzz') top = zzz();
+    }
     var b = p.b;
     var rosto = olho(0, p.o) + olho(1, p.o) + sobr(0, b[0], b[1]) + sobr(1, b[0], b[2]);
     var frame = FRAME.map(function (d, i) { return C && i === 1 ? '' : '<path d="' + d + '"/>'; }).join('') + (C ? DGLIFO : '');
@@ -3917,7 +3926,7 @@ function qlAlbumHtml() {
     var TL = 'translate(' + L0 + ' 0) scale(' + kf + ' 1) translate(-215 0)';
     var TR = 'translate(' + (L0 + 273 * kf) + ' 0) scale(' + Math.max(ks, .0001) + ' 1) translate(-488 0)';
     var fl = Math.max(u, .3);
-    var pr = pernasHtml(id, fase, fl, !!p.leg && u === 1 && fase == null);
+    var pr = pernasHtml(id, fase, fl, !!p.leg && u === 1 && fase == null, u);
     var edge = u < .95 ? '<path d="M487,119 C485,230 489,340 487,433" fill="none" stroke="#2D2E35" stroke-width="5" stroke-linecap="round" opacity="' + (1 - u) + '" transform="' + TL + '"/>' : '';
     var esp = C ? ' translate(784 0) scale(-1 1)' : '';
     var cubo = '<g class="cubo" data-esp="' + esp + '" transform="' + pr.cubo + esp + '"><g transform="' + TL + '"><g clip-path="url(#c' + id + '-bl)">' + arte + '</g></g>' +
@@ -4288,7 +4297,7 @@ function qlAtorLivre(a) {
 }
 
 function qlAtorDesenhar(a) {
-  if (a.el) a.el.innerHTML = a.vis && window.qlDazSvg ? window.qlDazSvg(a.pose, { dir: a.dir, frame: a.frame, fase: a.anda ? a.fase : null }) : '';
+  if (a.el) a.el.innerHTML = a.vis && window.qlDazSvg ? window.qlDazSvg(a.pose, { dir: a.dir, frame: a.frame, fase: a.anda ? a.fase : null, fx: !a.semFx }) : '';
 }
 
 function qlAtorAnexar(a, el) {
@@ -4392,6 +4401,37 @@ function qlAtorAnda(a, x1, vel, cb) {
   a.oc = true;
   const ir = () => qlAtorIr(a, x1, vel, cb);
   if (nd !== a.dir && Math.abs(x1 - x) > 4) qlAtorVirar(a, nd, ir); else ir();
+}
+
+function qlAtorPula(a, dx, cb) {
+  const x = qlAtorPos(a), dur = 520;
+  clearTimeout(a.tm);
+  cancelAnimationFrame(a.raf);
+  a.x = x; a.x1 = x + dx; a.t0 = Date.now(); a.dur = dur; a.oc = true; a.anda = false;
+  if (a.el) {
+    a.el.style.transition = 'none';
+    a.el.style.left = x + 'px';
+    void a.el.offsetWidth;
+    a.el.style.transition = 'left ' + (dur / 1000) + 's ease-in-out';
+    a.el.style.left = (x + dx) + 'px';
+    if (a.el.animate) a.el.animate([{ transform: 'translateY(0)' }, { transform: 'translateY(' + (-a.el.offsetHeight * 0.2) + 'px)', offset: 0.5 }, { transform: 'translateY(0)' }], { duration: dur, easing: 'ease-out' });
+  }
+  a.tm = setTimeout(() => { a.x = x + dx; a.dur = 0; a.oc = false; if (cb) cb(); }, dur);
+}
+
+function qlAtorPulos(a, min, max, w, n, cb) {
+  let i = 0;
+  let sg = qlAtorPos(a) > (min + max) / 2 ? -1 : 1;
+  const passo = () => {
+    if (i >= n || !a.vis || !a.el || !a.el.isConnected) { a.oc = false; if (cb) cb(); return; }
+    i++;
+    const x = qlAtorPos(a);
+    let dx = sg * w * 0.5;
+    if (x + dx < min || x + dx > max) { sg = -sg; dx = sg * w * 0.5; }
+    sg = -sg;
+    qlAtorPula(a, dx, passo);
+  };
+  passo();
 }
 
 function qlAtorSobe(a) {
@@ -4563,7 +4603,7 @@ function qlDazReagir(pose, ms, trocar) {
   if (a.el !== g.el) qlAtorAnexar(a, g.el);
   qlDazMostrar(ms + 5500, g);
   if (a.vis && (a.anda || d.saindo || a.oc)) qlDazFreia(g);
-  if (trocar && a.vis && !a.virando) qlAtorVirar(a, a.dir === 'd' ? 'e' : 'd', null);
+  if (trocar && a.vis && !a.virando) qlAtorPulos(a, g.min, g.max, g.w, 3, () => qlDazAtualizar());
   a.pose = qlDazPoseAtual();
   qlAtorDesenhar(a);
 }
@@ -4591,7 +4631,8 @@ function qlPalcoIniciar(tipo) {
   el.style.width = w + 'px';
   const W = st.clientWidth;
   const g = { W, w, min: 4, max: Math.max(4, W - w - 4), out0: -w - 8, out1: W + 8 };
-  const a = qlAtorNovo('sorrindo');
+  const a = qlAtorNovo(tipo === 'arcpre' ? 'parado' : 'sorrindo');
+  a.semFx = tipo === 'arcpre';
   const pal = { a, vivo: true, tm: null, lado: true };
   _ql.pal = pal;
   a.el = el;
@@ -4599,7 +4640,7 @@ function qlPalcoIniciar(tipo) {
   const vivo = () => pal.vivo && a.el && a.el.isConnected;
   const espera = (ms, fn) => { clearTimeout(pal.tm); pal.tm = setTimeout(() => { if (vivo()) fn(); }, ms); };
   if (tipo === 'arcpre') {
-    a.pose = 'acenando';
+    a.pose = 'parado';
     qlAtorPosicionar(a, (W - w) / 2);
     qlAtorDesenhar(a);
     qlAtorSobe(a);
@@ -4610,12 +4651,12 @@ function qlPalcoIniciar(tipo) {
         alvo = g.min + Math.random() * (g.max - g.min);
         if (Math.abs(alvo - qlAtorPos(a)) > (g.max - g.min) * 0.35) break;
       }
-      qlAtorAnda(a, alvo, w * 0.6, () => {
+      qlAtorAnda(a, alvo, w * 0.42, () => {
         if (!vivo()) return;
         const poses = ['parado', 'sorrindo', 'acenando', 'parado'];
         a.pose = poses[Math.floor(Math.random() * poses.length)];
         qlAtorDesenhar(a);
-        espera(2400 + Math.random() * 3200, () => { a.pose = 'parado'; qlAtorDesenhar(a); espera(500 + Math.random() * 900, ciclo); });
+        espera(3000 + Math.random() * 3500, () => { a.pose = 'parado'; qlAtorDesenhar(a); espera(900 + Math.random() * 1400, ciclo); });
       });
     };
     espera(2600, ciclo);
@@ -4634,7 +4675,8 @@ function qlPalcoIniciar(tipo) {
       if (!vivo()) return;
       a.pose = pose;
       qlAtorDesenhar(a);
-      espera(4500, sair);
+      if (pose === 'comemorando' || pose === 'fogo') qlAtorPulos(a, g.min, g.max, w, 3, null);
+      espera(5200, sair);
     });
   };
   const sair = () => {
@@ -4668,7 +4710,7 @@ function qlArcTempoEsgotado() {
   o.className = 'arc-esg';
   o.id = 'qlEsg';
   o.setAttribute('onclick', 'qlArcEsgPular()');
-  o.innerHTML = '<div class="arc-esg-t"><span class="l1">Tempo</span><span class="l2">esgotado!</span><span class="l3">toque para ver o resultado</span></div>';
+  o.innerHTML = '<div class="arc-esg-t"><span class="l1">Tempo</span><span class="l2">esgotado!</span></div>';
   body.appendChild(o);
   qlTom(330, 0.18, 0.14, 0, 'square');
   qlTom(247, 0.18, 0.14, 0.2, 'square');
@@ -4983,7 +5025,7 @@ function qlArcDica() {
   let visto = false;
   try { visto = !!localStorage.getItem('qlAlbumDica'); localStorage.setItem('qlAlbumDica', '1'); } catch (e) {}
   if (visto) return;
-  setTimeout(() => { if (_ql.modo === 'arcade' && _ql.tela === 'jogo') qlAviso('Toque na legenda ou no ? para ver o que cada dado faz', 5200); }, 900);
+  setTimeout(() => { if (_ql.modo === 'arcade' && _ql.tela === 'jogo') qlAviso('Toque na legenda para ver os dados', 5200); }, 900);
 }
 
 window.abrirQLess = qlAbrir;
