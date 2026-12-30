@@ -767,13 +767,8 @@ html[data-qlskin="fliper"] .ql-slot.cheio::before,.ql-sk[data-skin="fliper"] .ql
 .daz-w{position:absolute;z-index:-1;height:var(--dh);width:calc(var(--dh) * .7579);top:calc(var(--pt) + (100cqh - min(100cqw,100cqh)) / 2 - var(--dh) * .66);left:-999px;pointer-events:none}
 .daz-w svg,.daz-pal svg{display:block;width:100%;height:100%;overflow:visible}
 .daz-pal{position:absolute;top:10px;left:-999px;pointer-events:none}
-.daz-w.vira svg,.daz-pal.vira svg{animation:dzVira .42s ease-in-out}
-@keyframes dzVira{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.06)}}
 .daz-w.sobe svg,.daz-pal.sobe svg{animation:dzSobe .5s cubic-bezier(.3,1.4,.5,1)}
 @keyframes dzSobe{from{transform:translateY(75%)}to{transform:none}}
-.daz.anda .tudo{animation:dzAnda .46s ease-in-out infinite;transform-origin:392px 925px}
-@keyframes dzAnda{0%,100%{transform:rotate(-3.5deg) translateY(0)}25%{transform:rotate(0) translateY(-16px)}50%{transform:rotate(3.5deg) translateY(0)}75%{transform:rotate(0) translateY(-16px)}}
-.daz.anda .dado{animation:dzBal .46s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.daz-w,.daz-pal{transition:none!important}}
 .arc-esg{position:absolute;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;cursor:pointer;background:rgba(27,16,51,.38);animation:esgFundo .25s ease-out;-webkit-tap-highlight-color:transparent}
 @keyframes esgFundo{from{opacity:0}to{opacity:1}}
@@ -2089,7 +2084,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.9';
+const QL_VERSAO = '3.0';
 
 let _qlAudio = null;
 
@@ -3838,19 +3833,72 @@ function qlAlbumHtml() {
     };
     return z(600, 150, 60, -1.2) + z(640, 90, 46, -.5) + z(668, 40, 34, .2);
   }
-  function pernas(p, id) {
-    if (!p.leg) return esc(PERNAS, id) + esc(MEIAS, id);
-    var d = 'M482 414 C514 468 584 498 628 462 C664 432 666 396 650 366';
-    var raised = '<g class="acena" style="transform-origin:482px 414px">' +
+  var DGLIFO = '<g fill="none" stroke="' + INK + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(540 277) matrix(1 -0.3 0 1 0 0) scale(-1 1)"><path d="M-15 -47 C-16 -16 -14 20 -15 48"/><path d="M-13 -48 C26 -52 40 -22 39 2 C38 30 24 50 -13 47"/></g>';
+  function interp(pts, c) {
+    for (var i = 0; i < pts.length - 1; i++) {
+      if (c >= pts[i][0] && c <= pts[i + 1][0]) { var k = (c - pts[i][0]) / (pts[i + 1][0] - pts[i][0]); return pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k; }
+    }
+    return pts[pts.length - 1][1];
+  }
+  var PITCH = [[0, 14], [.25, 0], [.6, -24], [.75, -10], [1, 14]];
+  var DUTY = .6, GY = 780, HY = 414, STRIDE = 74, LIFT = 46, HXL = 346, HXR = 440;
+  function ankle(hx, c) {
+    var ax, ay, lift = 0;
+    if (c < DUTY) { ax = hx + STRIDE - 2 * STRIDE * (c / DUTY); ay = GY; }
+    else { var s = (c - DUTY) / (1 - DUTY); ax = hx - STRIDE + 2 * STRIDE * (.5 - .5 * Math.cos(Math.PI * s)); lift = Math.sin(Math.PI * s); ay = GY - LIFT * lift; }
+    return { x: ax, y: ay, lift: lift, pitch: interp(PITCH, c) };
+  }
+  function perna(hx, hy, A) {
+    var dx = A.x - hx, dy = A.y - hy;
+    var kb = 14 + 60 * A.lift + Math.max(0, -dx) * .12;
+    var d = 'M' + hx + ',' + hy + ' C' + (hx + dx * .12 + kb) + ',' + (hy + dy * .34) + ' ' + (A.x - dx * .06 - 8 * A.lift) + ',' + (A.y - dy * .36) + ' ' + A.x + ',' + (A.y - 4);
+    return '<path d="' + d + '" fill="none" stroke="#2D2E35" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="#F7F1E2" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + d + '" transform="translate(8,0)" fill="none" stroke="#EAE0C8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  function meia(A, f, id) {
+    var T = 'translate(' + A.x + ' ' + A.y + ') rotate(' + (-A.pitch) + ') scale(-1 1) translate(-289 -784)';
+    var S = esc(SOCK_E, id);
+    return '<g transform="' + T + '"><g clip-path="url(#c' + id + '-st)">' + S + '</g>' +
+      '<g transform="translate(266 0) scale(' + f + ' 1) translate(-266 0)"><g clip-path="url(#c' + id + '-sf)">' + S + '</g></g></g>';
+  }
+  function pernaLevantada(id) {
+    var d = 'M440 414 C472 468 542 498 586 462 C622 432 624 396 608 366';
+    return '<g class="acena" style="transform-origin:440px 414px">' +
       '<path d="' + d + '" fill="none" stroke="#2D2E35" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>' +
       '<path d="' + d + '" fill="none" stroke="#F7F1E2" stroke-width="31" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '<g transform="translate(164 -411) translate(0 777) scale(1 -1) translate(0 -777)">' + esc(SOCK_D, id) + '</g></g>';
-    return '<g>' + PERNA_E + '</g>' + esc(SOCK_E, id) + raised;
+      '<g transform="translate(122 -411) translate(0 777) scale(1 -1) translate(0 -777)">' + esc(SOCK_D, id) + '</g></g>';
   }
-  var DGLIFO = '<g fill="none" stroke="' + INK + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" transform="translate(540 277) matrix(1 -0.3 0 1 0 0) scale(-1 1)"><path d="M-15 -47 C-16 -16 -14 20 -15 48"/><path d="M-13 -48 C26 -52 40 -22 39 2 C38 30 24 50 -13 47"/></g>';
-  window.qlDazSvg = function (pose, opt) {
-    var esq = !!(opt && opt.dir === 'e');
+  function pernasHtml(id, fase, fl, levanta) {
+    var legs, bob = 0, sway = 0;
+    if (fase == null) {
+      var A0 = { x: HXL, y: GY, lift: 0, pitch: 0 }, A1 = { x: HXR, y: GY, lift: 0, pitch: 0 };
+      legs = perna(HXL, HY, A0) + meia(A0, fl, id) + (levanta ? pernaLevantada(id) : perna(HXR, HY, A1) + meia(A1, fl, id));
+    } else {
+      var c0 = fase - Math.floor(fase), cB = (c0 + .5) % 1;
+      var B0 = ankle(HXL, c0), B1 = ankle(HXR, cB);
+      bob = 9 * Math.abs(Math.sin(2 * Math.PI * (c0 + .1)));
+      sway = Math.sin(2 * Math.PI * c0) * 1.6;
+      legs = perna(HXL, HY - bob, B0) + meia(B0, fl, id) + perna(HXR, HY - bob, B1) + meia(B1, fl, id);
+    }
+    return { legs: legs, cubo: 'translate(0 ' + (-bob) + ') rotate(' + sway + ' 392 440)' };
+  }
+  window.qlDazAnimar = function (svg, fase) {
+    var id = svg.getAttribute('data-did'), pr = pernasHtml(id, fase, 1, false);
+    var lg = svg.querySelector('.legs'), cb = svg.querySelector('.cubo');
+    if (lg) lg.innerHTML = lg.getAttribute('data-l') === '1' ? '<g transform="translate(784 0) scale(-1 1)">' + pr.legs + '</g>' : pr.legs;
+    if (cb) cb.setAttribute('data-bob', pr.cubo);
+    if (cb) cb.setAttribute('transform', pr.cubo + (cb.getAttribute('data-esp') || ''));
+  };
+  window.qlDazFaseVel = function (velUnidades, dt) { return dt * velUnidades * DUTY / (2 * STRIDE); };
+  window.qlDazSvg = function (pose, o) {
+    o = o || {};
+    var fr = o.frame || { u: 1, L: o.dir === 'e', C: o.dir !== 'e' };
+    var u = fr.u, L = !!fr.L, C = !!fr.C, fase = o.fase == null ? null : o.fase;
     var p = POSES[pose] || POSES.parado, id = ++N;
+    var kt = u * 22 * Math.PI / 180, k0 = 22 * Math.PI / 180;
+    var kf = Math.cos(kt) / Math.cos(k0), ks = Math.sin(kt) / Math.sin(k0);
+    var Wn = 273 * kf + 110 * ks, cc = 392 + 14.5 * u, L0 = cc - Wn / 2;
     var mouth = boca(p.m).replace('@@BOCA@@', '<g clip-path="url(#c' + id + '-boca)"><rect x="280" y="310" width="140" height="75" fill="#4A2A35"/><ellipse cx="362" cy="368" rx="34" ry="15" fill="#FF8599"/></g>');
     var fx = '';
     if (p.ex === 'chamas') fx = chamas();
@@ -3861,16 +3909,24 @@ function qlAlbumHtml() {
     if (p.ex === 'suor') top = suor();
     if (p.ex === 'zzz') top = zzz();
     var b = p.b;
-    var rosto = olho(0, p.o) + olho(1, p.o) + sobr(0, b[0] + b[1] * 0, b[1]) + sobr(1, b[0], -(b[2] ? b[2] : 0) * (p.b[1] ? -1 : 1));
-    rosto = olho(0, p.o) + olho(1, p.o) + sobr(0, b[0], b[1]) + sobr(1, b[0], b[2]);
-    return '<svg viewBox="110 0 720 950" role="img" aria-label="Daz" class="daz ' + p.cls + (opt && opt.anda ? ' anda' : '') + '"><defs>' + esc(DEFS, id) + '</defs>' + (esq ? '<g transform="translate(784 0) scale(-1 1)">' : '') +
-      '<ellipse cx="392" cy="924" rx="250" ry="14" fill="#9B9588" opacity=".25"/>' +
-      '<g class="tudo">' + pernas(p, id) +
-      '<g transform="rotate(' + (p.tilt || 0) + ' 392 432)"><g class="dado" style="transform-origin:392px 432px">' +
+    var rosto = olho(0, p.o) + olho(1, p.o) + sobr(0, b[0], b[1]) + sobr(1, b[0], b[2]);
+    var frame = FRAME.map(function (d, i) { return C && i === 1 ? '' : '<path d="' + d + '"/>'; }).join('') + (C ? DGLIFO : '');
+    var arte = '<g transform="rotate(' + (p.tilt || 0) + ' 392 432)"><g class="dado" style="transform-origin:392px 432px">' +
       '<g clip-path="url(#c' + id + '-dado)"><rect x="215" y="112" width="390" height="330" fill="#F7F1E2"/><polygon points="222,176 355,116 584,126 492,184" fill="#FCF9F2"/><polygon points="488,180 598,146 598,386 488,434" fill="#EDE4CE"/></g>' +
-      mouth + rosto +
-      '<g clip-path="url(#c' + id + '-corte)" fill="' + INK + '">' + FRAME.map(function (d, i) { return esq && i === 1 ? '' : '<path d="' + d + '"/>'; }).join('') + (esq ? DGLIFO : '') + '</g>' +
-      fx + '</g></g>' + top + '</g>' + (esq ? '</g>' : '') + '</svg>';
+      mouth + rosto + '<g clip-path="url(#c' + id + '-corte)" fill="' + INK + '">' + frame + '</g>' + fx + '</g></g>';
+    var TL = 'translate(' + L0 + ' 0) scale(' + kf + ' 1) translate(-215 0)';
+    var TR = 'translate(' + (L0 + 273 * kf) + ' 0) scale(' + Math.max(ks, .0001) + ' 1) translate(-488 0)';
+    var fl = Math.max(u, .3);
+    var pr = pernasHtml(id, fase, fl, !!p.leg && u === 1 && fase == null);
+    var edge = u < .95 ? '<path d="M487,119 C485,230 489,340 487,433" fill="none" stroke="#2D2E35" stroke-width="5" stroke-linecap="round" opacity="' + (1 - u) + '" transform="' + TL + '"/>' : '';
+    var esp = C ? ' translate(784 0) scale(-1 1)' : '';
+    var cubo = '<g class="cubo" data-esp="' + esp + '" transform="' + pr.cubo + esp + '"><g transform="' + TL + '"><g clip-path="url(#c' + id + '-bl)">' + arte + '</g></g>' +
+      (ks > .004 ? '<g transform="' + TR + '"><g clip-path="url(#c' + id + '-br)">' + arte + '</g></g>' : '') + edge + '</g>';
+    var defs = esc(DEFS, id) + '<clipPath id="c' + id + '-bl"><rect x="-300" y="0" width="788.5" height="950"/></clipPath><clipPath id="c' + id + '-br"><rect x="487" y="0" width="900" height="950"/></clipPath>' +
+      '<clipPath id="c' + id + '-st"><rect x="266" y="700" width="400" height="260"/></clipPath><clipPath id="c' + id + '-sf"><rect x="0" y="700" width="267" height="260"/></clipPath>';
+    return '<svg viewBox="110 0 720 950" role="img" aria-label="Daz" data-did="' + id + '" class="daz ' + p.cls + '"><defs>' + defs + '</defs>' +
+      '<ellipse cx="392" cy="924" rx="250" ry="14" fill="#9B9588" opacity=".25"/><g class="tudo">' +
+      '<g class="legs" data-l="' + (L ? 1 : 0) + '">' + (L ? '<g transform="translate(784 0) scale(-1 1)">' + pr.legs + '</g>' : pr.legs) + '</g>' + cubo + top + '</g></svg>';
   };
 })();
 const QL_ANEIS = ['#1b1033', '#2b1b6e', '#6a4cff', '#ff4f8b', '#ff8a1f', '#ffd23f', '#fff3d6'];
@@ -4219,7 +4275,7 @@ function qlArcUrgencia() {
 }
 
 function qlAtorNovo(poseAnda) {
-  return { el: null, vis: false, pose: 'parado', poseAnda: poseAnda || 'parado', dir: 'd', anda: false, oc: false, virando: false, x: -999, x1: -999, t0: 0, dur: 0, tm: null };
+  return { el: null, vis: false, pose: 'parado', poseAnda: poseAnda || 'parado', dir: 'd', anda: false, oc: false, virando: false, x: -999, x1: -999, t0: 0, dur: 0, tm: null, tmV: null, raf: 0, fase: 0, vel: 0, frame: null };
 }
 
 function qlAtorPos(a) {
@@ -4232,7 +4288,7 @@ function qlAtorLivre(a) {
 }
 
 function qlAtorDesenhar(a) {
-  if (a.el) a.el.innerHTML = a.vis && window.qlDazSvg ? window.qlDazSvg(a.pose, { dir: a.dir, anda: a.anda }) : '';
+  if (a.el) a.el.innerHTML = a.vis && window.qlDazSvg ? window.qlDazSvg(a.pose, { dir: a.dir, frame: a.frame, fase: a.anda ? a.fase : null }) : '';
 }
 
 function qlAtorAnexar(a, el) {
@@ -4249,8 +4305,28 @@ function qlAtorAnexar(a, el) {
   }
 }
 
+function qlAtorLoop(a) {
+  cancelAnimationFrame(a.raf);
+  let ult = performance.now();
+  const passo = t => {
+    if (!a.anda || !a.el) return;
+    const dt = Math.min(0.05, (t - ult) / 1000);
+    ult = t;
+    const svg = a.el.firstChild;
+    if (svg && svg.getAttribute && svg.getAttribute('data-did')) {
+      const h = a.el.offsetHeight || 100;
+      a.fase += window.qlDazFaseVel(a.vel / (h / 950), dt);
+      a.fase -= Math.floor(a.fase);
+      window.qlDazAnimar(svg, a.fase);
+    }
+    a.raf = requestAnimationFrame(passo);
+  };
+  a.raf = requestAnimationFrame(passo);
+}
+
 function qlAtorPosicionar(a, x) {
   clearTimeout(a.tm);
+  cancelAnimationFrame(a.raf);
   a.x = x; a.x1 = x; a.dur = 0; a.anda = false; a.oc = false;
   if (a.el) { a.el.style.transition = 'none'; a.el.style.left = x + 'px'; }
 }
@@ -4266,8 +4342,11 @@ function qlAtorIr(a, x1, vel, cb) {
   const dur = Math.max(250, Math.abs(x1 - x) / vel * 1000);
   clearTimeout(a.tm);
   a.x = x; a.x1 = x1; a.t0 = Date.now(); a.dur = dur; a.anda = true; a.oc = true;
+  a.vel = vel;
+  a.fase = 0;
   a.pose = a.poseAnda;
   qlAtorDesenhar(a);
+  qlAtorLoop(a);
   if (a.el) {
     a.el.style.transition = 'none';
     a.el.style.left = x + 'px';
@@ -4276,6 +4355,7 @@ function qlAtorIr(a, x1, vel, cb) {
     a.el.style.left = x1 + 'px';
   }
   a.tm = setTimeout(() => {
+    cancelAnimationFrame(a.raf);
     a.x = x1; a.dur = 0; a.anda = false; a.oc = false;
     a.pose = 'parado';
     qlAtorDesenhar(a);
@@ -4286,15 +4366,24 @@ function qlAtorIr(a, x1, vel, cb) {
 function qlAtorVirar(a, nd, cb) {
   if (!a.el || !a.vis) { a.dir = nd; if (cb) cb(); return; }
   a.virando = true;
-  a.el.classList.remove('vira');
-  void a.el.offsetWidth;
-  a.el.classList.add('vira');
-  setTimeout(() => { a.dir = nd; qlAtorDesenhar(a); }, 210);
-  setTimeout(() => {
-    a.virando = false;
-    if (a.el) a.el.classList.remove('vira');
-    if (cb) cb();
-  }, 430);
+  clearTimeout(a.tmV);
+  const seq = [{ u: 1, L: false, C: true }, { u: 0.5, L: false, C: true }, { u: 0, L: false, C: true }, { u: 0.5, L: true, C: false }, { u: 1, L: true, C: false }];
+  if (nd === 'd') seq.reverse();
+  let i = 0;
+  const passo = () => {
+    if (i < seq.length) {
+      a.frame = seq[i++];
+      qlAtorDesenhar(a);
+      a.tmV = setTimeout(passo, 85);
+    } else {
+      a.frame = null;
+      a.dir = nd;
+      a.virando = false;
+      qlAtorDesenhar(a);
+      if (cb) cb();
+    }
+  };
+  passo();
 }
 
 function qlAtorAnda(a, x1, vel, cb) {
@@ -4485,6 +4574,8 @@ function qlPalcoParar() {
   p.vivo = false;
   clearTimeout(p.tm);
   clearTimeout(p.a.tm);
+  clearTimeout(p.a.tmV);
+  cancelAnimationFrame(p.a.raf);
   _ql.pal = null;
 }
 
@@ -4493,8 +4584,9 @@ function qlPalcoIniciar(tipo) {
   const el = document.getElementById('qlPal');
   const st = el && el.parentNode;
   if (!el || !st || !window.qlDazSvg) return;
-  const h = Math.max(120, Math.min(st.clientHeight - 20, 340));
+  const h = Math.max(110, Math.min(st.clientHeight - 16, tipo === 'arcpre' ? 190 : 250));
   const w = h * 0.7579;
+  el.style.top = Math.max(0, st.clientHeight - h - 6) + 'px';
   el.style.height = h + 'px';
   el.style.width = w + 'px';
   const W = st.clientWidth;
@@ -4512,16 +4604,21 @@ function qlPalcoIniciar(tipo) {
     qlAtorDesenhar(a);
     qlAtorSobe(a);
     const ciclo = () => {
-      const alvo = pal.lado ? g.max : g.min;
-      pal.lado = !pal.lado;
-      qlAtorAnda(a, alvo, w * 0.95, () => {
+      if (!vivo()) return;
+      let alvo = g.min;
+      for (let i = 0; i < 8; i++) {
+        alvo = g.min + Math.random() * (g.max - g.min);
+        if (Math.abs(alvo - qlAtorPos(a)) > (g.max - g.min) * 0.35) break;
+      }
+      qlAtorAnda(a, alvo, w * 0.6, () => {
         if (!vivo()) return;
-        a.pose = Math.random() < 0.5 ? 'acenando' : 'sorrindo';
+        const poses = ['parado', 'sorrindo', 'acenando', 'parado'];
+        a.pose = poses[Math.floor(Math.random() * poses.length)];
         qlAtorDesenhar(a);
-        espera(1700, () => { a.pose = 'parado'; qlAtorDesenhar(a); ciclo(); });
+        espera(2400 + Math.random() * 3200, () => { a.pose = 'parado'; qlAtorDesenhar(a); espera(500 + Math.random() * 900, ciclo); });
       });
     };
-    espera(1900, ciclo);
+    espera(2600, ciclo);
     return;
   }
   const pose = qlDazPoseResumo(_ql.sessao || {});
