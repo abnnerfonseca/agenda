@@ -785,6 +785,16 @@ html[data-qlskin="fliper"] .ql-slot.cheio::before,.ql-sk[data-skin="fliper"] .ql
 @keyframes esgPop{0%{transform:rotate(-6deg) scale(3.2);opacity:0}60%{opacity:1}100%{transform:rotate(-6deg) scale(1);opacity:1}}
 @keyframes esgPisca{from{opacity:.35}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){.arc-esg-t,.arc-esg-t .l3{animation:none}}
+.arc-pre-acoes{display:flex;gap:10px;width:100%}
+.ql-body .arc-pre-acoes .ql-btn.sec{flex:1 1 0;min-width:0;min-height:46px}
+.arc-play-w{flex:none;display:flex;justify-content:center;margin-top:2px}
+.arc-play{border:0;background:none;padding:0;cursor:pointer;width:clamp(120px,min(46vw,24vh),190px);-webkit-tap-highlight-color:transparent;transition:transform .15s ease}
+.arc-play svg{display:block;width:100%;height:auto;overflow:visible;animation:arcPlayPulso 1.6s ease-in-out infinite}
+.arc-play:hover{transform:translateY(-4px) scale(1.04)}
+.arc-play:active{transform:translateY(2px) scale(.97)}
+.arc-play:focus-visible{outline:3px solid #fff3d6;outline-offset:4px;border-radius:50%}
+@keyframes arcPlayPulso{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@media (prefers-reduced-motion:reduce){.arc-play svg{animation:none}}
 .ql-body.ql-arc .arc-pre-t{font-size:clamp(36px,12vw,56px);font-weight:900;line-height:1;text-transform:uppercase;color:var(--a-pink);text-shadow:3px 3px 0 var(--a-ink)}
 @media (max-height:560px){.daz-w{display:none}.ql-body.ql-arc.ql-jogo .ql-mesa{padding-top:0}}
 .daz-fim{flex:1 1 0;min-height:0;position:relative;overflow-x:clip;overflow-y:visible}
@@ -2079,7 +2089,7 @@ document.addEventListener('keydown', e => {
 });
 
 const QL_SOM_KEY = 'qlSom';
-const QL_VERSAO = '2.8';
+const QL_VERSAO = '2.9';
 
 let _qlAudio = null;
 
@@ -2877,7 +2887,7 @@ function qlInicio() {
     if (!window.confirm('Sair agora? O progresso desta rodada será perdido.')) return;
   }
   if (_ql.modo === 'arcade' && (_ql.tela === 'jogo' || _ql.tela === 'resumo' || _ql.tela === 'arcpre')) {
-    qlArcTransicao(qlArcCentro('.ql-board,.daz-fim'), () => qlInicioAgora(), () => qlArcCentro('.ql-arc-card'));
+    qlArcTransicao(qlArcCentroFundo(), () => qlInicioAgora(), () => qlArcCentroFundo());
     return;
   }
   qlInicioAgora();
@@ -4778,6 +4788,13 @@ function qlArcVerificar() {
   }, 650);
 }
 
+function qlArcCentroFundo() {
+  const box = document.querySelector('#qlOverlay .ql-box');
+  if (!box) return { x: 0, y: 0 };
+  const rb = box.getBoundingClientRect();
+  return { x: rb.width * 0.5 - box.clientLeft, y: 3 + (rb.height - 6) * 0.42 - box.clientTop };
+}
+
 function qlArcCentro(seletor) {
   const box = document.querySelector('#qlOverlay .ql-box');
   if (!box) return { x: 0, y: 0 };
@@ -4832,7 +4849,17 @@ function qlArcTransicao(origem, acao, destino) {
 }
 
 function qlJogarArcade() {
-  qlArcTransicao(qlArcCentro('.ql-arc-card'), () => qlComecar('arcade'), () => qlArcCentro('.daz-fim'));
+  qlArcTransicao(qlArcCentroFundo(), () => qlComecar('arcade'), () => qlArcCentroFundo());
+}
+
+function qlArcPlaySvg() {
+  return '<svg viewBox="0 0 200 178" aria-hidden="true"><defs><path id="arcPlayArco" d="M 20 112 A 80 80 0 0 1 180 112"/></defs>' +
+    '<text font-family="Arial Rounded MT Bold,Trebuchet MS,sans-serif" font-weight="900" font-size="38" letter-spacing="7" text-anchor="middle" fill="#fff3d6" stroke="#1b1033" stroke-width="9" stroke-linejoin="round" paint-order="stroke" style="paint-order:stroke"><textPath href="#arcPlayArco" startOffset="50%">JOGAR</textPath></text>' +
+    '<circle cx="106" cy="118" r="54" fill="#1b1033"/>' +
+    '<circle class="arc-play-c" cx="100" cy="112" r="54" fill="#ffd23f" stroke="#1b1033" stroke-width="7"/>' +
+    '<path d="M 82 86 L 82 138 L 128 112 Z" fill="#1b1033" transform="translate(4 4)" stroke="#1b1033" stroke-width="12" stroke-linejoin="round"/>' +
+    '<path d="M 82 86 L 82 138 L 128 112 Z" fill="#ff4f8b" stroke="#1b1033" stroke-width="7" stroke-linejoin="round"/>' +
+    '<path d="M 88 98 L 88 112" stroke="#fff3d6" stroke-width="5" stroke-linecap="round" opacity=".75"/></svg>';
 }
 
 function qlArcPreHtml() {
@@ -4844,15 +4871,15 @@ function qlArcPreHtml() {
       <div class="ql-p" style="margin-top:6px">O relógio começa na sua primeira jogada.${rec.arcade ? ` Seu recorde: <b>${rec.arcade}</b> pts` : ''}</div>
     </div>
     <div class="daz-fim"><div class="daz-pal" id="qlPal" aria-hidden="true"></div></div>
-    <div class="ql-acoes ql-res-acoes">
-      <button class="ql-btn cheia" onclick="qlArcJogarAgora()">Jogar</button>
+    <div class="arc-play-w"><button type="button" class="arc-play" aria-label="Jogar" onclick="qlArcJogarAgora()">${qlArcPlaySvg()}</button></div>
+    <div class="ql-acoes ql-res-acoes arc-pre-acoes">
       <button class="ql-btn sec" onclick="qlIr('album')">Regras</button>
       <button class="ql-btn sec" onclick="qlInicio()">Início</button>
     </div>`;
 }
 
 function qlArcJogarAgora() {
-  qlArcTransicao(qlArcCentro('.ql-btn.cheia'), () => { qlDazIniciar(); _ql.tela = 'jogo'; qlRender(); qlArcDica(); }, () => qlArcCentro('.ql-board'));
+  qlArcTransicao(qlArcCentroFundo(), () => { qlDazIniciar(); _ql.tela = 'jogo'; qlRender(); qlArcDica(); }, () => qlArcCentroFundo());
 }
 
 function qlArcDica() {
